@@ -891,9 +891,23 @@ test("robots and sitemap advertise only an explicitly indexable production site"
   const sitemap = await response.text();
   if (indexable) {
     assert(text.includes(`Sitemap: ${siteUrl}/sitemap.xml`));
-    assert.equal([...sitemap.matchAll(/<loc>/g)].length, 2);
-    for (const locale of ["id", "en"]) assert(sitemap.includes(`<loc>${siteUrl}/${locale}/</loc>`));
-    assert.equal([...sitemap.matchAll(/hreflang="x-default"/g)].length, 2);
+    const expectedUrls = ["id", "en"].flatMap((locale) => {
+      const projectPaths = [...pages[locale].matchAll(new RegExp(`href="(/${locale}/projects/[a-z-]+/)"`, "g"))]
+        .map((match) => match[1]);
+      return [`${siteUrl}/${locale}/`, ...projectPaths.map((path) => siteUrl + path)];
+    });
+    const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+    const actualUrls = entries.map((entry) => entry.match(/<loc>([^<]+)<\/loc>/)[1]);
+    assert.deepEqual(actualUrls.toSorted(), expectedUrls.toSorted());
+    for (const entry of entries) {
+      const url = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+      const path = new URL(url).pathname.replace(/^\/(id|en)\//, "");
+      for (const language of ["id", "en", "x-default"]) {
+        const locale = language === "x-default" ? "id" : language;
+        assert(entry.includes(`hreflang="${language}" href="${siteUrl}/${locale}/${path}"`),
+          `Missing ${language} alternate for ${url}`);
+      }
+    }
     assert.equal(response.headers.get("x-robots-tag"), null);
   } else {
     assert.doesNotMatch(text, /Sitemap:/);
