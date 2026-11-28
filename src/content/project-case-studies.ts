@@ -9,6 +9,166 @@ type ProjectCaseStudy = {
 };
 
 export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
+  "wayangwave": {
+    "topic": {
+      "id": "Simulasi layanan musik dengan struktur data C",
+      "en": "A music-service simulation using C data structures"
+    },
+    "problem": {
+      "id": "WayangWave memodelkan perubahan sesi musik melalui perintah terminal. Pengguna perlu dapat memilih lagu, mengatur urutan pemutaran, kembali ke lagu sebelumnya, dan menyimpan playlist untuk sesi berikutnya.",
+      "en": "WayangWave models music-session changes through terminal commands. Users need to select songs, reorder playback, return to previous tracks, and save playlists for another session."
+    },
+    "decisions": {
+      "id": "Struktur data mengikuti operasi yang dilayani. Queue menyimpan urutan pemutaran dan stack mendukung riwayat, sedangkan linked list serta array mengelola koleksi playlist. Graph menyediakan representasi relasi follow antarpengguna. Driver ADT memberi titik pengujian untuk operasi dasar sebelum dipakai oleh perintah aplikasi.",
+      "en": "Data structures follow the operations they support. A queue stores playback order and a stack supports history, while linked lists and arrays manage playlist collections. A graph represents follow relationships between users. ADT drivers provide test entry points for basic operations before application commands use them."
+    },
+    "limitations": {
+      "id": "Aplikasi menyimulasikan state pemutaran melalui terminal. Fitur ENHANCE memilih rekomendasi lagu secara acak dari penyanyi dan album. Penjelasan hasilnya perlu mengikuti mekanisme acak tersebut. README mencatat anggota tim, sementara pembagian implementasi individu belum dirinci.",
+      "en": "The application simulates playback state through a terminal. ENHANCE selects song suggestions randomly from singers and albums. Its results should be interpreted according to that random mechanism. The README lists team members, while individual implementation responsibilities are not detailed."
+    },
+    "steps": [
+      {
+        "id": "Perintah pengguna",
+        "en": "User command"
+      },
+      {
+        "id": "Operasi ADT dan state sesi",
+        "en": "ADT operations and session state"
+      },
+      {
+        "id": "Status, playlist, dan file simpan",
+        "en": "Status, playlists, and save files"
+      }
+    ]
+  },
+  "michael-vs-lalapan": {
+    "topic": {
+      "id": "Game Java Swing dengan pemodelan entitas OOP",
+      "en": "A Java Swing game with object-oriented entities"
+    },
+    "problem": {
+      "id": "Permainan memerlukan koordinasi pilihan pemain, posisi entitas, sumber daya, serangan, dan kondisi akhir. Pemisahan tanggung jawab membantu menjelaskan bagaimana satu aksi pemain memengaruhi state serta tampilan pada giliran pembaruan berikutnya.",
+      "en": "The game coordinates player choices, entity positions, resources, attacks, and end conditions. Separating responsibilities helps explain how a player action affects state and the display on the next update."
+    },
+    "decisions": {
+      "id": "GameEngine menjadwalkan update dan repaint, GameState mengelola kondisi permainan, dan GamePanel merender antarmuka Swing. Hierarki Plant dan Zombie memuat jenis entitas yang berbeda, sementara factory menyediakan jalur pembuatan entitas. Antarmuka Attackable dan Moveable menyatakan kemampuan yang dimiliki objek.",
+      "en": "GameEngine schedules updates and repainting, GameState manages game conditions, and GamePanel renders the Swing interface. Plant and Zombie hierarchies represent different entity types, while factories provide creation paths. Attackable and Moveable interfaces express object capabilities."
+    },
+    "limitations": {
+      "id": "Proyek merupakan tugas OOP dengan inspirasi Plants vs. Zombies yang disebutkan pada README. Pembahasan berfokus pada struktur kode dan koordinasi state. Daftar kontributor membuktikan kerja tim lima orang, sementara pembagian tugas per komponen perlu dikonfirmasi untuk atribusi individu.",
+      "en": "The project is an OOP assignment whose README cites Plants vs. Zombies as its inspiration. This case study focuses on code structure and state coordination. The contributor list documents a five-member team, while component-level responsibilities need confirmation for individual attribution."
+    },
+    "steps": [
+      {
+        "id": "Pilihan pemain dan posisi peta",
+        "en": "Player choices and map positions"
+      },
+      {
+        "id": "GameEngine, GameState, dan entitas",
+        "en": "GameEngine, GameState, and entities"
+      },
+      {
+        "id": "Repaint Swing dan kondisi akhir",
+        "en": "Swing repainting and end conditions"
+      }
+    ]
+  },
+  "magic-cube-solver": {
+    "topic": {
+      "id": "Eksperimen hill climbing pada diagonal magic cube",
+      "en": "Hill-climbing experiments on a diagonal magic cube"
+    },
+    "problem": {
+      "id": "Diagonal magic cube menuntut susunan angka yang memenuhi jumlah target pada baris, kolom, tiang, dan diagonal. Ruang susunan yang besar membuat pencarian heuristik relevan untuk mempelajari kemajuan solusi dan kebuntuan pada local optimum.",
+      "en": "A diagonal magic cube requires number arrangements that meet target sums across rows, columns, pillars, and diagonals. The large arrangement space makes heuristic search useful for studying solution progress and local-optimum stagnation."
+    },
+    "decisions": {
+      "id": "Steepest ascent menelusuri tetangga untuk memilih perbaikan nilai objektif. Random restart menjalankan kembali pencarian dari susunan acak dan menyimpan kandidat terbaik. Implementasi mencatat durasi, iterasi, state awal/akhir, serta lintasan nilai objektif, sehingga percobaan dapat dianalisis pada beberapa dimensi.",
+      "en": "Steepest ascent examines neighbors to select an objective-value improvement. Random restart repeats the search from random arrangements and retains the best candidate. The implementation records duration, iterations, initial and final states, and objective trajectories so experiments can be analyzed along several dimensions."
+    },
+    "limitations": {
+      "id": "Percobaan acak dapat menghasilkan lintasan dan durasi berbeda. Perbandingan algoritma perlu menyertakan fungsi objektif, kondisi awal, jumlah pengulangan, dan anggaran pencarian. Nilai objektif akhir serta waktu eksekusi harus berasal dari hasil percobaan yang tersimpan sebelum dinyatakan sebagai benchmark.",
+      "en": "Random trials can produce different trajectories and durations. Algorithm comparisons should include the objective, initial conditions, repetition count, and search budget. Final objective values and execution times should come from recorded runs before being presented as benchmarks."
+    },
+    "steps": [
+      {
+        "id": "Susunan kubus awal",
+        "en": "Initial cube arrangement"
+      },
+      {
+        "id": "Pencarian tetangga dan restart",
+        "en": "Neighborhood search and restarts"
+      },
+      {
+        "id": "Kandidat terbaik dan grafik evaluasi",
+        "en": "Best candidate and evaluation plots"
+      }
+    ]
+  },
+  "url-shorten": {
+    "topic": {
+      "id": "Pemendek URL dengan alias, akun, dan counter kunjungan",
+      "en": "URL shortening with aliases, accounts, and visit counters"
+    },
+    "problem": {
+      "id": "Pendek menghubungkan alamat panjang dengan kode yang dapat dibagikan. Setelah link dibuat, pengguna akun perlu dapat menemukan, menyalin, dan menghapus link miliknya, sementara penerima membuka tujuan melalui redirect publik.",
+      "en": "Pendek maps long addresses to shareable codes. After creating a link, account holders need to find, copy, and delete their own links, while recipients reach destinations through public redirects."
+    },
+    "decisions": {
+      "id": "Alias custom memakai satu INSERT dan primary key database untuk mendeteksi benturan, termasuk permintaan bersamaan. Konflik menghasilkan HTTP 409. Kode otomatis memiliki retry collision. Dashboard menggunakan JWT pengguna dan kebijakan RLS, sedangkan counter kunjungan diperbarui secara atomik sebelum redirect.",
+      "en": "Custom aliases use one INSERT and the database primary key to detect collisions, including concurrent requests. Conflicts return HTTP 409. Generated codes have collision retries. The dashboard uses user JWTs and RLS policies, while visit counters are updated atomically before redirecting."
+    },
+    "limitations": {
+      "id": "Counter mencakup pembukaan berulang, bot, dan preview link. Rate limit bekerja per proses dan kembali kosong ketika server restart. README menjelaskan bahwa deployment publik, pemulihan password, dan analitik pengunjung terperinci masih memerlukan pekerjaan lanjutan.",
+      "en": "Counters include repeated openings, bots, and link previews. Rate limits operate per process and reset on server restart. The README explains that public deployment, password recovery, and detailed visitor analytics require further work."
+    },
+    "steps": [
+      {
+        "id": "URL tujuan dan alias opsional",
+        "en": "Destination URL and optional alias"
+      },
+      {
+        "id": "Validasi dan penyimpanan Supabase",
+        "en": "Validation and Supabase persistence"
+      },
+      {
+        "id": "Counter atomik dan redirect 302",
+        "en": "Atomic counter and 302 redirect"
+      }
+    ]
+  },
+  "accivision": {
+    "topic": {
+      "id": "Pipeline laporan kecelakaan dari foto hingga notifikasi",
+      "en": "An accident-reporting pipeline from photo to notification"
+    },
+    "problem": {
+      "id": "Laporan kecelakaan membutuhkan konteks lokasi, deskripsi, dan bukti visual yang dapat dibaca bersama. Accivision menyatukan masukan tersebut dalam form sebelum backend memproses gambar dan menentukan status notifikasi.",
+      "en": "Accident reports need location, description, and visual evidence that can be read together. Accivision collects those inputs in a form before the backend processes the image and determines notification status."
+    },
+    "decisions": {
+      "id": "Form mengirim multipart berisi nama wilayah, deskripsi, foto, dan identitas pengguna. Endpoint /process_detection mengunggah gambar ke Cloudinary lalu menjalankan YOLO. Status deteksi ditentukan dari kelas hasil pertama, dan email dikirim ketika kelasnya car-crash. Respons memisahkan status deteksi, hasil email, serta URL foto.",
+      "en": "The form sends multipart data containing region names, description, photo, and user identity. The /process_detection endpoint uploads the image to Cloudinary and runs YOLO. Detection status is based on the first result’s class, and email is sent when that class is car-crash. The response separates detection status, email results, and the photo URL."
+    },
+    "limitations": {
+      "id": "Keputusan berdasarkan hasil deteksi pertama perlu diperiksa pada foto dengan beberapa objek. Keberhasilan deteksi, penyimpanan gambar, dan pengiriman email memiliki kemungkinan kegagalan masing-masing. Repository yang ditinjau menyediakan bukti integrasi prototipe, sedangkan klaim akurasi memerlukan dataset dan evaluasi model yang terdokumentasi.",
+      "en": "Decisions based on the first detection need inspection on images containing multiple objects. Detection, image storage, and email delivery each have separate failure possibilities. The reviewed repositories provide evidence of prototype integration, while accuracy claims require a documented dataset and model evaluation."
+    },
+    "steps": [
+      {
+        "id": "Lokasi, deskripsi, dan foto",
+        "en": "Location, description, and photo"
+      },
+      {
+        "id": "Cloudinary dan deteksi YOLO",
+        "en": "Cloudinary and YOLO detection"
+      },
+      {
+        "id": "Status laporan dan email",
+        "en": "Report status and email"
+      }
+    ]
+  },
   "eyenimal": {
     "topic": {
       "id": "Klasifikasi hewan dari foto",

@@ -121,12 +121,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {project.links.map(({ href, label }) => <a key={href} href={href}>{label[locale]}</a>)}
                 </div>
               </section>
-              <section>
-                <h2>{labels.related}</h2>
-                <div className="project-links">
-                  {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
-                </div>
-              </section>
+              {related.length > 0 && (
+                <section>
+                  <h2>{labels.related}</h2>
+                  <div className="project-links">
+                    {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
+                  </div>
+                </section>
+              )}
             </aside>
           </div>
         </article>

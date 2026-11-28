@@ -630,3 +630,23 @@ Hover/fokus keyboard dan reduced motion tetap bekerja. Lebar kelompok diambil
 dari `ResizeObserverEntry.borderBoxSize`, sehingga callback tidak lagi memanggil
 `getBoundingClientRect()` pada ref. Lebar terakhir dipertahankan saat hanya
 viewport yang berubah, dan observer mengabaikan callback setelah cleanup.
+
+## Lima proyek tambahan — 29 November 2026
+
+Pemilik meminta WayangWave, Michael vs Lalapan, Magic Cube Solver, Pendek, dan
+Accivision ditambahkan ke Selected Projects beserta studi kasus ID/EN. Pembacaan
+README, struktur repository, dan sampel kode menjadi dasar konten.
+
+| Proyek | Sumber | Lingkup bukti |
+| --- | --- | --- |
+| WayangWave | [README dan source](https://github.com/Maull09/wayangwave) | Tim enam anggota mencantumkan pemilik. ADT C, perintah playlist, queue, history, graph pengguna, save/load, dan driver ADT. ENHANCE memakai pilihan acak. |
+| Michael vs Lalapan | [README](https://github.com/Maull09/michael-vs-lalapan), GameEngine.java, GamePanel.java, struktur entitas | Tim lima anggota mencantumkan pemilik. Java Swing, game state, timer, factory dan hierarki entitas. Inspirasi Plants vs. Zombies disebut dalam deskripsi. Pembagian komponen individu belum dirinci. |
+| Magic Cube Solver | [README](https://github.com/Maull09/magic-cube-solver), random_restart_hill_climbing.py | README mengatribusikan Steepest Ascent dan Random Restart Hill-Climbing kepada pemilik. Source mencatat iterasi, durasi, nilai objektif, dan grafik. Angka benchmark menunggu hasil eksperimen terkurasi. |
+| Pendek | [README dan source](https://github.com/Maull09/url-shorten) | Alias custom, Auth, dashboard, RLS, migrasi PostgreSQL dan counter atomik. Status versi belajar dan batas counter/rate limit mengikuti README. |
+| Accivision | [Form web](https://github.com/Maull09/accivision/blob/main/app/reporting/reportform.tsx), [API](https://github.com/Maull09/accivision-api/blob/main/main.py) | Satu entri untuk web/API. Multipart lokasi dan foto, Cloudinary, YOLO, email berdasarkan kelas hasil pertama. Tidak tersedia evaluasi akurasi dalam sumber yang dibaca. |
+
+Tanggal update memakai commit terbaru repository pada saat peninjauan. Accivision
+memakai tanggal terbaru dari web dan API. Tahun pengerjaan dibiarkan kosong agar
+tanggal commit tidak diperlakukan sebagai tahun penyelesaian proyek. Pemeriksaan
+ini membaca sumber tanpa menjalankan aplikasi kandidat. Studi kasus memakai
+diagram konseptual dari alur yang telah diperiksa.

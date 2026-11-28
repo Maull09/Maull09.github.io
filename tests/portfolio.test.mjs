@@ -64,7 +64,7 @@ after(() => server?.kill());
 for (const locale of ["id", "en"]) {
   test(`${locale}: every card opens a standalone localized project page`, async () => {
     const paths = [...pages[locale].matchAll(new RegExp(`href="(/${locale}/projects/([a-z-]+)/)"`, "g"))];
-    assert.equal(paths.length, 14);
+    assert.equal(paths.length, 19);
     const alternate = locale === "id" ? "en" : "id";
     await Promise.all(paths.map(async ([, path, slug]) => {
       const response = await fetch(origin + path);
@@ -86,7 +86,7 @@ for (const locale of ["id", "en"]) {
 
   test(`${locale}: every project has its own expandable technical workflow`, () => {
     const articles = [...pages[locale].matchAll(/<article\b[^>]*id="project-[^"]+"[\s\S]*?<\/article>/g)];
-    assert.equal(articles.length, 14);
+    assert.equal(articles.length, 19);
     const workflows = articles.map(([article]) => {
       const details = article.match(/<details class="project-workflow" open=""><summary[^>]*>([^<]+)<\/summary><p>([^<]+)<\/p>/);
       assert.ok(details, article);
@@ -284,7 +284,7 @@ for (const locale of ["id", "en"]) {
   test(`${locale}: every project explains contribution and context with available evidence`, () => {
     const projectSection = pages[locale].match(/<section id="projects"[\s\S]*?<\/section>/)[0];
     const articles = [...projectSection.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
-    assert.equal(articles.length, 14);
+    assert.equal(articles.length, 19);
     for (const article of articles) {
       assert(article.includes(`<dt>${escapeHtml(messages[locale].projects.contribution)}</dt>`));
       assert(article.includes(`<dt>${escapeHtml(messages[locale].projects.context)}</dt>`));
@@ -344,14 +344,14 @@ for (const locale of ["id", "en"]) {
       const section = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?<\\/section>`))[0];
       assert.doesNotMatch(section, /<details\b(?![^>]*\sopen="")|\shidden(?:[=\s>])|content-disclosure/);
       const articles = [...section.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
-      assert.equal(articles.length, id === "projects" ? 14 : 8);
+      assert.equal(articles.length, id === "projects" ? 19 : 8);
       for (const article of articles) {
         assert.match(article, /<dd>[^<]+<\/dd>/);
         assert.match(article, /href="(?:https:\/\/|\/documents\/)/);
       }
     }
     const projectIds = [...html.matchAll(/<article\b[^>]*id="project-([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(projectIds.slice(0, 2), ["finance-tracker", "flightops-sentinel"]);
+    assert.deepEqual(projectIds.slice(0, 3), ["url-shorten", "finance-tracker", "flightops-sentinel"]);
   });
 
   test(`${locale}: the complete name, skills, and CV contribution lists are rendered`, () => {
@@ -393,7 +393,7 @@ for (const locale of ["id", "en"]) {
     assert.match(organization, /Parade Wisuda Oktober ITB 2022/);
 
     const projectSection = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
-    assert.equal([...projectSection.matchAll(/<article\b/g)].length, 14);
+    assert.equal([...projectSection.matchAll(/<article\b/g)].length, 19);
     assert.equal([...projectSection.matchAll(/id="project-chatdoctor"/g)].length, 1);
     const research = html.match(/<section id="papers"[\s\S]*?<\/section>/)[0];
     for (const [id, repository] of [["fraud-detection", "Fraud-Detection"], ["fraudsense", "FraudSense"]]) {
@@ -564,18 +564,21 @@ for (const locale of ["id", "en"]) {
     const articles = [...section.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
     const ids = articles.map((article) => article.match(/id="project-([^"]+)"/)[1]);
     assert.deepEqual(ids, [
-      "finance-tracker", "flightops-sentinel", "fraudsense", "grpo-legal-reasoning",
+      "url-shorten", "finance-tracker", "flightops-sentinel", "fraudsense", "grpo-legal-reasoning",
       "fraud-detection", "eyenimal", "agrotech", "battletalk", "englearn", "do-nation",
-      "chatdoctor", "roadeye", "marketplace-recommender", "trash-reporting",
+      "accivision", "chatdoctor", "magic-cube-solver", "michael-vs-lalapan", "roadeye",
+      "marketplace-recommender", "trash-reporting", "wayangwave",
     ]);
-    assert.equal(new Set(ids).size, 14);
-    const timestamps = articles.slice(0, 12).map((article) => article.match(/<time dateTime="([^"]+)"/)[1]);
-    assert.equal(timestamps.length, 12);
+    assert.equal(new Set(ids).size, 19);
+    const repositoryArticles = articles.filter((article) => /<time dateTime="/.test(article));
+    const timestamps = repositoryArticles.map((article) => article.match(/<time dateTime="([^"]+)"/)[1]);
+    assert.equal(timestamps.length, 17);
     assert.deepEqual(timestamps, [...timestamps].sort().reverse());
-    assert.equal(timestamps[0], "2026-10-11T13:24:25Z");
-    assert.equal(timestamps[8], "2025-01-17T15:06:32Z", "EngLearn uses the newest commit across its three repositories");
-    for (const article of articles.slice(0, 12)) assert(article.includes(messages[locale].projects.updated));
-    for (const article of articles.slice(12)) {
+    assert.equal(timestamps[0], "2026-10-13T09:39:07Z");
+    const englearn = articles.find((article) => article.includes('id="project-englearn"'));
+    assert(englearn.includes('dateTime="2025-01-17T15:06:32Z"'), "EngLearn uses the newest commit across its three repositories");
+    for (const article of repositoryArticles) assert(article.includes(messages[locale].projects.updated));
+    for (const article of articles.filter((article) => !repositoryArticles.includes(article))) {
       assert.match(article, /class="project-year" dateTime="2024">2024<\/time>/);
       assert(!article.includes(messages[locale].projects.updated), "Document years are not labeled as repository updates");
     }

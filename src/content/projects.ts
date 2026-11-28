@@ -25,6 +25,267 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    "id": "wayangwave",
+    "title": "WayangWave",
+    "category": {
+      "id": "Struktur data · Proyek tim",
+      "en": "Data structures · Team project"
+    },
+    "description": {
+      "id": "Simulasi layanan musik berbasis terminal dalam C, dengan katalog lagu, playlist, antrean pemutaran, riwayat, dan relasi antarpengguna.",
+      "en": "A terminal-based music-service simulation in C, with a song catalog, playlists, playback queue, history, and user relationships."
+    },
+    "workflow": {
+      "id": "Perintah terminal mengubah state lagu, antrean, dan playlist. Queue mengatur lagu berikutnya, stack menyimpan riwayat, sedangkan graph merepresentasikan relasi pengguna. SAVE dan LOAD menyimpan serta memuat sesi dari file.",
+      "en": "Terminal commands update song, queue, and playlist state. A queue manages upcoming songs, a stack tracks history, and a graph represents user relationships. SAVE and LOAD persist and restore sessions from files."
+    },
+    "contribution": {
+      "id": "Berkolaborasi sebagai anggota tim enam orang pada tugas besar IF2111 Algoritma dan Struktur Data STI. Implementasi tim mencakup ADT dalam C, pemrosesan perintah, dan penyimpanan state aplikasi.",
+      "en": "Collaborated in a six-member team for the IF2111 Algorithms and Data Structures course project. The team implementation covers C abstract data types, command processing, and application-state persistence."
+    },
+    "context": {
+      "id": "Mencakup perintah musik, pengelolaan playlist, akun, follow/unfollow, dan driver pengujian ADT. Laporan tugas menjelaskan implementasi sistem.",
+      "en": "Includes music commands, playlist management, accounts, follow/unfollow, and ADT test drivers. A course report explains the system implementation."
+    },
+    "technologies": [
+      "C",
+      "Queue",
+      "Stack",
+      "Linked list",
+      "Graph",
+      "Make"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/wayangwave"
+      },
+      {
+        "label": {
+          "id": "Laporan proyek",
+          "en": "Project report"
+        },
+        "href": "https://github.com/Maull09/wayangwave/blob/master/docs/IF2111_TB_03_07.pdf"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2023-11-24T02:57:49Z",
+      "url": "https://github.com/Maull09/wayangwave/commit/61cf90d2968f5566b05292d1cb8466667254e3b7"
+    }
+  },
+  {
+    "id": "michael-vs-lalapan",
+    "title": "Michael vs Lalapan",
+    "category": {
+      "id": "Game engineering · Proyek tim",
+      "en": "Game engineering · Team project"
+    },
+    "description": {
+      "id": "Game strategi pertahanan berbasis Java dan Swing untuk tugas OOP, terinspirasi Plants vs. Zombies. Permainan mencakup pemilihan tanaman, gelombang musuh, pengelolaan sumber daya, dan kondisi menang atau kalah.",
+      "en": "A Java and Swing defense-strategy game for an OOP course, inspired by Plants vs. Zombies. It includes plant selection, enemy waves, resource management, and win or lose states."
+    },
+    "workflow": {
+      "id": "Pemilihan pemain masuk ke state permainan. GameEngine menjadwalkan pembaruan state dan repaint antarmuka, sementara kelas tanaman, zombie, dan proyektil menjalankan perilaku masing-masing pada peta.",
+      "en": "Player selections update game state. GameEngine schedules state updates and interface repainting, while plant, zombie, and projectile classes provide their respective behavior on the map."
+    },
+    "contribution": {
+      "id": "Berkolaborasi dalam tim lima orang pada tugas besar IF2212 Pemrograman Berorientasi Objek STI. Nama pemilik tercatat pada daftar kontributor proyek Java dengan antarmuka Swing.",
+      "en": "Collaborated in a five-member team for the IF2212 Object-Oriented Programming course project. The owner is listed among contributors to the Java application with a Swing interface."
+    },
+    "context": {
+      "id": "Struktur kode memisahkan engine, state, antarmuka, entitas, dan pengelola peta. PlantFactory dan ZombieFactory menangani pembuatan jenis entitas permainan.",
+      "en": "The code separates the engine, state, interface, entities, and map management. PlantFactory and ZombieFactory create game entity types."
+    },
+    "technologies": [
+      "Java",
+      "Swing",
+      "OOP",
+      "Factory pattern"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/michael-vs-lalapan"
+      },
+      {
+        "label": {
+          "id": "Game engine",
+          "en": "Game engine"
+        },
+        "href": "https://github.com/Maull09/michael-vs-lalapan/blob/master/src/main/java/data/GameEngine.java"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-05-24T14:56:07Z",
+      "url": "https://github.com/Maull09/michael-vs-lalapan/commit/ea95a343a1a444a70d3277b4204cb3ae0b2c2a39"
+    }
+  },
+  {
+    "id": "magic-cube-solver",
+    "title": "Magic Cube Solver",
+    "category": {
+      "id": "Search & optimization · Proyek tim",
+      "en": "Search & optimization · Team project"
+    },
+    "description": {
+      "id": "Eksperimen penyelesaian diagonal magic cube dengan variasi hill climbing, simulated annealing, dan genetic algorithm. Program mencatat nilai objektif, iterasi, serta durasi pencarian.",
+      "en": "A diagonal magic cube solving experiment using hill-climbing variants, simulated annealing, and a genetic algorithm. The program records objective values, iterations, and search duration."
+    },
+    "workflow": {
+      "id": "Susunan kubus awal dievaluasi dan diubah melalui pencarian tetangga. Random restart mengulang steepest ascent dari susunan acak, menyimpan hasil terbaik, dan menghasilkan grafik nilai objektif setiap percobaan.",
+      "en": "An initial cube arrangement is evaluated and updated through neighborhood search. Random restart repeats steepest ascent from random arrangements, retains the best result, and plots objective values for each run."
+    },
+    "contribution": {
+      "id": "Mengimplementasikan Steepest Ascent Hill-Climbing dan Random Restart Hill-Climbing dalam tim empat orang untuk proyek IF3070 Dasar Inteligensi Artifisial.",
+      "en": "Implemented Steepest Ascent Hill-Climbing and Random Restart Hill-Climbing in a four-member team for the IF3070 Introduction to Artificial Intelligence project."
+    },
+    "context": {
+      "id": "Random restart menyimpan state awal/akhir, durasi, jumlah iterasi, dan nilai objektif tiap restart. Grafik membantu membaca kemajuan pencarian dan perbedaan antarpercobaan.",
+      "en": "Random restart records initial and final states, duration, iteration counts, and objective values for each restart. Plots show search progress and differences across runs."
+    },
+    "technologies": [
+      "Python",
+      "Matplotlib",
+      "Hill climbing",
+      "Simulated annealing",
+      "Genetic algorithm"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/magic-cube-solver"
+      },
+      {
+        "label": {
+          "id": "Implementasi random restart",
+          "en": "Random restart implementation"
+        },
+        "href": "https://github.com/Maull09/magic-cube-solver/blob/main/src/algorithms/random_restart_hill_climbing.py"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-11-11T15:04:47Z",
+      "url": "https://github.com/Maull09/magic-cube-solver/commit/7476e918a38595916a2aa0d74ecf530e712f114c"
+    }
+  },
+  {
+    "id": "url-shorten",
+    "title": "Pendek",
+    "category": {
+      "id": "Full-stack engineering · URL shortener",
+      "en": "Full-stack engineering · URL shortener"
+    },
+    "description": {
+      "id": "Pemendek URL dengan kode otomatis atau alias custom, akun pengguna, dashboard pribadi, dan penghitung kunjungan. Antarmuka Next.js tersedia dalam bahasa Indonesia dan Inggris.",
+      "en": "A URL shortener with generated codes or custom aliases, user accounts, a personal dashboard, and visit counters. The Next.js interface supports Indonesian and English."
+    },
+    "workflow": {
+      "id": "Form memvalidasi URL dan alias sebelum menyimpannya di Supabase. Link publik pada /s/KODE mencatat kunjungan lalu mengarahkan pengunjung dengan HTTP 302. Dashboard menggunakan identitas pengguna untuk mengelola link miliknya.",
+      "en": "The form validates URLs and aliases before saving them in Supabase. Public /s/CODE links record a visit and redirect with HTTP 302. The dashboard uses the user’s identity to manage their own links."
+    },
+    "contribution": {
+      "id": "Implementasi mencakup Next.js App Router, autentikasi Supabase, migrasi PostgreSQL, pengelolaan link per akun, dan terjemahan ID/EN. Repository memuat tes untuk alur link, autentikasi, validasi, dan rate limit.",
+      "en": "The implementation covers Next.js App Router, Supabase authentication, PostgreSQL migrations, per-account link management, and ID/EN translations. The repository includes tests for links, authentication, validation, and rate limiting."
+    },
+    "context": {
+      "id": "Alias custom yang bentrok menghasilkan HTTP 409. Counter menghitung pembukaan link berulang, termasuk bot dan preview. Versi belajar memakai rate limit per proses.",
+      "en": "Conflicting custom aliases return HTTP 409. Counters include repeated visits, bots, and link previews. The learning version uses per-process rate limiting."
+    },
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/url-shorten"
+      },
+      {
+        "label": {
+          "id": "Arsitektur aplikasi",
+          "en": "Application architecture"
+        },
+        "href": "https://github.com/Maull09/url-shorten/blob/main/docs/ARCHITECTURE.md"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2026-10-13T09:39:07Z",
+      "url": "https://github.com/Maull09/url-shorten/commit/9f1a805fe2d50a94465692f5b1f39f8b40c2c42a"
+    }
+  },
+  {
+    "id": "accivision",
+    "title": "Accivision",
+    "category": {
+      "id": "Computer vision · Prototipe pelaporan",
+      "en": "Computer vision · Reporting prototype"
+    },
+    "description": {
+      "id": "Prototipe pelaporan kecelakaan dengan form lokasi, deskripsi, dan unggahan foto. Aplikasi web Next.js terhubung ke layanan FastAPI untuk deteksi YOLO dan notifikasi email.",
+      "en": "An accident-reporting prototype with location fields, descriptions, and photo uploads. The Next.js web app connects to FastAPI for YOLO detection and email notifications."
+    },
+    "workflow": {
+      "id": "Form mengirim lokasi, deskripsi, foto, dan ID pengguna. Backend mengunggah foto ke Cloudinary, menjalankan deteksi, lalu mengirim email ketika hasil teratas berkelas car-crash. Respons mencakup status deteksi, status email, dan URL gambar.",
+      "en": "The form sends location, description, photo, and user ID. The backend uploads the photo to Cloudinary, runs detection, and sends email when the first result has the car-crash class. The response includes detection status, email status, and the image URL."
+    },
+    "contribution": {
+      "id": "Repository web dan API menghubungkan form pelaporan dengan layanan pemrosesan gambar. Implementasinya mencakup konversi pilihan wilayah menjadi nama lokasi, unggahan multipart, serta respons hasil deteksi dan email.",
+      "en": "The web and API repositories connect a reporting form with image processing. The implementation converts region selections into place names, sends multipart uploads, and returns detection and email results."
+    },
+    "context": {
+      "id": "Dua repository membentuk satu alur laporan. Kode backend memperlihatkan integrasi penyimpanan gambar, inferensi, dan pengiriman notifikasi untuk prototipe.",
+      "en": "Two repositories form one reporting workflow. The backend code demonstrates image storage, inference, and notification integration for the prototype."
+    },
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "YOLO",
+      "Cloudinary"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Kode web",
+          "en": "Web code"
+        },
+        "href": "https://github.com/Maull09/accivision"
+      },
+      {
+        "label": {
+          "id": "Kode API",
+          "en": "API code"
+        },
+        "href": "https://github.com/Maull09/accivision-api"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-12-20T05:40:20Z",
+      "url": "https://github.com/Maull09/accivision/commit/d72917a64f8b4a8e1810d63fbe50db7ff7a8493d"
+    }
+  },
+  {
     "id": "eyenimal",
     workflow: {
       id: "Foto dari antarmuka Next.js dikirim ke FastAPI untuk diklasifikasikan dengan YOLO. Hasilnya menampilkan lima kandidat sehingga pengguna bisa melihat alternatif ketika dua kelas mendapat skor yang berdekatan. Eksperimen EfficientNet-B3 menggunakan Animals10 dan dievaluasi terpisah dari alur inferensi aplikasi.",
