@@ -151,8 +151,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       "en": "LangGraph coordinates the assistant workflow, while PostgreSQL stores application data. Atomic confirmation and ownership validation preserve the relationship between a draft and its user account when saving."
     },
     "limitations": {
-      "id": "Ekstraksi struk dapat menghasilkan nilai atau kategori yang perlu dikoreksi. Simulasi di halaman ini menggunakan data contoh untuk memperlihatkan tahap peninjauan dan konfirmasi.",
-      "en": "Receipt extraction can produce amounts or categories that need correction. The simulation on this page uses sample data to demonstrate review and confirmation."
+      "id": "Ekstraksi struk dapat menghasilkan nilai atau kategori yang perlu dikoreksi. Pengguna meninjau draf sebelum konfirmasi agar data yang disimpan sesuai dengan transaksi yang dimaksud.",
+      "en": "Receipt extraction can produce amounts or categories that need correction. Users review the draft before confirmation so the saved data matches the intended transaction."
     },
     "steps": [
       {

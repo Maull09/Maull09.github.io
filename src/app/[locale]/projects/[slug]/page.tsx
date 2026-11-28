@@ -4,7 +4,6 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
 import { projectCaseStudies } from "@/content/project-case-studies";
 import { profile } from "@/content/profile";
-import { ReceiptDemo } from "@/components/sections/receipt-demo";
 import { getDictionary, hasLocale, locales } from "@/i18n";
 import { projectMetadata, projectStructuredData, serializeJsonLd } from "@/seo/portfolio";
 
@@ -107,7 +106,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   )}
                 </section>
               ))}
-              {project.id === "finance-tracker" && <ReceiptDemo locale={locale} />}
             </div>
             <aside>
               <section>
