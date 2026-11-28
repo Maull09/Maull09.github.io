@@ -18,9 +18,11 @@ function evaluate(file, context = {}) {
 }
 
 const { profile } = evaluate("src/content/profile.ts");
+const { projects } = evaluate("src/content/projects.ts");
 const configModule = evaluate("src/seo/site-config.ts", { process: { env: {} } });
 const dependencies = {
   "@/content/profile": { profile },
+  "@/content/projects": { projects },
   "@/i18n": { locales: ["id", "en"], getDictionary: (locale) => dictionaries[locale] },
   "./site-config": configModule,
 };
@@ -79,17 +81,24 @@ test("published language pages have distinct canonicals and reciprocal language 
   }
 });
 
-test("sitemap includes only the canonical language pages with matching alternates", () => {
+test("sitemap includes the localized home and project pages with matching alternates", () => {
   const entries = seo.portfolioSitemap(published);
-  assert.equal(entries.length, 2);
+  assert.equal(entries.length, 2 * (1 + projects.length));
   assert.equal(entries[0].url, `${published.url}/id/`);
   assert.equal(entries[1].url, `${published.url}/en/`);
   for (const entry of entries) {
-    assert.equal(entry.alternates.languages["x-default"], `${published.url}/id/`);
+    assert.equal(entry.alternates.languages["x-default"], entry.alternates.languages.id);
+    assert([entry.alternates.languages.id, entry.alternates.languages.en].includes(entry.url));
     assert.equal(entry.lastModified, undefined);
     assert.equal(entry.priority, undefined);
     assert.equal(entry.changeFrequency, undefined);
     assert(!entry.url.includes("#"));
+  }
+  for (const project of projects) {
+    const metadata = seo.projectMetadata(project, "en", published);
+    assert.equal(metadata.alternates.canonical, `${published.url}/en/projects/${project.id}/`);
+    assert.equal(metadata.description, project.description.en);
+    assert(entries.some(({ url }) => url === metadata.alternates.canonical));
   }
   assert.equal(seo.portfolioSitemap().length, 0);
   assert.equal(seo.portfolioSitemap({ ...published, indexable: false }).length, 0);

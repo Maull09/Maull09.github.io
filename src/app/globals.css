@@ -302,6 +302,51 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 .project-details { display: grid; gap: 16px; max-width: 70ch; margin: 12px 0 0; }
 .project-details dt { margin-bottom: 4px; color: var(--text-primary); font-size: 14px; font-weight: 500; }
 .project-details dd { margin: 0; color: var(--text-secondary); }
+.project-workflow { margin-top: 12px; max-width: 70ch; }
+.project-workflow summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.project-workflow summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.project-workflow > p { margin: 0; color: var(--text-secondary); }
+.project-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.project-back { margin-right: auto; padding-block: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.project-page { padding-block: clamp(32px, 6vw, 72px); }
+.project-page-intro { max-width: 70ch; margin-bottom: 28px; }
+.project-page-intro p, .project-page-content p { color: var(--text-secondary); }
+.project-page-intro h1 {
+  margin-block: 10px 16px;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+.project-page-description { font-size: clamp(1rem, 2vw, 1.2rem); }
+.project-page-content {
+  display: grid;
+  gap: 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.project-page-content section + section { margin-top: 24px; }
+.project-page-content h2 { margin-bottom: 8px; font-size: 1.125rem; font-weight: 600; }
+.project-page-content p { max-width: 70ch; }
+.project-page-content .project-links { display: grid; justify-items: start; margin-top: 0; }
+@media (min-width: 800px) {
+  .project-page-content { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
+  .project-page-content aside { border-left: 1px solid var(--border); padding-left: 24px; }
+}
 .project-architecture { margin-top: 24px; }
 .architecture-label { font-weight: 500; }
 .architecture-flow {

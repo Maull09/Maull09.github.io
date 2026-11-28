@@ -62,6 +62,34 @@ before(async () => {
 after(() => server?.kill());
 
 for (const locale of ["id", "en"]) {
+  test(`${locale}: every card opens a standalone localized project page`, async () => {
+    const paths = [...pages[locale].matchAll(new RegExp(`href="(/${locale}/projects/([a-z-]+)/)"`, "g"))];
+    assert.equal(paths.length, 14);
+    const alternate = locale === "id" ? "en" : "id";
+    await Promise.all(paths.map(async ([, path, slug]) => {
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200, path);
+      const html = await response.text();
+      assert.match(html, /<h1>[^<]+<\/h1>/);
+      assert(html.includes(`href="/${locale}/#project-${slug}"`));
+      assert(html.includes(`href="/${alternate}/projects/${slug}/"`));
+      assert(html.includes(`<h2>${messages[locale].projects.workflow}</h2>`));
+    }));
+    assert.equal((await fetch(`${origin}/${locale}/projects/no-such-project/`)).status, 404);
+  });
+
+  test(`${locale}: every project has its own expandable technical workflow`, () => {
+    const articles = [...pages[locale].matchAll(/<article\b[^>]*id="project-[^"]+"[\s\S]*?<\/article>/g)];
+    assert.equal(articles.length, 14);
+    const workflows = articles.map(([article]) => {
+      const details = article.match(/<details class="project-workflow" open=""><summary[^>]*>([^<]+)<\/summary><p>([^<]+)<\/p>/);
+      assert.ok(details, article);
+      assert.equal(details[1], messages[locale].projects.workflow);
+      return details[2];
+    });
+    assert.equal(new Set(workflows).size, articles.length);
+  });
+
   test(`${locale}: localized sections, controls, and metadata are available without JavaScript`, () => {
     const html = pages[locale];
     const dictionary = messages[locale];
@@ -119,6 +147,9 @@ for (const locale of ["id", "en"]) {
         continue;
       } else if (destination.startsWith("/documents/")) {
         assert(documents.some((document) => document.url === destination), `Unknown document: ${destination}`);
+      } else if (destination.startsWith(`/${locale}/projects/`)) {
+        const slug = destination.split("/")[3];
+        assert(ids.includes(`project-${slug}`), `Missing project card: ${destination}`);
       } else if (destination.startsWith("mailto:")) {
         assert.equal(destination, "mailto:maulanafirdaus63@gmail.com");
       } else {
@@ -305,7 +336,7 @@ for (const locale of ["id", "en"]) {
     const html = pages[locale];
     for (const id of ["projects", "papers"]) {
       const section = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?<\\/section>`))[0];
-      assert.doesNotMatch(section, /<details\b|\shidden(?:[=\s>])|content-disclosure/);
+      assert.doesNotMatch(section, /<details\b(?![^>]*\sopen="")|\shidden(?:[=\s>])|content-disclosure/);
       const articles = [...section.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
       assert.equal(articles.length, id === "projects" ? 14 : 8);
       for (const article of articles) {
@@ -791,7 +822,6 @@ test("the page serves both fonts and themes, preserves photo colors, and disable
     assert.equal(response.status, 200);
     const css = await response.text();
     const fonts = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map((match) => match[1].replaceAll('"', ""));
-    assert(fonts.length > 0);
     for (const font of new Set(fonts)) {
       const response = await fetch(new URL(font, `${origin}${path}`));
       assert.equal(response.status, 200, font);
@@ -800,6 +830,7 @@ test("the page serves both fonts and themes, preserves photo colors, and disable
     return css;
   }));
   const css = styles.join("\n");
+  assert.match(css, /url\([^)]*\.woff2/);
   assert.match(css, /font-family\s*:\s*Lora/);
   assert.match(css, /font-family\s*:\s*Manrope/);
   assert.match(css, /data-theme[^}]*dark/);

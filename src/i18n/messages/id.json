@@ -56,6 +56,10 @@
     "evidence": "Lihat dokumentasi",
     "architecture": "Alur arsitektur ML",
     "architectureSource": "Dari pengolahan data hingga prediksi batch dan API.",
+    "workflow": "Alur teknis",
+    "viewDetails": "Lihat detail proyek",
+    "backToProjects": "Kembali ke daftar proyek",
+    "resources": "Tautan proyek",
     "contribution": "Peran & kontribusi",
     "context": "Hasil & konteks",
     "updated": "Diperbarui"

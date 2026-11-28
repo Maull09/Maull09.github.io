@@ -56,6 +56,10 @@
     "evidence": "View documentation",
     "architecture": "ML architecture flow",
     "architectureSource": "From data processing to batch and API predictions.",
+    "workflow": "Technical workflow",
+    "viewDetails": "View project details",
+    "backToProjects": "Back to projects",
+    "resources": "Project links",
     "contribution": "Role & contribution",
     "context": "Results & context",
     "updated": "Updated"
