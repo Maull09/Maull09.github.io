@@ -37,19 +37,24 @@ export function ProjectsSection({ messages, locale }: { messages: Dictionary; lo
                   <dd>{project.context[locale]}</dd>
                 </div>
               </dl>
-              {project.architecture && (
-                <div className="project-architecture">
-                  <p className="architecture-label">{messages.projects.architecture}</p>
-                  <ol className="architecture-flow" aria-label={messages.projects.architecture}>
-                    {project.architecture.map((step) => <li key={step}>{step}</li>)}
-                  </ol>
-                  <p>{messages.projects.architectureSource}</p>
-                </div>
-              )}
+              <details className="project-workflow" open>
+                <summary aria-label={`${messages.projects.workflow} · ${project.title}`}>{messages.projects.workflow}</summary>
+                <p>{project.workflow[locale]}</p>
+                {project.architecture && (
+                  <div className="project-architecture">
+                    <p className="architecture-label">{messages.projects.architecture}</p>
+                    <ol className="architecture-flow" aria-label={messages.projects.architecture}>
+                      {project.architecture.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                    <p>{messages.projects.architectureSource}</p>
+                  </div>
+                )}
+              </details>
               <ul aria-label={messages.controls.technologies} className="technology-list">
                 {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
               <div className="project-links">
+                <a href={`/${locale}/projects/${project.id}/`} aria-label={`${messages.projects.viewDetails} · ${project.title}`}>{messages.projects.viewDetails}</a>
                 {project.links.map((link) => (
                   <a key={link.href} href={link.href} aria-label={`${link.label[locale]}: ${project.title}`}>{link.label[locale]}</a>
                 ))}

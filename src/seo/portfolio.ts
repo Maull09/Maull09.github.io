@@ -1,12 +1,35 @@
 import type { Metadata, MetadataRoute } from "next";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { getDictionary, locales } from "@/i18n";
 import type { Locale } from "@/i18n";
 import { siteConfig } from "./site-config";
 import type { SiteConfig } from "./site-config";
 
-export function languageAlternates(url: string) {
-  return { id: `${url}/id/`, en: `${url}/en/`, "x-default": `${url}/id/` };
+export function languageAlternates(url: string, path = "") {
+  return { id: `${url}/id/${path}`, en: `${url}/en/${path}`, "x-default": `${url}/id/${path}` };
+}
+
+export function projectMetadata(project: Project, locale: Locale, config: SiteConfig = siteConfig): Metadata {
+  const title = `${project.title} | ${profile.shortName}`;
+  const description = project.description[locale];
+  const languages = config.url ? languageAlternates(config.url, `projects/${project.id}/`) : undefined;
+  const canonical = languages?.[locale];
+  const images = config.url && project.image ? [{
+    url: `${config.url}${project.image.src}`,
+    width: project.image.width,
+    height: project.image.height,
+    alt: project.image.alt[locale],
+  }] : [];
+
+  return {
+    title,
+    description,
+    alternates: languages ? { canonical, languages } : undefined,
+    openGraph: { type: "website", title, description, url: canonical, images, siteName: profile.name },
+    twitter: { card: images.length ? "summary_large_image" : "summary", title, description, images },
+  };
 }
 
 export function portfolioMetadata(locale: Locale, config: SiteConfig = siteConfig): Metadata {
@@ -88,8 +111,12 @@ export function serializeJsonLd(data: unknown): string {
 
 export function portfolioSitemap(config: SiteConfig = siteConfig): MetadataRoute.Sitemap {
   if (!config.indexable || !config.url) return [];
-  const languages = languageAlternates(config.url);
-  return locales.map((locale) => ({ url: `${config.url}/${locale}/`, alternates: { languages } }));
+  const url = config.url;
+  const paths = ["", ...projects.map((project) => `projects/${project.id}/`)];
+  return paths.flatMap((path) => {
+    const languages = languageAlternates(url, path);
+    return locales.map((locale) => ({ url: languages[locale], alternates: { languages } }));
+  });
 }
 
 export function portfolioRobots(config: SiteConfig = siteConfig): MetadataRoute.Robots {

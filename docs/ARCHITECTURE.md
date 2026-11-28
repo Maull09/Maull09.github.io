@@ -22,7 +22,7 @@ melalui HTTPS. Default branch adalah `main`; deployment belum diaktifkan.
 
 Pengalaman profesional menampilkan 28 butir dari dua versi CV; enam peran organisasi
 dan kepanitiaan menampilkan delapan butir kontribusi,
-dan Technical Skills memuat delapan kategori teknis dari CV serta proyek terkurasi. Detail proyek dan paper terlihat penuh.
+dan Technical Skills memuat delapan kategori teknis dari CV serta proyek terkurasi. Ringkasan, kontribusi, dan konteks proyek terlihat langsung. Alur teknis di setiap kartu terlihat langsung dalam kedua bahasa dan dapat dilipat.
 
 Pada awal perencanaan, `AGENTS.md` memuat konteks produk lain. Konteks tersebut
 kini sudah diganti dengan portofolio AI engineer sesuai brief yang disepakati.
@@ -43,10 +43,11 @@ serta arsitektur portofolio.
 | Dipakai pada preview | Identitas Mohamad Maulana Firdaus Ramadhan; Voice AI, agentic RAG, dan sistem ML |
 | Disepakati | Hosting GitHub Pages melalui static export dan GitHub Actions |
 | Belum ditentukan | Tulisan tambahan dan domain final; kandidat terbaru maulanafirdaus.app dari Name.com |
-| Opsional | Halaman detail proyek dan artikel lokal jika kontennya siap |
+| Dipakai pada preview | Halaman detail statis setiap proyek di `/{locale}/projects/{slug}/` |
+| Opsional | Artikel lokal jika kontennya siap |
 
 Versi dependensi mengikuti `package.json` dan `package-lock.json`. Setup GitHub
-Pages dijelaskan di [GITHUB_PAGES.md](GITHUB_PAGES.md); route detail tetap opsional.
+Pages dijelaskan di [GITHUB_PAGES.md](GITHUB_PAGES.md). Halaman detail memakai data proyek yang sama dengan kartu, menyediakan tautan kembali ke kartu asal, dan membuka proyek yang sama saat pengunjung berganti bahasa.
 
 ## 2. Ruang lingkup awal
 

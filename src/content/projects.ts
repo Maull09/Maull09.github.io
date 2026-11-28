@@ -1,13 +1,14 @@
 import type { LocalizedText } from "./localized-text";
 import type { DocumentUrl } from "./document-url";
 
-type Project = {
+export type Project = {
   id: string;
   title: string;
   year: string | null;
   lastCommit: { date: string; url: string } | null;
   category: LocalizedText;
   description: LocalizedText;
+  workflow: LocalizedText;
   contribution: LocalizedText;
   context: LocalizedText;
   technologies: string[];
@@ -25,6 +26,10 @@ type Project = {
 export const projects: Project[] = [
   {
     "id": "eyenimal",
+    workflow: {
+      id: "Foto dari antarmuka Next.js dikirim ke FastAPI untuk diklasifikasikan dengan YOLO. Hasilnya menampilkan lima kandidat sehingga pengguna bisa melihat alternatif ketika dua kelas mendapat skor yang berdekatan. Eksperimen EfficientNet-B3 menggunakan Animals10 dan dievaluasi terpisah dari alur inferensi aplikasi.",
+      en: "The Next.js interface sends the uploaded photo to FastAPI for YOLO classification. Showing five candidates lets users see alternatives when class scores are close. The EfficientNet-B3 experiment used Animals10 and was evaluated separately from the app’s inference workflow.",
+    },
     lastCommit: {"date":"2025-06-04T00:34:58Z","url":"https://github.com/Maull09/eyenimal/commit/d8007b969446699cf7cec2187f8f00734f7561b0"},
     year: "2025",
     "title": "EyeNimal",
@@ -78,6 +83,10 @@ export const projects: Project[] = [
   },
   {
     "id": "battletalk",
+    workflow: {
+      id: "Dalam sesi latihan, audio ucapan diubah menjadi teks oleh Whisper. Qwen2.5 yang dijalankan melalui Ollama menggunakan transkrip itu untuk memberi penilaian dan umpan balik, sehingga peserta bisa meninjau hasil latihan setelah berbicara.",
+      en: "During practice, Whisper turns speech audio into text. Qwen2.5 runs through Ollama and uses the transcript to generate a score and feedback that learners can review after speaking.",
+    },
     lastCommit: {"date":"2025-05-14T15:55:48Z","url":"https://github.com/Maull09/battletalk/commit/d11410ef17a6a166fbc5ee22d04e86584e59d281"},
     year: "2025",
     "title": "BattleTalk",
@@ -132,6 +141,10 @@ export const projects: Project[] = [
   },
   {
     "id": "agrotech",
+    workflow: {
+      id: "Data sensor dan foto tanaman mengikuti dua alur. Aplikasi mengambil pembacaan sensor dari endpoint FastAPI untuk memantau kondisi lahan, sedangkan foto diteruskan ke model PyTorch untuk klasifikasi penyakit. Konsultasi AI tersedia sebagai fitur tambahan di aplikasi yang sama.",
+      en: "Sensor readings and plant photos follow two paths. The app fetches readings from FastAPI endpoints to monitor field conditions, while plant photos go to a PyTorch model for disease classification. AI consultation is available in the same app.",
+    },
     lastCommit: {"date":"2025-06-03T02:26:43Z","url":"https://github.com/Maull09/agrotech/commit/7e25d33022cd86f50a581e4df0cf9cb5012323b5"},
     year: null,
     "title": "Agrotech",
@@ -178,6 +191,10 @@ export const projects: Project[] = [
   },
   {
     "id": "flightops-sentinel",
+    workflow: {
+      id: "Feature mart PostgreSQL membatasi masukan pada data yang tersedia 24 jam sebelum jadwal keberangkatan. Pembagian data secara kronologis meniru prediksi pada penerbangan mendatang. Pada holdout, tingkat keterlambatan historis per rute mengungguli logistic regression dan menjadi acuan untuk eksperimen berikutnya.",
+      en: "The PostgreSQL feature mart limits inputs to data available 24 hours before scheduled departure. Chronological splits mimic prediction on future flights. Historical route delay rates outperformed logistic regression on the holdout, providing a benchmark for further experiments.",
+    },
     lastCommit: {"date":"2026-10-02T03:34:12Z","url":"https://github.com/Maull09/flightops-sentinel/commit/64d0da7af355ec2433141740cd90e833fa537f85"},
     year: null,
     "title": "FlightOps Sentinel",
@@ -231,6 +248,10 @@ export const projects: Project[] = [
   },
   {
     "id": "finance-tracker",
+    workflow: {
+      id: "Pengguna dapat mengunggah struk untuk menyiapkan draf transaksi, lalu meninjau draf sebelum mengonfirmasi. LangGraph mengatur langkah asisten, sementara penyimpanan di PostgreSQL dilakukan saat konfirmasi dengan pengecekan kepemilikan data dan penulisan atomik.",
+      en: "Users can upload a receipt to prepare a transaction draft and review it before confirming. LangGraph coordinates the assistant steps. At confirmation, the app checks data ownership and writes the transaction atomically in PostgreSQL.",
+    },
     lastCommit: {"date":"2026-10-11T13:24:25Z","url":"https://github.com/Maull09/finance-tracker/commit/fe37c355464257de764e2740d04dfe09cf3b9b1a"},
     year: null,
     "title": "Finance Tracker",
@@ -286,6 +307,10 @@ export const projects: Project[] = [
   },
   {
     id: "fraud-detection",
+    workflow: {
+      id: "Untuk audio unggahan yang sama, Qwen2-Audio langsung menghasilkan klasifikasi, sementara jalur kedua memakai Whisper untuk membuat transkrip dan Sailor2 untuk menilainya. Streamlit menampilkan kedua prediksi dan transkrip dalam satu tampilan agar hasilnya mudah dibandingkan.",
+      en: "For the same uploaded recording, Qwen2-Audio classifies audio directly while the second path uses Whisper to transcribe it and Sailor2 to classify the text. Streamlit shows both predictions alongside the transcript for comparison.",
+    },
     lastCommit: {"date":"2025-07-10T16:39:57Z","url":"https://github.com/ashhforrd/Fraud-Detection/commit/f333256e03a93f64a22c502f86076a1eaacfa193"},
     year: "2025",
     title: "Fraud Call Detector",
@@ -311,6 +336,10 @@ export const projects: Project[] = [
   },
   {
     id: "fraudsense",
+    workflow: {
+      id: "WebRTC menghubungkan panggilan video antarpengguna. Layanan analisis menerima teks setelah jeda singkat atau menerima unggahan audio, lalu meminta prediksi dari layanan model. Skor risiko disimpan di MongoDB dan hasilnya dikirim ke antarmuka melalui Socket.IO.",
+      en: "WebRTC connects video calls between users. The analysis service receives text after a short debounce or accepts an audio upload, then requests a model prediction. Risk scores are stored in MongoDB and results are sent to the interface through Socket.IO.",
+    },
     lastCommit: {"date":"2025-08-08T04:07:17Z","url":"https://github.com/ashhforrd/FraudSense/commit/4f18286579667c83888a38b577c6684c5a60a57e"},
     year: "2025",
     title: "FraudSense",
@@ -336,6 +365,10 @@ export const projects: Project[] = [
   },
   {
     id: "do-nation",
+    workflow: {
+      id: "Pengunjung dapat menelusuri kampanye dan membuka halaman donasi. Untuk aksi sosial, prototipe juga menyediakan alur partisipasi, dokumentasi kegiatan, dan leaderboard. Next.js menangani antarmuka, sementara Prisma menghubungkan aplikasi dengan data kampanye dan aktivitas di PostgreSQL.",
+      en: "Visitors can browse campaigns and open a donation page. For social initiatives, the prototype also supports participation, activity documentation, and a leaderboard. Next.js handles the interface, and Prisma connects the app to campaign and activity data in PostgreSQL.",
+    },
     lastCommit: {"date":"2024-12-20T14:39:26Z","url":"https://github.com/Maull09/do-nation/commit/c94bfc92a10290363499736d1984d31ef9802356"},
     year: null,
     title: "DoNation",
@@ -363,6 +396,10 @@ export const projects: Project[] = [
   },
   {
     id: "englearn",
+    workflow: {
+      id: "Alur belajar bergerak dari unit ke video dan kuis. Aplikasi web dan mobile memakai API Express untuk mengambil materi dan menyimpan progres. Kuis memberi umpan balik atas pilihan jawaban dan memungkinkan pengguna melanjutkan latihan yang belum selesai.",
+      en: "Learners move from a study unit to a video and quiz. The web and mobile apps use the Express API to fetch lessons and save progress. Quizzes give feedback on selected answers and let learners resume unfinished exercises.",
+    },
     lastCommit: {"date":"2025-01-17T15:06:32Z","url":"https://github.com/Maull09/englearn-mobile/commit/076ae58db21552e0dab6a467828f7a6503c389f3"},
     year: null,
     title: "EngLearn",
@@ -388,6 +425,10 @@ export const projects: Project[] = [
   },
   {
     "id": "chatdoctor",
+    workflow: {
+      id: "Antarmuka Next.js mengirim percakapan ke FastAPI. Layanan Python menjalankan Sailor2-1B-Chat melalui Hugging Face Transformers, lalu mengirim respons kembali ke antarmuka chat. Alur ini mendemonstrasikan percakapan informasi kesehatan berbahasa Indonesia dalam prototipe lomba.",
+      en: "The Next.js interface sends the conversation to FastAPI. The Python service runs Sailor2-1B-Chat through Hugging Face Transformers and returns its reply to the chat interface. This workflow demonstrates Indonesian-language health-information conversations in the competition prototype.",
+    },
     lastCommit: {"date":"2024-12-09T09:45:18Z","url":"https://github.com/ValentinoTriadi/STEIKedokteran/commit/8fa0cb439e1f966f900775f068d7e8be9381db82"},
     year: "2024",
     "title": "ChatDoctor",
@@ -436,6 +477,10 @@ export const projects: Project[] = [
   },
   {
     "id": "roadeye",
+    workflow: {
+      id: "Antarmuka mengelompokkan tampilan CCTV, peta, dan laporan kecelakaan untuk membantu peninjauan kondisi lalu lintas. Di sisi teknis, aplikasi memakai Next.js dan FastAPI. Deteksi anomali dan analisis kepadatan merupakan bagian dari rancangan prototipe.",
+      en: "The interface brings CCTV views, a map, and accident reports together for traffic review. The app uses Next.js and FastAPI. Anomaly detection and traffic-density analysis are part of the prototype design.",
+    },
     lastCommit: {"date":"2024-01-18T16:40:07Z","url":"https://github.com/ValentinoTriadi/RoadEye/commit/dd11eaff31cb5fe4576179b7ce97ecb4d2dd6bca"},
     year: "2024",
     "title": "RoadEye",
@@ -482,6 +527,10 @@ export const projects: Project[] = [
   },
   {
     "id": "marketplace-recommender",
+    workflow: {
+      id: "Nama produk diolah dengan leksikon dan direpresentasikan sebagai vektor TF-IDF. K-Means mengelompokkan katalog, sementara NearestNeighbors mencari produk dengan nama serupa. Dashboard Tableau membantu penjual meninjau distribusi harga, penjualan, dan rating.",
+      en: "Product names are processed with a lexicon and represented as TF-IDF vectors. K-Means groups catalog items, and NearestNeighbors retrieves products with similar names. A Tableau dashboard lets sellers explore prices, sales, and ratings.",
+    },
     lastCommit: null,
     year: "2024",
     "title": "Marketplace Recommender System",
@@ -529,6 +578,10 @@ export const projects: Project[] = [
   },
   {
     "id": "trash-reporting",
+    workflow: {
+      id: "Prototipe menerima foto sebagai masukan untuk deteksi objek dengan YOLOv8. Hasil deteksi dan informasi lokasi digunakan untuk menyusun laporan kepada petugas kebersihan. Evaluasi deteksi menggunakan pembagian terpisah untuk pelatihan, validasi, dan pengujian.",
+      en: "The prototype accepts a photo as input for YOLOv8 object detection. Detection results and location information are used to prepare a report for sanitation staff. Detection evaluation uses separate training, validation, and test splits.",
+    },
     lastCommit: null,
     year: "2024",
     "title": "Trash Reporting System",
@@ -572,6 +625,10 @@ export const projects: Project[] = [
   },
   {
     "id": "grpo-legal-reasoning",
+    workflow: {
+      id: "Notebook menyesuaikan Qwen2.5-14B-Instruct dengan LoRA. GRPO menggunakan fungsi reward untuk menilai beberapa jawaban yang dihasilkan untuk pertanyaan yang sama. Analisis keluaran melengkapi metrik kemiripan teks dengan pemeriksaan halusinasi dan kelengkapan penalaran.",
+      en: "The training notebook adapts Qwen2.5-14B-Instruct with LoRA. GRPO uses a reward function to score multiple answers generated for the same question. Output analysis complements text-similarity metrics with checks for hallucinations and reasoning completeness.",
+    },
     lastCommit: {"date":"2025-07-31T14:46:37Z","url":"https://github.com/Maull09/grpo-indonesian-legal-reasoning/commit/e00dfa679f57da0d012fe3fbbdfe7bf724cd678b"},
     year: "2025",
     "title": "GRPO Indonesian Legal Reasoning",
