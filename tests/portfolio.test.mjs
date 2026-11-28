@@ -74,6 +74,12 @@ for (const locale of ["id", "en"]) {
       assert(html.includes(`href="/${locale}/#project-${slug}"`));
       assert(html.includes(`href="/${alternate}/projects/${slug}/"`));
       assert(html.includes(`<h2>${messages[locale].projects.workflow}</h2>`));
+      assert(html.includes(`<h2>${messages[locale].projects.decisions}</h2>`));
+      assert(html.includes(`<h2>${messages[locale].projects.limitations}</h2>`));
+      assert.match(html, /class="case-study-flow"/);
+      const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      assert.equal(article["@type"], "Article");
+      assert.equal(article.inLanguage, locale);
     }));
     assert.equal((await fetch(`${origin}/${locale}/projects/no-such-project/`)).status, 404);
   });

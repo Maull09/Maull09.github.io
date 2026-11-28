@@ -2,8 +2,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
+import { projectCaseStudies } from "@/content/project-case-studies";
+import { profile } from "@/content/profile";
+import { ReceiptDemo } from "@/components/sections/receipt-demo";
 import { getDictionary, hasLocale, locales } from "@/i18n";
-import { projectMetadata } from "@/seo/portfolio";
+import { projectMetadata, projectStructuredData, serializeJsonLd } from "@/seo/portfolio";
 
 type ProjectPageProps = { params: Promise<{ locale: string; slug: string }> };
 
@@ -30,14 +33,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const messages = getDictionary(locale);
   const labels = messages.projects;
   const image = project.image;
+  const study = projectCaseStudies[project.id];
+  const related = projects.filter((item) => item.id !== project.id)
+    .map((item) => ({ item, score: item.technologies.filter((technology) => project.technologies.includes(technology)).length }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
   const sections = [
+    { title: labels.problem, text: study.problem[locale] },
+    { title: labels.decisions, text: study.decisions[locale] },
     { title: labels.contribution, text: project.contribution[locale] },
     { title: labels.workflow, text: project.workflow[locale], architecture: project.architecture },
     { title: labels.context, text: project.context[locale] },
+    { title: labels.limitations, text: study.limitations[locale] },
   ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectStructuredData(project, locale)) }} />
       <a href="#main-content" className="skip-link">{messages.controls.skipNavigation}</a>
       <header className="project-page-bar site-container">
         <a className="project-back" href={`/${locale}/#project-${project.id}`}>{labels.backToProjects}</a>
@@ -57,7 +70,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <header className="project-page-intro">
             <p>{project.category[locale]}{project.year && ` · ${project.year}`}</p>
             <h1>{project.title}</h1>
+            <p className="case-study-topic">{study.topic[locale]}</p>
             <p className="project-page-description">{project.description[locale]}</p>
+            <p>{labels.writtenBy} <a href={`/${locale}/#about`}>{profile.name}</a></p>
           </header>
           {image && (
             <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
@@ -67,6 +82,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
           <div className="project-page-content">
             <div>
+              <section aria-labelledby="system-flow">
+                <h2 id="system-flow">{labels.diagram}</h2>
+                <p>{labels.diagramHelp}</p>
+                <ol className="case-study-flow">
+                  {study.steps.map((step, index) => (
+                    <li key={step.en}>
+                      <details>
+                        <summary>{step[locale]}</summary>
+                        <p>{[study.problem[locale], project.workflow[locale], study.limitations[locale]][index]}</p>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+              </section>
               {sections.map(({ title, text, architecture }) => (
                 <section key={title}>
                   <h2>{title}</h2>
@@ -78,6 +107,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   )}
                 </section>
               ))}
+              {project.id === "finance-tracker" && <ReceiptDemo locale={locale} />}
             </div>
             <aside>
               <section>
@@ -88,8 +118,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </section>
               <section>
                 <h2>{labels.resources}</h2>
+                <p>{labels.sourceHelp}</p>
                 <div className="project-links">
                   {project.links.map(({ href, label }) => <a key={href} href={href}>{label[locale]}</a>)}
+                </div>
+              </section>
+              <section>
+                <h2>{labels.related}</h2>
+                <div className="project-links">
+                  {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
                 </div>
               </section>
             </aside>

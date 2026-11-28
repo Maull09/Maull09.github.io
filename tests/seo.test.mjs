@@ -19,10 +19,12 @@ function evaluate(file, context = {}) {
 
 const { profile } = evaluate("src/content/profile.ts");
 const { projects } = evaluate("src/content/projects.ts");
+const { projectCaseStudies } = evaluate("src/content/project-case-studies.ts");
 const configModule = evaluate("src/seo/site-config.ts", { process: { env: {} } });
 const dependencies = {
   "@/content/profile": { profile },
   "@/content/projects": { projects },
+  "@/content/project-case-studies": { projectCaseStudies },
   "@/i18n": { locales: ["id", "en"], getDictionary: (locale) => dictionaries[locale] },
   "./site-config": configModule,
 };
@@ -97,7 +99,11 @@ test("sitemap includes the localized home and project pages with matching altern
   for (const project of projects) {
     const metadata = seo.projectMetadata(project, "en", published);
     assert.equal(metadata.alternates.canonical, `${published.url}/en/projects/${project.id}/`);
-    assert.equal(metadata.description, project.description.en);
+    assert.equal(metadata.description, projectCaseStudies[project.id].problem.en);
+    const article = seo.projectStructuredData(project, "en", published);
+    assert.equal(article["@type"], "Article");
+    assert.equal(article.mainEntityOfPage, metadata.alternates.canonical);
+    assert(article.articleBody.includes(projectCaseStudies[project.id].limitations.en));
     assert(entries.some(({ url }) => url === metadata.alternates.canonical));
   }
   assert.equal(seo.portfolioSitemap().length, 0);

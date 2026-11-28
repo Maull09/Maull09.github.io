@@ -2,6 +2,7 @@ import type { Metadata, MetadataRoute } from "next";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import type { Project } from "@/content/projects";
+import { projectCaseStudies } from "@/content/project-case-studies";
 import { getDictionary, locales } from "@/i18n";
 import type { Locale } from "@/i18n";
 import { siteConfig } from "./site-config";
@@ -12,8 +13,9 @@ export function languageAlternates(url: string, path = "") {
 }
 
 export function projectMetadata(project: Project, locale: Locale, config: SiteConfig = siteConfig): Metadata {
-  const title = `${project.title} | ${profile.shortName}`;
-  const description = project.description[locale];
+  const study = projectCaseStudies[project.id];
+  const title = `${project.title} — ${study.topic[locale]}`;
+  const description = study.problem[locale];
   const languages = config.url ? languageAlternates(config.url, `projects/${project.id}/`) : undefined;
   const canonical = languages?.[locale];
   const images = config.url && project.image ? [{
@@ -29,6 +31,22 @@ export function projectMetadata(project: Project, locale: Locale, config: SiteCo
     alternates: languages ? { canonical, languages } : undefined,
     openGraph: { type: "website", title, description, url: canonical, images, siteName: profile.name },
     twitter: { card: images.length ? "summary_large_image" : "summary", title, description, images },
+  };
+}
+
+export function projectStructuredData(project: Project, locale: Locale, config: SiteConfig = siteConfig) {
+  const study = projectCaseStudies[project.id];
+  const url = config.url ? `${config.url}/${locale}/projects/${project.id}/` : undefined;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${project.title} — ${study.topic[locale]}`,
+    description: study.problem[locale],
+    inLanguage: locale,
+    author: { "@type": "Person", name: profile.name, ...(config.url ? { url: `${config.url}/${locale}/#about` } : {}) },
+    ...(url ? { url, mainEntityOfPage: url } : {}),
+    ...(config.url && project.image ? { image: `${config.url}${project.image.src}` } : {}),
+    articleBody: [study.problem[locale], study.decisions[locale], project.contribution[locale], project.workflow[locale], project.context[locale], study.limitations[locale]].join("\n\n"),
   };
 }
 
