@@ -52,6 +52,14 @@
     "portfolioLabel": "Portfolio"
   },
   "projects": {
+    "problem": "Problem and purpose",
+    "decisions": "Technical decisions",
+    "limitations": "Evaluation limits and lessons",
+    "diagram": "Explore the system flow",
+    "diagramHelp": "A conceptual diagram based on the project documentation. Open each stage to read its context.",
+    "writtenBy": "Written by",
+    "related": "Related projects",
+    "sourceHelp": "Code, papers, and supporting material for exploring the implementation and results discussed here.",
     "repository": "View code",
     "evidence": "View documentation",
     "architecture": "ML architecture flow",

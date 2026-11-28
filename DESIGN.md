@@ -432,6 +432,10 @@ disediakan dalam kedua bahasa. Pertahankan anchor section yang sama pada setiap 
 
 ## 10. Verifikasi desain saat implementasi
 
+Halaman studi kasus menambahkan tujuan, keputusan teknis, dan batas evaluasi.
+Diagram konseptual menggunakan urutan vertikal dengan konektor panah dan tahap yang
+dapat dibuka lewat keyboard. Konten utama tersedia pada HTML awal dalam kedua bahasa.
+
 - Uji layout minimal pada lebar 320, 390, 768, 1024, dan 1440 px.
 - Pastikan nama, judul panjang, tombol, dan caption tetap terbaca tanpa overflow.
 - Verifikasi navigasi anchor, menu mobile, keyboard, dan fokus.

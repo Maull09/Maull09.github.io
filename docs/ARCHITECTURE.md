@@ -43,7 +43,7 @@ serta arsitektur portofolio.
 | Dipakai pada preview | Identitas Mohamad Maulana Firdaus Ramadhan; Voice AI, agentic RAG, dan sistem ML |
 | Disepakati | Hosting GitHub Pages melalui static export dan GitHub Actions |
 | Belum ditentukan | Tulisan tambahan dan domain final; kandidat terbaru maulanafirdaus.app dari Name.com |
-| Dipakai pada preview | Halaman detail statis setiap proyek di `/{locale}/projects/{slug}/` |
+| Dipakai pada preview | Studi kasus statis setiap proyek di `/{locale}/projects/{slug}/`, dengan diagram, pembahasan teknis, sumber, dan proyek terkait |
 | Opsional | Artikel lokal jika kontennya siap |
 
 Versi dependensi mengikuti `package.json` dan `package-lock.json`. Setup GitHub

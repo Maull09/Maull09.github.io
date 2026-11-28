@@ -52,6 +52,14 @@
     "portfolioLabel": "Portofolio"
   },
   "projects": {
+    "problem": "Masalah dan tujuan",
+    "decisions": "Keputusan teknis",
+    "limitations": "Batas evaluasi dan pelajaran",
+    "diagram": "Jelajahi alur sistem",
+    "diagramHelp": "Diagram konseptual berdasarkan dokumentasi proyek. Buka tiap tahap untuk membaca konteksnya.",
+    "writtenBy": "Ditulis oleh",
+    "related": "Proyek terkait",
+    "sourceHelp": "Kode, makalah, dan materi pendukung untuk menelusuri implementasi serta hasil yang dibahas.",
     "repository": "Lihat kode",
     "evidence": "Lihat dokumentasi",
     "architecture": "Alur arsitektur ML",
