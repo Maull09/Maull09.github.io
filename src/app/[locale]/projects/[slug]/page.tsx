@@ -77,6 +77,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
               <Image src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
                 sizes={image.kind === "logo" ? "144px" : "(min-width: 1104px) 1040px, 100vw"} />
+              {image.caption && <figcaption>{image.caption[locale]}</figcaption>}
             </figure>
           )}
           <div className="project-page-content">
@@ -121,12 +122,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {project.links.map(({ href, label }) => <a key={href} href={href}>{label[locale]}</a>)}
                 </div>
               </section>
-              <section>
-                <h2>{labels.related}</h2>
-                <div className="project-links">
-                  {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
-                </div>
-              </section>
+              {related.length > 0 && (
+                <section>
+                  <h2>{labels.related}</h2>
+                  <div className="project-links">
+                    {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
+                  </div>
+                </section>
+              )}
             </aside>
           </div>
         </article>

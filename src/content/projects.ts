@@ -18,12 +18,339 @@ export type Project = {
     width: number;
     height: number;
     alt: LocalizedText;
+    caption?: LocalizedText;
     kind?: "logo";
   };
   architecture?: string[];
 };
 
 export const projects: Project[] = [
+  {
+    "id": "wayangwave",
+    "image": {
+      "src": "/images/projects/wayangwave-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pemutar kaset, kartu playlist, dan relasi pengguna untuk WayangWave",
+        "en": "Illustration of a cassette player, playlist cards, and user connections for WayangWave"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
+    "title": "WayangWave",
+    "category": {
+      "id": "Struktur data · Proyek tim",
+      "en": "Data structures · Team project"
+    },
+    "description": {
+      "id": "Simulasi layanan musik berbasis terminal dalam C, dengan katalog lagu, playlist, antrean pemutaran, riwayat, dan relasi antarpengguna.",
+      "en": "A terminal-based music-service simulation in C, with a song catalog, playlists, playback queue, history, and user relationships."
+    },
+    "workflow": {
+      "id": "Perintah terminal mengubah state lagu, antrean, dan playlist. Queue mengatur lagu berikutnya, stack menyimpan riwayat, sedangkan graph merepresentasikan relasi pengguna. SAVE dan LOAD menyimpan serta memuat sesi dari file.",
+      "en": "Terminal commands update song, queue, and playlist state. A queue manages upcoming songs, a stack tracks history, and a graph represents user relationships. SAVE and LOAD persist and restore sessions from files."
+    },
+    "contribution": {
+      "id": "Berkolaborasi sebagai anggota tim enam orang pada tugas besar IF2111 Algoritma dan Struktur Data STI. Implementasi tim mencakup ADT dalam C, pemrosesan perintah, dan penyimpanan state aplikasi.",
+      "en": "Collaborated in a six-member team for the IF2111 Algorithms and Data Structures course project. The team implementation covers C abstract data types, command processing, and application-state persistence."
+    },
+    "context": {
+      "id": "Mencakup perintah musik, pengelolaan playlist, akun, follow/unfollow, dan driver pengujian ADT. Laporan tugas menjelaskan implementasi sistem.",
+      "en": "Includes music commands, playlist management, accounts, follow/unfollow, and ADT test drivers. A course report explains the system implementation."
+    },
+    "technologies": [
+      "C",
+      "Queue",
+      "Stack",
+      "Linked list",
+      "Graph",
+      "Make"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/wayangwave"
+      },
+      {
+        "label": {
+          "id": "Laporan proyek",
+          "en": "Project report"
+        },
+        "href": "https://github.com/Maull09/wayangwave/blob/master/docs/IF2111_TB_03_07.pdf"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2023-11-24T02:57:49Z",
+      "url": "https://github.com/Maull09/wayangwave/commit/61cf90d2968f5566b05292d1cb8466667254e3b7"
+    }
+  },
+  {
+    "id": "michael-vs-lalapan",
+    "image": {
+      "src": "/images/projects/michael-vs-lalapan-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi papan strategi dan modul entitas, state, serta engine untuk Michael vs Lalapan",
+        "en": "Illustration of a strategy board with entity, state, and engine modules for Michael vs Lalapan"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
+    "title": "Michael vs Lalapan",
+    "category": {
+      "id": "Game engineering · Proyek tim",
+      "en": "Game engineering · Team project"
+    },
+    "description": {
+      "id": "Game strategi pertahanan berbasis Java dan Swing untuk tugas OOP, terinspirasi Plants vs. Zombies. Permainan mencakup pemilihan tanaman, gelombang musuh, pengelolaan sumber daya, dan kondisi menang atau kalah.",
+      "en": "A Java and Swing defense-strategy game for an OOP course, inspired by Plants vs. Zombies. It includes plant selection, enemy waves, resource management, and win or lose states."
+    },
+    "workflow": {
+      "id": "Pemilihan pemain masuk ke state permainan. GameEngine menjadwalkan pembaruan state dan repaint antarmuka, sementara kelas tanaman, zombie, dan proyektil menjalankan perilaku masing-masing pada peta.",
+      "en": "Player selections update game state. GameEngine schedules state updates and interface repainting, while plant, zombie, and projectile classes provide their respective behavior on the map."
+    },
+    "contribution": {
+      "id": "Berkolaborasi dalam tim lima orang pada tugas besar IF2212 Pemrograman Berorientasi Objek STI. Nama pemilik tercatat pada daftar kontributor proyek Java dengan antarmuka Swing.",
+      "en": "Collaborated in a five-member team for the IF2212 Object-Oriented Programming course project. The owner is listed among contributors to the Java application with a Swing interface."
+    },
+    "context": {
+      "id": "Struktur kode memisahkan engine, state, antarmuka, entitas, dan pengelola peta. PlantFactory dan ZombieFactory menangani pembuatan jenis entitas permainan.",
+      "en": "The code separates the engine, state, interface, entities, and map management. PlantFactory and ZombieFactory create game entity types."
+    },
+    "technologies": [
+      "Java",
+      "Swing",
+      "OOP",
+      "Factory pattern"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/michael-vs-lalapan"
+      },
+      {
+        "label": {
+          "id": "Game engine",
+          "en": "Game engine"
+        },
+        "href": "https://github.com/Maull09/michael-vs-lalapan/blob/master/src/main/java/data/GameEngine.java"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-05-24T14:56:07Z",
+      "url": "https://github.com/Maull09/michael-vs-lalapan/commit/ea95a343a1a444a70d3277b4204cb3ae0b2c2a39"
+    }
+  },
+  {
+    "id": "magic-cube-solver",
+    "image": {
+      "src": "/images/projects/magic-cube-experiment.png",
+      "width": 1000,
+      "height": 500,
+      "alt": {
+        "id": "Grafik Stochastic Hill Climbing pada Magic Cube Solver: nilai fungsi objektif menurun selama 1.000 iterasi",
+        "en": "Stochastic Hill Climbing chart for Magic Cube Solver: objective function values decrease over 1,000 iterations"
+      },
+      "caption": {
+        "id": "Grafik eksperimen Stochastic Hill Climbing dari repository tim.",
+        "en": "Stochastic Hill Climbing experiment chart from the team repository."
+      }
+    },
+    "title": "Magic Cube Solver",
+    "category": {
+      "id": "Search & optimization · Proyek tim",
+      "en": "Search & optimization · Team project"
+    },
+    "description": {
+      "id": "Eksperimen penyelesaian diagonal magic cube dengan variasi hill climbing, simulated annealing, dan genetic algorithm. Program mencatat nilai objektif, iterasi, serta durasi pencarian.",
+      "en": "A diagonal magic cube solving experiment using hill-climbing variants, simulated annealing, and a genetic algorithm. The program records objective values, iterations, and search duration."
+    },
+    "workflow": {
+      "id": "Susunan kubus awal dievaluasi dan diubah melalui pencarian tetangga. Random restart mengulang steepest ascent dari susunan acak, menyimpan hasil terbaik, dan menghasilkan grafik nilai objektif setiap percobaan.",
+      "en": "An initial cube arrangement is evaluated and updated through neighborhood search. Random restart repeats steepest ascent from random arrangements, retains the best result, and plots objective values for each run."
+    },
+    "contribution": {
+      "id": "Mengimplementasikan Steepest Ascent Hill-Climbing dan Random Restart Hill-Climbing dalam tim empat orang untuk proyek IF3070 Dasar Inteligensi Artifisial.",
+      "en": "Implemented Steepest Ascent Hill-Climbing and Random Restart Hill-Climbing in a four-member team for the IF3070 Introduction to Artificial Intelligence project."
+    },
+    "context": {
+      "id": "Random restart menyimpan state awal/akhir, durasi, jumlah iterasi, dan nilai objektif tiap restart. Grafik membantu membaca kemajuan pencarian dan perbedaan antarpercobaan.",
+      "en": "Random restart records initial and final states, duration, iteration counts, and objective values for each restart. Plots show search progress and differences across runs."
+    },
+    "technologies": [
+      "Python",
+      "Matplotlib",
+      "Hill climbing",
+      "Simulated annealing",
+      "Genetic algorithm"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/magic-cube-solver"
+      },
+      {
+        "label": {
+          "id": "Implementasi random restart",
+          "en": "Random restart implementation"
+        },
+        "href": "https://github.com/Maull09/magic-cube-solver/blob/main/src/algorithms/random_restart_hill_climbing.py"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-11-11T15:04:47Z",
+      "url": "https://github.com/Maull09/magic-cube-solver/commit/7476e918a38595916a2aa0d74ecf530e712f114c"
+    }
+  },
+  {
+    "id": "url-shorten",
+    "image": {
+      "src": "/images/projects/url-shorten-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi rantai panjang menjadi tautan pendek yang terhubung ke penyimpanan data untuk Pendek",
+        "en": "Illustration of a long chain becoming a short link connected to data storage for Pendek"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
+    "title": "Pendek",
+    "category": {
+      "id": "Full-stack engineering · URL shortener",
+      "en": "Full-stack engineering · URL shortener"
+    },
+    "description": {
+      "id": "Pemendek URL dengan kode otomatis atau alias custom, akun pengguna, dashboard pribadi, dan penghitung kunjungan. Antarmuka Next.js tersedia dalam bahasa Indonesia dan Inggris.",
+      "en": "A URL shortener with generated codes or custom aliases, user accounts, a personal dashboard, and visit counters. The Next.js interface supports Indonesian and English."
+    },
+    "workflow": {
+      "id": "Form memvalidasi URL dan alias sebelum menyimpannya di Supabase. Link publik pada /s/KODE mencatat kunjungan lalu mengarahkan pengunjung dengan HTTP 302. Dashboard menggunakan identitas pengguna untuk mengelola link miliknya.",
+      "en": "The form validates URLs and aliases before saving them in Supabase. Public /s/CODE links record a visit and redirect with HTTP 302. The dashboard uses the user’s identity to manage their own links."
+    },
+    "contribution": {
+      "id": "Implementasi mencakup Next.js App Router, autentikasi Supabase, migrasi PostgreSQL, pengelolaan link per akun, dan terjemahan ID/EN. Repository memuat tes untuk alur link, autentikasi, validasi, dan rate limit.",
+      "en": "The implementation covers Next.js App Router, Supabase authentication, PostgreSQL migrations, per-account link management, and ID/EN translations. The repository includes tests for links, authentication, validation, and rate limiting."
+    },
+    "context": {
+      "id": "Alias custom yang bentrok menghasilkan HTTP 409. Counter menghitung pembukaan link berulang, termasuk bot dan preview. Versi belajar memakai rate limit per proses.",
+      "en": "Conflicting custom aliases return HTTP 409. Counters include repeated visits, bots, and link previews. The learning version uses per-process rate limiting."
+    },
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Lihat kode",
+          "en": "View code"
+        },
+        "href": "https://github.com/Maull09/url-shorten"
+      },
+      {
+        "label": {
+          "id": "Arsitektur aplikasi",
+          "en": "Application architecture"
+        },
+        "href": "https://github.com/Maull09/url-shorten/blob/main/docs/ARCHITECTURE.md"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2026-10-13T09:39:07Z",
+      "url": "https://github.com/Maull09/url-shorten/commit/9f1a805fe2d50a94465692f5b1f39f8b40c2c42a"
+    }
+  },
+  {
+    "id": "accivision",
+    "image": {
+      "src": "/images/projects/accivision-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pelaporan kecelakaan dengan kendaraan, kamera, dan pin lokasi untuk Accivision",
+        "en": "Illustration of accident reporting with vehicles, a camera, and a location pin for Accivision"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
+    "title": "Accivision",
+    "category": {
+      "id": "Computer vision · Prototipe pelaporan",
+      "en": "Computer vision · Reporting prototype"
+    },
+    "description": {
+      "id": "Prototipe pelaporan kecelakaan dengan form lokasi, deskripsi, dan unggahan foto. Aplikasi web Next.js terhubung ke layanan FastAPI untuk deteksi YOLO dan notifikasi email.",
+      "en": "An accident-reporting prototype with location fields, descriptions, and photo uploads. The Next.js web app connects to FastAPI for YOLO detection and email notifications."
+    },
+    "workflow": {
+      "id": "Form mengirim lokasi, deskripsi, foto, dan ID pengguna. Backend mengunggah foto ke Cloudinary, menjalankan deteksi, lalu mengirim email ketika hasil teratas berkelas car-crash. Respons mencakup status deteksi, status email, dan URL gambar.",
+      "en": "The form sends location, description, photo, and user ID. The backend uploads the photo to Cloudinary, runs detection, and sends email when the first result has the car-crash class. The response includes detection status, email status, and the image URL."
+    },
+    "contribution": {
+      "id": "Repository web dan API menghubungkan form pelaporan dengan layanan pemrosesan gambar. Implementasinya mencakup konversi pilihan wilayah menjadi nama lokasi, unggahan multipart, serta respons hasil deteksi dan email.",
+      "en": "The web and API repositories connect a reporting form with image processing. The implementation converts region selections into place names, sends multipart uploads, and returns detection and email results."
+    },
+    "context": {
+      "id": "Dua repository membentuk satu alur laporan. Kode backend memperlihatkan integrasi penyimpanan gambar, inferensi, dan pengiriman notifikasi untuk prototipe.",
+      "en": "Two repositories form one reporting workflow. The backend code demonstrates image storage, inference, and notification integration for the prototype."
+    },
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "YOLO",
+      "Cloudinary"
+    ],
+    "links": [
+      {
+        "label": {
+          "id": "Kode web",
+          "en": "Web code"
+        },
+        "href": "https://github.com/Maull09/accivision"
+      },
+      {
+        "label": {
+          "id": "Kode API",
+          "en": "API code"
+        },
+        "href": "https://github.com/Maull09/accivision-api"
+      }
+    ],
+    "year": null,
+    "lastCommit": {
+      "date": "2024-12-20T05:40:20Z",
+      "url": "https://github.com/Maull09/accivision/commit/d72917a64f8b4a8e1810d63fbe50db7ff7a8493d"
+    }
+  },
   {
     "id": "eyenimal",
     workflow: {
@@ -191,6 +518,19 @@ export const projects: Project[] = [
   },
   {
     "id": "flightops-sentinel",
+    "image": {
+      "src": "/images/projects/flightops-sentinel-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pesawat, jadwal, cuaca, dan aliran data untuk FlightOps Sentinel",
+        "en": "Illustration of an aircraft, schedules, weather, and data flow for FlightOps Sentinel"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Feature mart PostgreSQL membatasi masukan pada data yang tersedia 24 jam sebelum jadwal keberangkatan. Pembagian data secara kronologis meniru prediksi pada penerbangan mendatang. Pada holdout, tingkat keterlambatan historis per rute mengungguli logistic regression dan menjadi acuan untuk eksperimen berikutnya.",
       en: "The PostgreSQL feature mart limits inputs to data available 24 hours before scheduled departure. Chronological splits mimic prediction on future flights. Historical route delay rates outperformed logistic regression on the holdout, providing a benchmark for further experiments.",
@@ -307,6 +647,19 @@ export const projects: Project[] = [
   },
   {
     id: "fraud-detection",
+    "image": {
+      "src": "/images/projects/fraud-detection-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi mikrofon dengan jalur analisis gelombang suara dan transkrip untuk Fraud Call Detector",
+        "en": "Illustration of a microphone with waveform and transcript analysis paths for Fraud Call Detector"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Untuk audio unggahan yang sama, Qwen2-Audio langsung menghasilkan klasifikasi, sementara jalur kedua memakai Whisper untuk membuat transkrip dan Sailor2 untuk menilainya. Streamlit menampilkan kedua prediksi dan transkrip dalam satu tampilan agar hasilnya mudah dibandingkan.",
       en: "For the same uploaded recording, Qwen2-Audio classifies audio directly while the second path uses Whisper to transcribe it and Sailor2 to classify the text. Streamlit shows both predictions alongside the transcript for comparison.",
@@ -336,6 +689,19 @@ export const projects: Project[] = [
   },
   {
     id: "fraudsense",
+    "image": {
+      "src": "/images/projects/fraudsense-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi percakapan video dan indikator risiko penipuan untuk FraudSense",
+        "en": "Illustration of a video conversation and a fraud risk indicator for FraudSense"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "WebRTC menghubungkan panggilan video antarpengguna. Layanan analisis menerima teks setelah jeda singkat atau menerima unggahan audio, lalu meminta prediksi dari layanan model. Skor risiko disimpan di MongoDB dan hasilnya dikirim ke antarmuka melalui Socket.IO.",
       en: "WebRTC connects video calls between users. The analysis service receives text after a short debounce or accepts an audio upload, then requests a model prediction. Risk scores are stored in MongoDB and results are sent to the interface through Socket.IO.",
@@ -396,6 +762,19 @@ export const projects: Project[] = [
   },
   {
     id: "englearn",
+    "image": {
+      "src": "/images/projects/englearn-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi buku latihan dan tablet pembelajaran bahasa Inggris untuk EngLearn",
+        "en": "Illustration of an exercise book and an English learning tablet for EngLearn"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Alur belajar bergerak dari unit ke video dan kuis. Aplikasi web dan mobile memakai API Express untuk mengambil materi dan menyimpan progres. Kuis memberi umpan balik atas pilihan jawaban dan memungkinkan pengguna melanjutkan latihan yang belum selesai.",
       en: "Learners move from a study unit to a video and quiz. The web and mobile apps use the Express API to fetch lessons and save progress. Quizzes give feedback on selected answers and let learners resume unfinished exercises.",
@@ -578,6 +957,19 @@ export const projects: Project[] = [
   },
   {
     "id": "trash-reporting",
+    "image": {
+      "src": "/images/projects/trash-reporting-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi kamera mendeteksi sampah di tepi jalan dengan pin lokasi untuk Trash Reporting System",
+        "en": "Illustration of a camera detecting roadside litter with a location pin for Trash Reporting System"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Prototipe menerima foto sebagai masukan untuk deteksi objek dengan YOLOv8. Hasil deteksi dan informasi lokasi digunakan untuk menyusun laporan kepada petugas kebersihan. Evaluasi deteksi menggunakan pembagian terpisah untuk pelatihan, validasi, dan pengujian.",
       en: "The prototype accepts a photo as input for YOLOv8 object detection. Detection results and location information are used to prepare a report for sanitation staff. Detection evaluation uses separate training, validation, and test splits.",
@@ -625,6 +1017,19 @@ export const projects: Project[] = [
   },
   {
     "id": "grpo-legal-reasoning",
+    "image": {
+      "src": "/images/projects/grpo-legal-reasoning-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi timbangan hukum, dokumen, dan alur penalaran bercabang untuk GRPO Indonesian Legal Reasoning",
+        "en": "Illustration of legal scales, documents, and branching reasoning paths for GRPO Indonesian Legal Reasoning"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Notebook menyesuaikan Qwen2.5-14B-Instruct dengan LoRA. GRPO menggunakan fungsi reward untuk menilai beberapa jawaban yang dihasilkan untuk pertanyaan yang sama. Analisis keluaran melengkapi metrik kemiripan teks dengan pemeriksaan halusinasi dan kelengkapan penalaran.",
       en: "The training notebook adapts Qwen2.5-14B-Instruct with LoRA. GRPO uses a reward function to score multiple answers generated for the same question. Output analysis complements text-similarity metrics with checks for hallucinations and reasoning completeness.",

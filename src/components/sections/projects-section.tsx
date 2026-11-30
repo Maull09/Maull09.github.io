@@ -61,7 +61,7 @@ export function ProjectsSection({ messages, locale }: { messages: Dictionary; lo
               </div>
             </div>
             {project.image && (
-              <div className={`project-cover ${project.image.kind === "logo" ? "project-cover-logo" : ""}`}>
+              <figure className={`project-cover ${project.image.kind === "logo" ? "project-cover-logo" : ""}`}>
                 <Image
                   src={project.image.src}
                   alt={project.image.alt[locale]}
@@ -69,7 +69,8 @@ export function ProjectsSection({ messages, locale }: { messages: Dictionary; lo
                   height={project.image.height}
                   sizes={project.image.kind === "logo" ? "144px" : "(min-width: 1024px) 420px, (min-width: 680px) 640px, calc(100vw - 40px)"}
                 />
-              </div>
+                {project.image.caption && <figcaption>{project.image.caption[locale]}</figcaption>}
+              </figure>
             )}
           </article>
         ))}

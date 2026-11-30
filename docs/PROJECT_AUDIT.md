@@ -630,3 +630,51 @@ Hover/fokus keyboard dan reduced motion tetap bekerja. Lebar kelompok diambil
 dari `ResizeObserverEntry.borderBoxSize`, sehingga callback tidak lagi memanggil
 `getBoundingClientRect()` pada ref. Lebar terakhir dipertahankan saat hanya
 viewport yang berubah, dan observer mengabaikan callback setelah cleanup.
+
+## Lima proyek tambahan — 29 November 2026
+
+Pemilik meminta WayangWave, Michael vs Lalapan, Magic Cube Solver, Pendek, dan
+Accivision ditambahkan ke Selected Projects beserta studi kasus ID/EN. Pembacaan
+README, struktur repository, dan sampel kode menjadi dasar konten.
+
+| Proyek | Sumber | Lingkup bukti |
+| --- | --- | --- |
+| WayangWave | [README dan source](https://github.com/Maull09/wayangwave) | Tim enam anggota mencantumkan pemilik. ADT C, perintah playlist, queue, history, graph pengguna, save/load, dan driver ADT. ENHANCE memakai pilihan acak. |
+| Michael vs Lalapan | [README](https://github.com/Maull09/michael-vs-lalapan), GameEngine.java, GamePanel.java, struktur entitas | Tim lima anggota mencantumkan pemilik. Java Swing, game state, timer, factory dan hierarki entitas. Inspirasi Plants vs. Zombies disebut dalam deskripsi. Pembagian komponen individu belum dirinci. |
+| Magic Cube Solver | [README](https://github.com/Maull09/magic-cube-solver), random_restart_hill_climbing.py | README mengatribusikan Steepest Ascent dan Random Restart Hill-Climbing kepada pemilik. Source mencatat iterasi, durasi, nilai objektif, dan grafik. Angka benchmark menunggu hasil eksperimen terkurasi. |
+| Pendek | [README dan source](https://github.com/Maull09/url-shorten) | Alias custom, Auth, dashboard, RLS, migrasi PostgreSQL dan counter atomik. Status versi belajar dan batas counter/rate limit mengikuti README. |
+| Accivision | [Form web](https://github.com/Maull09/accivision/blob/main/app/reporting/reportform.tsx), [API](https://github.com/Maull09/accivision-api/blob/main/main.py) | Satu entri untuk web/API. Multipart lokasi dan foto, Cloudinary, YOLO, email berdasarkan kelas hasil pertama. Tidak tersedia evaluasi akurasi dalam sumber yang dibaca. |
+
+Tanggal update memakai commit terbaru repository pada saat peninjauan. Accivision
+memakai tanggal terbaru dari web dan API. Tahun pengerjaan dibiarkan kosong agar
+tanggal commit tidak diperlakukan sebagai tahun penyelesaian proyek. Pemeriksaan
+ini membaca sumber tanpa menjalankan aplikasi kandidat. Studi kasus memakai
+diagram konseptual dari alur yang telah diperiksa.
+
+## Gambar seluruh proyek — 29 November 2026
+
+Pemilik meminta gambar untuk seluruh 19 proyek dan mengizinkan pembuatan visual
+yang belum tersedia. Delapan aset sebelumnya dipertahankan. Sepuluh ilustrasi
+konseptual dibuat menggunakan ImageGen, diperiksa secara visual, dan dikonversi
+ke WebP 1200 × 800 (31–96 KiB per gambar). Gambar memakai caption asal AI dan
+alt deskriptif ID/EN pada daftar proyek dan halaman detail.
+
+| Aset di public/images/projects | Isi visual dan asal |
+| --- | --- |
+| wayangwave-illustration.webp | Ilustrasi AI: pemutar kaset, playlist, relasi pengguna |
+| michael-vs-lalapan-illustration.webp | Ilustrasi AI: papan strategi abstrak dan modul engine/state/entitas; tidak memakai karakter game pihak ketiga |
+| url-shorten-illustration.webp | Ilustrasi AI: rantai panjang menjadi tautan pendek dan penyimpanan data |
+| accivision-illustration.webp | Ilustrasi AI: kendaraan, kamera, lokasi, dan pelaporan kecelakaan |
+| flightops-sentinel-illustration.webp | Ilustrasi AI: pesawat, jadwal, cuaca, dan aliran data |
+| fraud-detection-illustration.webp | Ilustrasi AI: jalur audio dan transkrip untuk analisis risiko panggilan |
+| fraudsense-illustration.webp | Ilustrasi AI: percakapan video dan indikator risiko |
+| englearn-illustration.webp | Ilustrasi AI: buku latihan dan tablet pembelajaran |
+| trash-reporting-illustration.webp | Ilustrasi AI: kamera, sampah di tepi jalan, dan lokasi |
+| grpo-legal-reasoning-illustration.webp | Ilustrasi AI: timbangan hukum, dokumen, dan penalaran bercabang |
+| magic-cube-experiment.png | Grafik asli tim, Stochastic Hill Climbing, 1000 × 500; [sumber](https://github.com/Maull09/magic-cube-solver/blob/main/src/data/stochastic_hill_climbing_plot_20241111_210740.png) |
+
+Ilustrasi menggambarkan konsep proyek, bukan screenshot aplikasi, hasil model,
+atau bukti performa. Grafik Magic Cube mempertahankan piksel asli dan diberi
+caption algoritma serta sumber tim; grafik tersebut tidak diatribusikan sebagai
+implementasi pribadi pemilik. Open Graph dan Article JSON-LD memakai gambar
+masing-masing proyek melalui metadata yang sudah tersedia.

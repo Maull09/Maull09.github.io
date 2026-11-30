@@ -280,8 +280,30 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 }
 
 .project-cover img { width: 100%; height: auto; object-fit: contain; }
+.project-cover figcaption { padding: 12px 16px; color: #525252; font-size: 13px; line-height: 1.5; }
 .project-cover-logo { aspect-ratio: 3 / 2; padding: 24px; justify-items: center; }
 .project-cover-logo img { width: 144px; max-width: 100%; }
+
+@keyframes project-parallax {
+  from { transform: translateY(calc(-1 * var(--parallax-distance))); }
+  to { transform: translateY(var(--parallax-distance)); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-cover {
+      --parallax-distance: 8px;
+      animation: project-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .project-cover { --parallax-distance: 18px; }
+    }
+  }
+}
+
 .project-content { min-width: 0; }
 .project-year { margin-right: 14px; font-variant-numeric: tabular-nums; }
 .project .project-category { margin: 0 0 6px; color: var(--text-secondary); font-size: 13px; }

@@ -13,7 +13,7 @@ aplikasi, `package.json`, dependensi, atau repositori Git.
 
 Preview lokal kini sudah menggunakan Next.js, React, TypeScript, dan Tailwind CSS.
 Konten CV pemilik kini mengisi profil, pengalaman, organisasi, penghargaan, dan
-sertifikasi dalam ID/EN. Empat belas proyek terkurasi dari GitHub dan CV memakai aset
+sertifikasi dalam ID/EN. Sembilan belas proyek terkurasi dari GitHub dan CV memakai aset
 asli serta alur arsitektur. Speakers menampilkan tiga sesi beserta sertifikat lokal.
 Papers memuat delapan makalah riset yang telah dibaca, diurutkan dari tahun terbaru; Moments menampilkan
 delapan gambar dokumentasi asli. Writings belum mempunyai materi terverifikasi dan tidak dirender.
@@ -209,7 +209,7 @@ identitas stabil dan urutan kurasi yang eksplisit.
 | Certifications | ID, nama, penerbit, tahun, description ID/EN, URL verifikasi |
 | Moments | ID, gambar, alt text, caption, tahun/tanggal opsional, ukuran sumber |
 
-Kurasi saat ini: empat belas proyek, tiga sesi pembicara, delapan makalah riset,
+Kurasi saat ini: sembilan belas proyek, tiga sesi pembicara, delapan makalah riset,
 dan delapan gambar dokumentasi asli.
 Proyek mencantumkan kontribusi dan konteks hasil, serta daftar tautan berlabel ID/EN;
 repository tidak diwajibkan jika sumber yang tersedia hanya presentasi atau sertifikat.
