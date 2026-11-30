@@ -77,6 +77,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
               <Image src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
                 sizes={image.kind === "logo" ? "144px" : "(min-width: 1104px) 1040px, 100vw"} />
+              {image.caption && <figcaption>{image.caption[locale]}</figcaption>}
             </figure>
           )}
           <div className="project-page-content">

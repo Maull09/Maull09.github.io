@@ -18,6 +18,7 @@ export type Project = {
     width: number;
     height: number;
     alt: LocalizedText;
+    caption?: LocalizedText;
     kind?: "logo";
   };
   architecture?: string[];
@@ -26,6 +27,19 @@ export type Project = {
 export const projects: Project[] = [
   {
     "id": "wayangwave",
+    "image": {
+      "src": "/images/projects/wayangwave-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pemutar kaset, kartu playlist, dan relasi pengguna untuk WayangWave",
+        "en": "Illustration of a cassette player, playlist cards, and user connections for WayangWave"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     "title": "WayangWave",
     "category": {
       "id": "Struktur data · Proyek tim",
@@ -79,6 +93,19 @@ export const projects: Project[] = [
   },
   {
     "id": "michael-vs-lalapan",
+    "image": {
+      "src": "/images/projects/michael-vs-lalapan-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi papan strategi dan modul entitas, state, serta engine untuk Michael vs Lalapan",
+        "en": "Illustration of a strategy board with entity, state, and engine modules for Michael vs Lalapan"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     "title": "Michael vs Lalapan",
     "category": {
       "id": "Game engineering · Proyek tim",
@@ -130,6 +157,19 @@ export const projects: Project[] = [
   },
   {
     "id": "magic-cube-solver",
+    "image": {
+      "src": "/images/projects/magic-cube-experiment.png",
+      "width": 1000,
+      "height": 500,
+      "alt": {
+        "id": "Grafik Stochastic Hill Climbing pada Magic Cube Solver: nilai fungsi objektif menurun selama 1.000 iterasi",
+        "en": "Stochastic Hill Climbing chart for Magic Cube Solver: objective function values decrease over 1,000 iterations"
+      },
+      "caption": {
+        "id": "Grafik eksperimen Stochastic Hill Climbing dari repository tim.",
+        "en": "Stochastic Hill Climbing experiment chart from the team repository."
+      }
+    },
     "title": "Magic Cube Solver",
     "category": {
       "id": "Search & optimization · Proyek tim",
@@ -182,6 +222,19 @@ export const projects: Project[] = [
   },
   {
     "id": "url-shorten",
+    "image": {
+      "src": "/images/projects/url-shorten-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi rantai panjang menjadi tautan pendek yang terhubung ke penyimpanan data untuk Pendek",
+        "en": "Illustration of a long chain becoming a short link connected to data storage for Pendek"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     "title": "Pendek",
     "category": {
       "id": "Full-stack engineering · URL shortener",
@@ -234,6 +287,19 @@ export const projects: Project[] = [
   },
   {
     "id": "accivision",
+    "image": {
+      "src": "/images/projects/accivision-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pelaporan kecelakaan dengan kendaraan, kamera, dan pin lokasi untuk Accivision",
+        "en": "Illustration of accident reporting with vehicles, a camera, and a location pin for Accivision"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     "title": "Accivision",
     "category": {
       "id": "Computer vision · Prototipe pelaporan",
@@ -452,6 +518,19 @@ export const projects: Project[] = [
   },
   {
     "id": "flightops-sentinel",
+    "image": {
+      "src": "/images/projects/flightops-sentinel-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi pesawat, jadwal, cuaca, dan aliran data untuk FlightOps Sentinel",
+        "en": "Illustration of an aircraft, schedules, weather, and data flow for FlightOps Sentinel"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Feature mart PostgreSQL membatasi masukan pada data yang tersedia 24 jam sebelum jadwal keberangkatan. Pembagian data secara kronologis meniru prediksi pada penerbangan mendatang. Pada holdout, tingkat keterlambatan historis per rute mengungguli logistic regression dan menjadi acuan untuk eksperimen berikutnya.",
       en: "The PostgreSQL feature mart limits inputs to data available 24 hours before scheduled departure. Chronological splits mimic prediction on future flights. Historical route delay rates outperformed logistic regression on the holdout, providing a benchmark for further experiments.",
@@ -568,6 +647,19 @@ export const projects: Project[] = [
   },
   {
     id: "fraud-detection",
+    "image": {
+      "src": "/images/projects/fraud-detection-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi mikrofon dengan jalur analisis gelombang suara dan transkrip untuk Fraud Call Detector",
+        "en": "Illustration of a microphone with waveform and transcript analysis paths for Fraud Call Detector"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Untuk audio unggahan yang sama, Qwen2-Audio langsung menghasilkan klasifikasi, sementara jalur kedua memakai Whisper untuk membuat transkrip dan Sailor2 untuk menilainya. Streamlit menampilkan kedua prediksi dan transkrip dalam satu tampilan agar hasilnya mudah dibandingkan.",
       en: "For the same uploaded recording, Qwen2-Audio classifies audio directly while the second path uses Whisper to transcribe it and Sailor2 to classify the text. Streamlit shows both predictions alongside the transcript for comparison.",
@@ -597,6 +689,19 @@ export const projects: Project[] = [
   },
   {
     id: "fraudsense",
+    "image": {
+      "src": "/images/projects/fraudsense-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi percakapan video dan indikator risiko penipuan untuk FraudSense",
+        "en": "Illustration of a video conversation and a fraud risk indicator for FraudSense"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "WebRTC menghubungkan panggilan video antarpengguna. Layanan analisis menerima teks setelah jeda singkat atau menerima unggahan audio, lalu meminta prediksi dari layanan model. Skor risiko disimpan di MongoDB dan hasilnya dikirim ke antarmuka melalui Socket.IO.",
       en: "WebRTC connects video calls between users. The analysis service receives text after a short debounce or accepts an audio upload, then requests a model prediction. Risk scores are stored in MongoDB and results are sent to the interface through Socket.IO.",
@@ -657,6 +762,19 @@ export const projects: Project[] = [
   },
   {
     id: "englearn",
+    "image": {
+      "src": "/images/projects/englearn-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi buku latihan dan tablet pembelajaran bahasa Inggris untuk EngLearn",
+        "en": "Illustration of an exercise book and an English learning tablet for EngLearn"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Alur belajar bergerak dari unit ke video dan kuis. Aplikasi web dan mobile memakai API Express untuk mengambil materi dan menyimpan progres. Kuis memberi umpan balik atas pilihan jawaban dan memungkinkan pengguna melanjutkan latihan yang belum selesai.",
       en: "Learners move from a study unit to a video and quiz. The web and mobile apps use the Express API to fetch lessons and save progress. Quizzes give feedback on selected answers and let learners resume unfinished exercises.",
@@ -839,6 +957,19 @@ export const projects: Project[] = [
   },
   {
     "id": "trash-reporting",
+    "image": {
+      "src": "/images/projects/trash-reporting-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi kamera mendeteksi sampah di tepi jalan dengan pin lokasi untuk Trash Reporting System",
+        "en": "Illustration of a camera detecting roadside litter with a location pin for Trash Reporting System"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Prototipe menerima foto sebagai masukan untuk deteksi objek dengan YOLOv8. Hasil deteksi dan informasi lokasi digunakan untuk menyusun laporan kepada petugas kebersihan. Evaluasi deteksi menggunakan pembagian terpisah untuk pelatihan, validasi, dan pengujian.",
       en: "The prototype accepts a photo as input for YOLOv8 object detection. Detection results and location information are used to prepare a report for sanitation staff. Detection evaluation uses separate training, validation, and test splits.",
@@ -886,6 +1017,19 @@ export const projects: Project[] = [
   },
   {
     "id": "grpo-legal-reasoning",
+    "image": {
+      "src": "/images/projects/grpo-legal-reasoning-illustration.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "id": "Ilustrasi timbangan hukum, dokumen, dan alur penalaran bercabang untuk GRPO Indonesian Legal Reasoning",
+        "en": "Illustration of legal scales, documents, and branching reasoning paths for GRPO Indonesian Legal Reasoning"
+      },
+      "caption": {
+        "id": "Ilustrasi konseptual dibuat dengan AI.",
+        "en": "AI-generated conceptual illustration."
+      }
+    },
     workflow: {
       id: "Notebook menyesuaikan Qwen2.5-14B-Instruct dengan LoRA. GRPO menggunakan fungsi reward untuk menilai beberapa jawaban yang dihasilkan untuk pertanyaan yang sama. Analisis keluaran melengkapi metrik kemiripan teks dengan pemeriksaan halusinasi dan kelengkapan penalaran.",
       en: "The training notebook adapts Qwen2.5-14B-Instruct with LoRA. GRPO uses a reward function to score multiple answers generated for the same question. Output analysis complements text-similarity metrics with checks for hallucinations and reasoning completeness.",

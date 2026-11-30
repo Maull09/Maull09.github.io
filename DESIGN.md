@@ -207,10 +207,18 @@ atau kompetisi tetap mengikuti sumbernya dan tidak dianggap tanggal commit.
 Proyek tanpa repository memakai tahun dokumen pada akhir kelompok tahun yang sama;
 jangan mengarang hari atau bulan. Semua judul proyek memakai skala yang sama.
 
-Kurasi diperluas menjadi empat belas proyek. Setiap entri memuat masalah, peran dan
+Kurasi diperluas menjadi sembilan belas proyek. Setiap entri memuat masalah, peran dan
 kontribusi, hasil atau konteks evaluasi, teknologi, dan tautan sumber yang tersedia.
 Prototipe dan eksperimen dinyatakan sesuai tahapnya. Jangan menambahkan repository,
-gambar, demo, atau hasil evaluasi yang tidak tersedia.
+demo, atau hasil evaluasi yang tidak tersedia.
+
+Setiap proyek mempunyai gambar pada daftar dan halaman detail. Prioritaskan aset
+asli; sesuai permintaan pemilik, lengkapi sisanya dengan ilustrasi konseptual AI
+yang relevan. Ilustrasi diberi caption ID/EN yang menjelaskan asalnya, dan grafik
+eksperimen menyebut algoritma serta sumber tim. Caption memakai teks #525252
+berukuran 13 px pada permukaan gambar putih di kedua tema. Pertahankan rasio
+gambar tanpa crop dan sediakan alt deskriptif ID/EN. Ilustrasi bukan bukti UI
+atau hasil evaluasi. Simpan provenance di docs/PROJECT_AUDIT.md.
 
 ### Pengalaman dan organisasi
 

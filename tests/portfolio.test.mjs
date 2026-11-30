@@ -77,9 +77,35 @@ for (const locale of ["id", "en"]) {
       assert(html.includes(`<h2>${messages[locale].projects.decisions}</h2>`));
       assert(html.includes(`<h2>${messages[locale].projects.limitations}</h2>`));
       assert.match(html, /class="case-study-flow"/);
+      const cover = html.match(/<figure class="project-cover[^\"]*">([\s\S]*?)<\/figure>/)?.[1];
+      assert(cover, `Missing detail image: ${slug}`);
+      const imageSource = cover.match(/<img\b[^>]*src="([^"]+)"/)?.[1];
+      assert(imageSource, `Missing image source: ${slug}`);
+      const card = pages[locale].match(new RegExp(`<article[^>]*id="project-${slug}"[\\s\\S]*?<\\/article>`))?.[0];
+      assert(card?.includes(`src="${imageSource}"`), `Home and detail image differ: ${slug}`);
+      const captionMarkup = cover.match(/<figcaption>[\s\S]*?<\/figcaption>/)?.[0];
+      if (captionMarkup) assert(card.includes(captionMarkup), `Home and detail caption differ: ${slug}`);
+      assert.match(cover, /alt="[^"]+"/);
+      assert.match(cover, /width="\d+" height="\d+"/);
+      const imageResponse = await fetch(origin + imageSource);
+      assert.equal(imageResponse.status, 200, imageSource);
+      assert.match(imageResponse.headers.get("content-type"), /image\/(webp|png)/);
+      assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), readFileSync(`public${imageSource}`));
+      if (imageSource.endsWith("-illustration.webp")) {
+        const caption = locale === "id" ? "Ilustrasi konseptual dibuat dengan AI." : "AI-generated conceptual illustration.";
+        assert(cover.includes(`<figcaption>${caption}</figcaption>`));
+      }
+      if (slug === "magic-cube-solver") {
+        assert.match(cover, /<figcaption>[^<]*Stochastic Hill Climbing[^<]*<\/figcaption>/);
+      }
+      if (siteUrl) {
+        assert(html.includes(`property="og:image" content="${siteUrl}${imageSource}"`));
+        assert(html.includes('name="twitter:card" content="summary_large_image"'));
+      }
       const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.equal(article["@type"], "Article");
       assert.equal(article.inLanguage, locale);
+      if (siteUrl) assert.equal(article.image, `${siteUrl}${imageSource}`);
     }));
     assert.equal((await fetch(`${origin}/${locale}/projects/no-such-project/`)).status, 404);
   });
@@ -185,7 +211,7 @@ for (const locale of ["id", "en"]) {
     assert.match(html, /<summary\b[^>]*>Menu<\/summary>/);
     assert(html.includes(`aria-label="${messages[locale].controls.mobileNavigation}"`));
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
-    assert.equal(images.length, 17);
+    assert.equal(images.length, 28);
     for (const image of images) {
       assert.match(image, /alt="[^"]+"/);
       assert.match(image, /width="\d+"/);
@@ -800,9 +826,9 @@ test("all original images are served locally without a runtime image optimizer",
   assert.equal(optimized.status, 404);
   for (const locale of ["id", "en"]) {
     const sources = [...pages[locale].matchAll(/<img\b[^>]*src="([^"]+)"/g)].map((match) => match[1]);
-    assert.equal(sources.length, 17);
+    assert.equal(sources.length, 28);
     for (const source of sources) {
-      assert.match(source, /^\/images\/.*\.webp$/);
+      assert.match(source, /^\/images\/.*\.(webp|png)$/);
       const response = await fetch(origin + source);
       assert.equal(response.status, 200, source);
     }
