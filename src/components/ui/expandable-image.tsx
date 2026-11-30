@@ -37,9 +37,6 @@ export function ExpandableImage({ labels, ...image }: ExpandableImageProps) {
           setOpen(true);
         }}>
         <Image {...image} alt={image.alt} />
-        <span className="image-zoom-hint" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg>
-        </span>
       </a>
       <dialog ref={dialogRef} className="image-dialog" aria-label={`${labels.enlarge}: ${image.alt}`}
         onClose={() => { setOpen(false); setZoomed(false); }}

@@ -217,12 +217,14 @@ asli; lengkapi sisanya dengan foto stok gratis yang ditata ulang atau diagram
 berbasis ikon berlisensi terbuka. Permintaan terbaru menggantikan ilustrasi AI.
 Caption ID/EN menjelaskan asal visual; grafik eksperimen menyebut sumber tim.
 Caption memakai teks #525252
-berukuran 13 px pada permukaan gambar putih di kedua tema. Pertahankan rasio
-gambar tanpa crop dan sediakan alt deskriptif ID/EN. Ilustrasi bukan bukti UI
+berukuran 11 px dengan padding 6 × 10 px dan line-height 1.4 pada permukaan
+gambar putih di kedua tema. Teks caption ringkas, disertai kredit sumber.
+Pertahankan rasio gambar tanpa crop dan sediakan alt deskriptif ID/EN. Ilustrasi bukan bukti UI
 atau hasil evaluasi. Simpan provenance di docs/PROJECT_AUDIT.md dan lisensi aset.
 
 Gambar proyek dan dokumentasi dapat dibuka pada dialog layar besar. Tautan gambar
-tetap membuka file asli tanpa JavaScript. Kontrol perbesar dan tutup berlabel ID/EN,
+tidak memakai ikon overlay; cursor zoom-in dan label aksesibel menandai interaksi.
+Tautan tetap membuka file asli tanpa JavaScript. Kontrol perbesar dan tutup berlabel ID/EN,
 memiliki fokus terlihat, dan dapat dipakai lewat keyboard. Dialog memakai backdrop
 gelap, gambar utuh, tombol tutup 44 px, Escape, serta pengembalian fokus ke pemicu.
 Gunakan native dialog untuk menahan fokus; konten belakang tidak dapat diinteraksikan.

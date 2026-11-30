@@ -37,8 +37,8 @@ export const projects: Project[] = [
         "en": "Editorial composition: headphones with WayangWave playlist, queue, and history flow"
       },
       "caption": {
-        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
-        "en": "Stock photo edited to illustrate the project concept."
+        "id": "Foto stok, diedit.",
+        "en": "Edited stock photo."
       },
       "credit": {
         "label": "Laurent Jollet / Unsplash",
@@ -107,8 +107,8 @@ export const projects: Project[] = [
         "en": "Conceptual diagram of the Michael vs Lalapan game board, entities, game state, and GameEngine"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -240,8 +240,8 @@ export const projects: Project[] = [
         "en": "Diagram of a long URL becoming a short alias through PostgreSQL and an HTTP 302 redirect in Pendek"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -309,8 +309,8 @@ export const projects: Project[] = [
         "en": "Accivision diagram from uploaded photo and location to YOLO detection and reporting notifications"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -544,8 +544,8 @@ export const projects: Project[] = [
         "en": "Airport photo composed with flight data, processing, and monitoring flow for FlightOps Sentinel"
       },
       "caption": {
-        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
-        "en": "Stock photo edited to illustrate the project concept."
+        "id": "Foto stok, diedit.",
+        "en": "Edited stock photo."
       },
       "credit": {
         "label": "Lukas Souza / Unsplash",
@@ -677,8 +677,8 @@ export const projects: Project[] = [
         "en": "Fraud Call Detector diagram comparing Qwen2-Audio with the Whisper to Sailor2 pipeline"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -723,8 +723,8 @@ export const projects: Project[] = [
         "en": "FraudSense diagram of video calls, risk analysis, and live feedback with WebRTC, Socket.IO, and MongoDB"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -800,8 +800,8 @@ export const projects: Project[] = [
         "en": "Book photo composed with EngLearn study units, video lessons, and quiz flow"
       },
       "caption": {
-        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
-        "en": "Stock photo edited to illustrate the project concept."
+        "id": "Foto stok, diedit.",
+        "en": "Edited stock photo."
       },
       "credit": {
         "label": "Annie Spratt / Unsplash",
@@ -999,8 +999,8 @@ export const projects: Project[] = [
         "en": "Diagram of litter photo input, YOLOv8 detection, location, and a sanitation report"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
@@ -1063,8 +1063,8 @@ export const projects: Project[] = [
         "en": "Diagram of legal questions, Qwen2.5 candidate answers with LoRA, and GRPO rewards"
       },
       "caption": {
-        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
-        "en": "Conceptual diagram with openly licensed icons."
+        "id": "Diagram konseptual.",
+        "en": "Conceptual diagram."
       },
       "credit": {
         "label": "Phosphor Icons (MIT)",
