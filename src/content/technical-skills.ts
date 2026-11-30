@@ -59,11 +59,17 @@ export const technicalSkills: SkillGroup[] = [
   {
     "id": "backend",
     "title": {
-      "id": "Backend & API",
-      "en": "Backend & APIs"
+      "id": "Pengembangan aplikasi & API",
+      "en": "Application Development & APIs"
     },
     "technologies": [
       "FastAPI",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Express",
+      "React Native",
+      "Expo",
       "REST APIs",
       "Webhooks",
       "SIP",
@@ -97,12 +103,15 @@ export const technicalSkills: SkillGroup[] = [
     },
     "technologies": [
       "PostgreSQL",
+      "Supabase",
+      "MongoDB",
       "Redis (Queues)",
       "FAISS",
       "Chroma",
       "Pinecone",
       "Qdrant",
-      "Drizzle ORM"
+      "Drizzle ORM",
+      "Prisma"
     ]
   },
   {

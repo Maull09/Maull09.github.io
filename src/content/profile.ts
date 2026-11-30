@@ -25,16 +25,24 @@ export const profile: PublicProfile = {
   },
   "about": [
     {
-      "id": "Saya Mohamad Maulana Firdaus Ramadhan, AI Engineer dengan pengalaman di Neuram dan AI Center ITB. Latar pendidikan saya adalah Sistem dan Teknologi Informasi di Institut Teknologi Bandung.",
-      "en": "I'm Mohamad Maulana Firdaus Ramadhan, an AI Engineer with experience at Neuram and AI Center ITB. My academic background is in Information Systems and Technology at Institut Teknologi Bandung."
+      "id": "Saya Mohamad Maulana Firdaus Ramadhan, seorang AI Engineer dengan latar belakang Sistem dan Teknologi Informasi di Institut Teknologi Bandung. Saya tertarik membangun perangkat lunak yang membantu orang memahami informasi dan menyelesaikan pekerjaan sehari-hari. Minat saya mencakup kecerdasan buatan, pengembangan aplikasi, dan cara keduanya bertemu dalam produk yang mudah digunakan.",
+      "en": "I'm Mohamad Maulana Firdaus Ramadhan, an AI engineer with a background in Information Systems and Technology at Institut Teknologi Bandung. I'm interested in building software that helps people make sense of information and get everyday work done. My interests span artificial intelligence, application development, and how the two come together in products that are easy to use."
     },
     {
-      "id": "Pekerjaan saya mencakup orkestrasi LLM dengan LangChain dan LangGraph, hybrid retrieval dengan Qdrant, evaluasi keluaran AI, serta backend asinkron di AWS. Saya juga mengerjakan computer vision dan klasifikasi sinyal pada perangkat edge.",
-      "en": "My work covers LLM orchestration with LangChain and LangGraph, hybrid retrieval with Qdrant, AI output evaluation, and asynchronous backends on AWS. I also work on computer vision and signal classification on edge devices."
+      "id": "Saat mengerjakan proyek, saya suka mulai dari memahami siapa yang akan memakai sistem dan masalah apa yang mereka hadapi. Dari sana, saya membuat prototipe untuk menguji ide, melihat bagaimana sistem bekerja dengan berbagai masukan, dan memperbaiki bagian yang masih menyulitkan pengguna. Saya juga menikmati pekerjaan di balik layar, seperti menyiapkan data, menghubungkan layanan, dan mengevaluasi hasil agar keputusan teknis bisa dijelaskan.",
+      "en": "On a project, I like to start by understanding who will use the system and what problem they face. From there, I build prototypes to test ideas, see how the system handles different inputs, and improve the parts that still cause friction. I also enjoy the work behind the scenes, from preparing data and connecting services to evaluating results so I can explain the technical decisions I make."
     },
     {
-      "id": "Saya pernah memimpin Data Community HMIF ITB. Saya berbagi tentang data science melalui workshop serta sesi pembicara. Saya juga mengikuti Hology, GEMASTIK, dan FindIT bersama tim.",
-      "en": "I led Data Community HMIF ITB. I share data science through workshops and speaking sessions. I also compete in Hology, GEMASTIK, and FindIT with teams."
+      "id": "Pengalaman saya di tim engineering, riset kampus, dan kompetisi memberi saya kesempatan untuk mengerjakan masalah dengan kebutuhan yang berbeda. Beberapa proyek berangkat dari percakapan suara dan pencarian informasi, sementara yang lain berangkat dari pengolahan gambar atau kebutuhan aplikasi web. Saya menikmati proses menerjemahkan ide menjadi sesuatu yang bisa dicoba, didiskusikan, dan dikembangkan bersama.",
+      "en": "Working in engineering teams, academic research, and competitions has given me the chance to tackle problems with different requirements. Some projects grew out of voice interactions and information retrieval, while others started with image processing or the needs of a web app. I enjoy turning an idea into something people can try, discuss, and develop together."
+    },
+    {
+      "id": "Di luar proyek, saya pernah memimpin Data Community HMIF ITB dan senang berbagi lewat workshop atau sesi diskusi. Menjelaskan sebuah ide ke orang dengan latar belakang berbeda membantu saya memahami kembali pilihan yang saya buat. Ke depan, saya ingin terus mendalami cara membangun sistem yang mudah diuji, dipahami, dan dirawat seiring bertambahnya kebutuhan pengguna.",
+      "en": "Outside project work, I led Data Community HMIF ITB and enjoy sharing what I've learned through workshops and discussions. Explaining an idea to people with different backgrounds helps me revisit the choices I made. I want to keep learning how to build systems that are easy to test, understand, and maintain as users' needs evolve."
+    },
+    {
+      "id": "Ke depan, saya ingin mendalami proyek yang mempertemukan AI, otomasi, data science, dan machine learning engineering. Saya tertarik memakai data untuk memahami langkah mana yang paling banyak menyita waktu, lalu menguji apakah AI bisa membantu, misalnya dengan mengelompokkan permintaan yang masuk atau menyiapkan draf untuk ditinjau. Saya juga ingin belajar lebih jauh tentang cara membawa model ke produksi dan memantau kinerjanya saat pola data berubah.",
+      "en": "I want to work on more projects that bring together AI, automation, data science, and machine learning engineering. I'm interested in using data to understand which steps take the most time, then testing where AI can help, such as sorting incoming requests or preparing drafts for review. I also want to learn more about deploying models and monitoring their performance as data patterns change."
     }
   ],
   "contact": {

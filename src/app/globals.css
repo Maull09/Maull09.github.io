@@ -302,21 +302,21 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 .image-dialog .image-dialog-content > p { max-width: none; margin: 0; color: #ddd; font-size: 13px; line-height: 1.5; }
 
 @keyframes project-parallax {
-  from { transform: translateY(calc(-1 * var(--parallax-distance))); }
-  to { transform: translateY(var(--parallax-distance)); }
+  from { translate: 0 calc(-1 * var(--parallax-distance)); }
+  to { translate: 0 var(--parallax-distance); }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .project-cover {
+    .project-cover:not(.project-cover-logo) {
       --parallax-distance: 8px;
-      animation: project-parallax linear both;
+      animation: project-parallax auto linear both;
       animation-timeline: view();
-      animation-range: entry 0% exit 100%;
+      animation-range: cover;
     }
 
     @media (min-width: 1024px) {
-      .project-cover { --parallax-distance: 18px; }
+      .project-cover:not(.project-cover-logo) { --parallax-distance: 22px; }
     }
   }
 }
