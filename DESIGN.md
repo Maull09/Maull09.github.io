@@ -436,11 +436,10 @@ Preview ini harus diganti dengan konten nyata sebelum publikasi.
   reduced motion dan kegagalan JavaScript tetap menyajikan seluruh isi.
 - Hormati `prefers-reduced-motion`, termasuk pada smooth scrolling.
 - Gambar proyek pada daftar dan studi kasus memakai parallax berbasis scroll:
-  seluruh figure beserta caption bergeser dari -18 px ke 18 px di desktop,
-  dan -8 px ke 8 px di bawah 1024 px. Gunakan transform tanpa crop atau zoom.
-  Asumsi: gerakan halus memberi kedalaman saat pengunjung menelusuri karya;
-  teks dan tautan tetap stabil agar kegiatan membaca tidak terganggu.
-  CSS view timeline mengatur progres sesuai posisi gambar di viewport.
+  hanya pratinjau gambar non-logo yang bergerak di dalam bingkai. Gunakan
+  pembesaran secukupnya agar tepi gambar tetap menutupi bingkai. Caption, logo,
+  dan gambar ukuran penuh di dialog tetap diam.
+  CSS view timeline mengikuti posisi bingkai di viewport.
   Efek hanya aktif saat browser mendukung timeline dan reduced motion tidak
   diminta; browser lain menampilkan gambar statis. Tidak perlu JavaScript tambahan.
 - Teks normal memenuhi kontras minimal 4.5:1; teks besar minimal 3:1.

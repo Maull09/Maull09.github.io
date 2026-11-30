@@ -302,21 +302,33 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 .image-dialog .image-dialog-content > p { max-width: none; margin: 0; color: #ddd; font-size: 13px; line-height: 1.5; }
 
 @keyframes project-parallax {
-  from { transform: translateY(calc(-1 * var(--parallax-distance))); }
-  to { transform: translateY(var(--parallax-distance)); }
+  from { transform: translateY(calc(-1 * var(--parallax-distance))) scale(var(--parallax-scale)); }
+  to { transform: translateY(var(--parallax-distance)) scale(var(--parallax-scale)); }
 }
 
-@supports (animation-timeline: view()) {
+@supports (view-timeline-name: --project-cover) and (animation-timeline: --project-cover) {
   @media (prefers-reduced-motion: no-preference) {
-    .project-cover {
-      --parallax-distance: 8px;
-      animation: project-parallax linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
+    .project-cover:not(.project-cover-logo) {
+      view-timeline-name: --project-cover;
+    }
+
+    .project-cover:not(.project-cover-logo) > .image-zoom-trigger {
+      --parallax-distance: 5%;
+      --parallax-scale: 1.12;
+      overflow: clip;
+    }
+
+    .project-cover:not(.project-cover-logo) > .image-zoom-trigger > img {
+      animation: project-parallax auto linear both;
+      animation-timeline: --project-cover;
+      animation-range: cover;
     }
 
     @media (min-width: 1024px) {
-      .project-cover { --parallax-distance: 18px; }
+      .project-cover:not(.project-cover-logo) > .image-zoom-trigger {
+        --parallax-distance: 9%;
+        --parallax-scale: 1.2;
+      }
     }
   }
 }

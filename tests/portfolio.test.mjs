@@ -388,8 +388,13 @@ for (const locale of ["id", "en"]) {
     const html = pages[locale];
     assert.match(html, /<h1 id="hero-heading">Mohamad Maulana Firdaus Ramadhan<\/h1>/);
     assert.match(html, /href="#skills"/);
+    const about = html.match(/<div class="about-copy">([\s\S]*?)<\/div>/)[1];
+    assert.equal([...about.matchAll(/<p>/g)].length, 4);
     const skills = html.match(/<section id="skills"[\s\S]*?<\/section>/)[0];
     assert.equal([...skills.matchAll(/<dt>/g)].length, 8);
+    for (const technology of ["Next.js", "React Native", "Tailwind CSS", "Express", "Supabase", "MongoDB", "Prisma"]) {
+      assert(skills.includes(technology), `Missing project technology: ${technology}`);
+    }
     for (const technology of ["Shell Scripting", "Transformer Architecture", "LoRA", "Quantization (GPTQ)", "Kubernetes (K8s)", "Hugging Face", "NumPy", "OpenCV", "FAISS", "Chroma", "Redis (Queues)", "FastAPI", "REST APIs", "Webhooks", "SIP", "Twilio", "ElevenLabs", "GEPA", "BM25", "Langfuse", "MLflow", "Airflow", "QLoRA", "GRPO"]) {
       assert(skills.includes(technology), `Missing CV skill: ${technology}`);
     }
