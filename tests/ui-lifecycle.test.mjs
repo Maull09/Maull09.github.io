@@ -6,6 +6,80 @@ import ts from "typescript";
 
 const jsxRuntime = { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) };
 
+function mountReveal(reduced = false) {
+  const effects = [], observers = [], animations = [];
+  const preference = {
+    matches: reduced,
+    addEventListener: (_, listener) => { preference.change = listener; },
+    removeEventListener: () => { preference.change = null; },
+  };
+  class Target {
+    constructor(top) { this.top = top; }
+    getBoundingClientRect() { return { top: this.top }; }
+    contains() { return false; }
+    animate() {
+      const animation = { cancelled: false, cancel() { this.cancelled = true; } };
+      animations.push(animation);
+      return animation;
+    }
+  }
+  class Observer {
+    targets = new Set();
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe(target) { this.targets.add(target); }
+    unobserve(target) { this.targets.delete(target); }
+    disconnect() { this.targets.clear(); }
+    enter(target) { this.callback([{ target, isIntersecting: true }]); }
+  }
+  const visible = new Target(100), below = new Target(1200);
+  const { ScrollReveal } = evaluate("src/components/ui/scroll-reveal.tsx", {
+    react: { useEffect: (effect) => effects.push(effect) },
+    "next/navigation": { usePathname: () => "/id/" },
+  }, {
+    window: { innerHeight: 800, IntersectionObserver: Observer, matchMedia: () => preference },
+    Element: Target, IntersectionObserver: Observer,
+    document: { activeElement: null, querySelectorAll: () => [visible, below] },
+  });
+  ScrollReveal();
+  const cleanup = effects[0]();
+  return { preference, observers, animations, visible, below, cleanup };
+}
+
+test("scroll reveal skips initial content and animates each new block only once", () => {
+  const page = mountReveal();
+  const observer = page.observers[0];
+  assert(!observer.targets.has(page.visible));
+  assert(observer.targets.has(page.below));
+  observer.enter(page.below);
+  observer.enter(page.below);
+  assert.equal(page.animations.length, 1);
+  assert(!observer.targets.has(page.below));
+  page.cleanup();
+});
+
+test("reduced motion cancels running reveals and preserves once-only behavior", () => {
+  const page = mountReveal();
+  page.observers[0].enter(page.below);
+  page.preference.matches = true;
+  page.preference.change();
+  assert(page.animations[0].cancelled);
+  page.preference.matches = false;
+  page.preference.change();
+  assert(!page.observers.at(-1).targets.has(page.below));
+  page.cleanup();
+});
+
+test("reveal stays static for reduced motion and ignores callbacks after unmount", () => {
+  const reduced = mountReveal(true);
+  assert.equal(reduced.observers.length, 0);
+  reduced.cleanup();
+  const page = mountReveal();
+  page.cleanup();
+  page.observers[0].enter(page.below);
+  assert.equal(page.animations.length, 0);
+  assert.equal(page.preference.change, null);
+});
+
 function evaluate(file, dependencies, globals = {}) {
   const exports = {};
   const code = ts.transpileModule(readFileSync(file, "utf8"), {

@@ -35,6 +35,13 @@
     "backToTop": "Back to top",
     "technologies": "Project technologies"
   },
+  "images": {
+    "enlarge": "Enlarge image",
+    "close": "Close",
+    "zoom": "Zoom 100%",
+    "fit": "Fit to screen",
+    "original": "Open full size"
+  },
   "theme": {
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode",

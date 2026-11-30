@@ -3,7 +3,8 @@
 Portofolio memakai static export Next.js. `npm run build` menghasilkan `out/`;
 GitHub Pages menyajikan file tersebut tanpa server Node.js. Repository publik
 [Maull09/Maull09.github.io](https://github.com/Maull09/Maull09.github.io) sudah dibuat
-dan folder lokal terhubung melalui HTTPS. Deployment belum diaktifkan.
+dan folder lokal terhubung melalui HTTPS. Pada 1 Desember 2026, deployment aktif
+di `https://maulanafirdaus.tech`; URL GitHub Pages mengarah ke domain tersebut.
 
 ## Repository dan aktivasi
 
@@ -47,6 +48,35 @@ lint, build, TypeScript, serta seluruh tes terhadap export statis. Hanya job dep
 memiliki izin `pages: write` dan `id-token: write`; tidak memerlukan PAT tambahan.
 
 ## URL dan indexing
+
+Pemeriksaan publik pada 1 Desember 2026: `/id/` mengirim canonical domain
+`maulanafirdaus.tech` dan metadata `index, follow`; `/robots.txt` mengizinkan crawl
+dan menunjuk `https://maulanafirdaus.tech/sitemap.xml`. Sitemap berisi 40 halaman
+(2 homepage dan 38 studi kasus). Generator mengikuti data proyek, menambahkan
+URL gambar pada homepage dan setiap studi kasus, dan mempertahankan hreflang
+ID/EN/x-default. File `out/sitemap.xml` dibuat oleh production build; jangan
+mengedit atau mengunggah salinan sitemap secara manual.
+
+Untuk mengirimnya ke Google Search Console:
+
+1. Tambahkan property domain `maulanafirdaus.tech` dan verifikasi dengan TXT DNS
+   yang diberikan Search Console. Alternatifnya, pilih property URL-prefix
+   `https://maulanafirdaus.tech/` dan ikuti metode verifikasi yang tersedia.
+2. Setelah verifikasi, buka **Sitemaps**, isi
+   `https://maulanafirdaus.tech/sitemap.xml`, lalu **Submit**. Bila kolom sudah
+   menampilkan domain sebagai prefix, cukup isi `sitemap.xml`.
+3. Buka **URL Inspection**, periksa `https://maulanafirdaus.tech/id/` dan halaman
+   proyek utama, jalankan **Test live URL**, lalu **Request indexing**.
+4. Pantau status sitemap dan Page indexing. Setelah PR di-merge dan deploy
+   berhasil, URL sitemap yang sama menyajikan versi baru secara otomatis.
+
+Verifikasi dan submission dilakukan melalui akun Google pemilik; pemeriksaan
+HTTP di atas tidak membuktikan bahwa Google telah mengindeks halaman. Google
+menentukan jadwal crawl dan keputusan indexing, sehingga submission tidak
+menjamin langsung muncul di hasil pencarian.
+
+Referensi: [request crawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl),
+[image sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps).
 
 Workflow mengambil `SITE_URL` dari output `actions/configure-pages`, sesuai URL
 yang ditetapkan di **Settings → Pages**. Domain belum dimasukkan ke source code.

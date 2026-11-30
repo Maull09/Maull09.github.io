@@ -6,6 +6,7 @@ import { hasLocale, locales } from "@/i18n";
 import type { LocaleRouteProps } from "@/i18n";
 import { portfolioMetadata } from "@/seo/portfolio";
 import { ThemeInitializer } from "@/components/layout/theme-initializer";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import "../globals.css";
 
 const lora = Lora({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-lora", display: "swap" });
@@ -33,7 +34,7 @@ export default async function RootLayout({ children, params }: LocaleRouteProps 
         <noscript><style>{".theme-toggle { display: none; }"}</style></noscript>
         <noscript><style>{".marquee .marquee-track { animation: none; width: auto; } .marquee .marquee-track > .marquee-group { flex-wrap: wrap; width: 100%; min-width: 0; } .marquee .marquee-copy { display: none; }"}</style></noscript>
       </head>
-      <body>{children}</body>
+      <body>{children}<ScrollReveal /></body>
     </html>
   );
 }

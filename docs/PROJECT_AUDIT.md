@@ -678,3 +678,35 @@ atau bukti performa. Grafik Magic Cube mempertahankan piksel asli dan diberi
 caption algoritma serta sumber tim; grafik tersebut tidak diatribusikan sebagai
 implementasi pribadi pemilik. Open Graph dan Article JSON-LD memakai gambar
 masing-masing proyek melalui metadata yang sudah tersedia.
+
+## Penggantian ilustrasi dan interaksi gambar — 1 Desember 2026
+
+Sesuai permintaan terbaru, sepuluh ilustrasi AI dihapus dari aset aktif dan
+diganti komposisi editorial non-generatif. Delapan aset asli sebelumnya dan
+grafik eksperimen Magic Cube dipertahankan. Tiga foto stok Unsplash dipotong,
+diturunkan saturasinya, dan ditata dengan judul serta alur teknis proyek:
+
+| Proyek | Foto dan fotografer | Lisensi |
+| --- | --- | --- |
+| WayangWave | [Headphones on a laptop — Laurent Jollet](https://unsplash.com/photos/black-and-gray-headphones-on-macbook-pro-btSph6zI4do) | Unsplash License |
+| FlightOps Sentinel | [Airplanes on the runway — Lukas Souza](https://unsplash.com/photos/airplanes-on-the-runway-tARVxRwzMg0) | Unsplash License |
+| EngLearn | [Open book — Annie Spratt](https://unsplash.com/photos/selective-focus-photography-of-opened-book-IQrPWwuTf5M) | Unsplash License |
+
+Ketujuh proyek lain memakai diagram alur/struktur khusus dengan aset
+[Phosphor Icons](https://github.com/phosphor-icons/react) 2.1.10 (MIT), diubah
+ukuran, warna, dan penataannya. Diagram Michael vs Lalapan menggambarkan struktur
+game dan papan konseptual, bukan screenshot gameplay. Diagram proyek lainnya
+mengikuti alur yang sudah tercatat dalam studi kasus. Foto stok tidak dimaksudkan
+sebagai dokumentasi operasional proyek atau dukungan merek yang terlihat pada foto.
+
+Sumber SVG yang bisa diedit ada di `assets/project-covers/`. Manifest `sources.json`
+merekam sumber, modifikasi, dimensi, dan hash keluaran. Kredit tampak pada caption
+ID/EN dan pada gambar; pemberitahuan lisensi MIT tersedia di
+`public/images/projects/LICENSES.txt`. Keluaran WebP 1200 × 800 dilayani lokal,
+tanpa hotlink atau pemanggilan layanan stok dari browser pengunjung.
+
+Gambar proyek dan Moments kini mempunyai tautan untuk memperbesar pada native
+dialog. Escape, tombol tutup, fokus keyboard, dan pemulihan scroll dipertahankan;
+tautan tetap membuka gambar asli ketika JavaScript tidak tersedia. Reveal berjalan
+sekali untuk blok yang masuk viewport dan menghormati reduced motion. Sitemap
+tetap memakai generator yang sama dengan tambahan URL gambar.

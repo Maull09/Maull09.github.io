@@ -1,5 +1,6 @@
 import { moments } from "@/content/moments";
-import Image from "next/image";
+import { ExpandableImage } from "@/components/ui/expandable-image";
+import { getDictionary } from "@/i18n";
 import { Section } from "@/components/ui/section";
 import type { Locale } from "@/i18n";
 
@@ -11,7 +12,8 @@ export function MomentsSection({ title, locale }: { title: string; locale: Local
         {moments.map((moment) => (
           <figure key={moment.id} className="moment">
             <div className="moment-frame">
-              <Image
+              <ExpandableImage
+                labels={getDictionary(locale).images}
                 className="moment-photo"
                 src={moment.image.src}
                 alt={moment.image.alt[locale]}

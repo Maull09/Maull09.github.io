@@ -91,9 +91,11 @@ for (const locale of ["id", "en"]) {
       assert.equal(imageResponse.status, 200, imageSource);
       assert.match(imageResponse.headers.get("content-type"), /image\/(webp|png)/);
       assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), readFileSync(`public${imageSource}`));
-      if (imageSource.endsWith("-illustration.webp")) {
-        const caption = locale === "id" ? "Ilustrasi konseptual dibuat dengan AI." : "AI-generated conceptual illustration.";
-        assert(cover.includes(`<figcaption>${caption}</figcaption>`));
+      assert(cover.includes(`class="image-zoom-trigger" href="${imageSource}"`));
+      assert(cover.includes(messages[locale].images.enlarge));
+      if (imageSource.endsWith("-cover.webp")) {
+        assert.match(cover, /<figcaption>[\s\S]*?<a href="https:\/\/(unsplash.com|github.com\/phosphor-icons)/);
+        assert.doesNotMatch(cover, /AI-generated|dibuat dengan AI/);
       }
       if (slug === "magic-cube-solver") {
         assert.match(cover, /<figcaption>[^<]*Stochastic Hill Climbing[^<]*<\/figcaption>/);
@@ -179,6 +181,8 @@ for (const locale of ["id", "en"]) {
         continue;
       } else if (destination.startsWith("/documents/")) {
         assert(documents.some((document) => document.url === destination), `Unknown document: ${destination}`);
+      } else if (destination.startsWith("/images/")) {
+        assert(html.includes(`src="${destination}"`), `Image link must open a displayed asset: ${destination}`);
       } else if (destination.startsWith(`/${locale}/projects/`)) {
         const slug = destination.split("/")[3];
         assert(ids.includes(`project-${slug}`), `Missing project card: ${destination}`);
@@ -187,7 +191,7 @@ for (const locale of ["id", "en"]) {
       } else {
         const url = new URL(destination);
         assert.equal(url.protocol, "https:");
-        assert(["github.com", "www.linkedin.com", "drive.google.com", "docs.google.com", "www.datacamp.com", "www.freecodecamp.org"].includes(url.hostname));
+        assert(["github.com", "unsplash.com", "www.linkedin.com", "drive.google.com", "docs.google.com", "www.datacamp.com", "www.freecodecamp.org"].includes(url.hostname));
       }
     }
     const activeLanguages = [...html.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
@@ -846,6 +850,22 @@ test("new gallery images serve the reviewed WebP assets", async () => {
   }
 });
 
+test("edited project covers match the reviewed assets and preserve source licenses", async () => {
+  const sources = JSON.parse(readFileSync("assets/project-covers/sources.json", "utf8"));
+  assert.equal(sources.length, 10);
+  for (const source of sources) {
+    const response = await fetch(origin + source.output);
+    assert.equal(response.status, 200);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), source.sha256);
+    assert(readFileSync(source.sourceSvg, "utf8").includes('viewBox="0 0 1200 800"'));
+    assert(!pages.id.includes(`${source.id}-illustration.webp`));
+  }
+  const licenses = await fetch(`${origin}/images/projects/LICENSES.txt`);
+  assert.equal(licenses.status, 200);
+  assert.match(await licenses.text(), /Copyright \(c\) 2020 Phosphor Icons/);
+});
+
 test("the page serves both fonts and themes, preserves photo colors, and disables marquee motion when requested", async () => {
   const stylesheets = [...pages.id.matchAll(/<link\b[^>]*>/g)]
     .map((match) => match[0])
@@ -926,6 +946,8 @@ test("robots and sitemap advertise only an explicitly indexable production site"
       return [`${siteUrl}/${locale}/`, ...projectPaths.map((path) => siteUrl + path)];
     });
     const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+    assert.match(sitemap, /xmlns:image="http:\/\/www.google.com\/schemas\/sitemap-image\/1.1"/);
+    assert.equal([...sitemap.matchAll(/<image:loc>/g)].length, 76);
     const actualUrls = entries.map((entry) => entry.match(/<loc>([^<]+)<\/loc>/)[1]);
     assert.deepEqual(actualUrls.toSorted(), expectedUrls.toSorted());
     for (const entry of entries) {

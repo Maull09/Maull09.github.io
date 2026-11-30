@@ -280,9 +280,26 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 }
 
 .project-cover img { width: 100%; height: auto; object-fit: contain; }
-.project-cover figcaption { padding: 12px 16px; color: #525252; font-size: 13px; line-height: 1.5; }
+.project-cover figcaption { padding: 6px 10px; color: #525252; font-size: 11px; line-height: 1.4; }
+.project-cover figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 .project-cover-logo { aspect-ratio: 3 / 2; padding: 24px; justify-items: center; }
-.project-cover-logo img { width: 144px; max-width: 100%; }
+.project-cover-logo > .image-zoom-trigger { width: 144px; max-width: 100%; }
+.image-zoom-trigger { display: block; position: relative; cursor: zoom-in; border-radius: inherit; }
+.image-zoom-trigger:focus-visible { outline-offset: -3px; outline-color: #000; box-shadow: inset 0 0 0 5px #fff; }
+.moment-frame > .image-zoom-trigger { height: 100%; }
+.image-dialog { position: fixed; inset: 0; margin: auto; padding: 20px; border: 0; width: min(1280px, 100%); max-width: 100%; max-height: 100dvh; background: transparent; color: #fff; }
+.image-dialog::backdrop { background: rgb(0 0 0 / 92%); }
+.image-dialog-content { display: grid; gap: 12px; }
+.image-dialog-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; font-size: 14px; }
+.image-dialog-toolbar a { margin-right: auto; }
+.image-dialog-toolbar a { text-decoration: underline; text-underline-offset: 4px; }
+.image-dialog-toolbar button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px; border: 1px solid #aaa; border-radius: 4px; color: #fff; background: #222; cursor: pointer; }
+.image-dialog-toolbar button span { font-size: 26px; line-height: 1; }
+.image-dialog :focus-visible { outline-color: #fff; }
+.image-dialog-viewport { overflow: auto; max-height: 70dvh; border-radius: 4px; background: #fff; }
+.image-dialog .image-dialog-viewport img { display: block; width: 100%; height: auto; max-height: 70dvh; object-fit: contain; }
+.image-dialog .image-dialog-viewport[data-zoomed] img { max-width: none; max-height: none; }
+.image-dialog .image-dialog-content > p { max-width: none; margin: 0; color: #ddd; font-size: 13px; line-height: 1.5; }
 
 @keyframes project-parallax {
   from { transform: translateY(calc(-1 * var(--parallax-distance))); }

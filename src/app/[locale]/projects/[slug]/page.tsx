@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ExpandableImage } from "@/components/ui/expandable-image";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
@@ -75,9 +75,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </header>
           {image && (
             <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
-              <Image src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
+              <ExpandableImage labels={messages.images} src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
                 sizes={image.kind === "logo" ? "144px" : "(min-width: 1104px) 1040px, 100vw"} />
-              {image.caption && <figcaption>{image.caption[locale]}</figcaption>}
+              {image.caption && <figcaption>{image.caption[locale]}{image.credit && <> <a href={image.credit.href}>{image.credit.label}</a></>}</figcaption>}
             </figure>
           )}
           <div className="project-page-content">
