@@ -102,7 +102,7 @@ export const experience: ExperienceEntry[] = [
       "id": "Okt — Des 2025",
       "en": "Oct — Dec 2025"
     },
-    "role": "AI Research Assistant (RAISA Project – SKK Migas)",
+    "role": "AI Research Assistant",
     "organization": "AI Center ITB",
     "location": {
       "id": "Bandung, Indonesia",

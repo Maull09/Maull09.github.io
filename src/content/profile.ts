@@ -39,6 +39,10 @@ export const profile: PublicProfile = {
     {
       "id": "Di luar proyek, saya pernah memimpin Data Community HMIF ITB dan senang berbagi lewat workshop atau sesi diskusi. Menjelaskan sebuah ide ke orang dengan latar belakang berbeda membantu saya memahami kembali pilihan yang saya buat. Ke depan, saya ingin terus mendalami cara membangun sistem yang mudah diuji, dipahami, dan dirawat seiring bertambahnya kebutuhan pengguna.",
       "en": "Outside project work, I led Data Community HMIF ITB and enjoy sharing what I've learned through workshops and discussions. Explaining an idea to people with different backgrounds helps me revisit the choices I made. I want to keep learning how to build systems that are easy to test, understand, and maintain as users' needs evolve."
+    },
+    {
+      "id": "Ke depan, saya ingin mendalami proyek yang mempertemukan AI, otomasi, data science, dan machine learning engineering. Saya tertarik memakai data untuk memahami langkah mana yang paling banyak menyita waktu, lalu menguji apakah AI bisa membantu, misalnya dengan mengelompokkan permintaan yang masuk atau menyiapkan draf untuk ditinjau. Saya juga ingin belajar lebih jauh tentang cara membawa model ke produksi dan memantau kinerjanya saat pola data berubah.",
+      "en": "I want to work on more projects that bring together AI, automation, data science, and machine learning engineering. I'm interested in using data to understand which steps take the most time, then testing where AI can help, such as sorting incoming requests or preparing drafts for review. I also want to learn more about deploying models and monitoring their performance as data patterns change."
     }
   ],
   "contact": {
