@@ -436,9 +436,8 @@ Preview ini harus diganti dengan konten nyata sebelum publikasi.
   reduced motion dan kegagalan JavaScript tetap menyajikan seluruh isi.
 - Hormati `prefers-reduced-motion`, termasuk pada smooth scrolling.
 - Gambar proyek pada daftar dan studi kasus memakai parallax berbasis scroll:
-  hanya pratinjau gambar non-logo yang bergerak di dalam bingkai. Gunakan
-  pembesaran secukupnya agar tepi gambar tetap menutupi bingkai. Caption, logo,
-  dan gambar ukuran penuh di dialog tetap diam.
+  bingkai pratinjau non-logo bergerak bersama gambar dan caption, dengan
+  ukuran dan komposisi gambar tetap utuh. Logo tetap diam.
   CSS view timeline mengikuti posisi bingkai di viewport.
   Efek hanya aktif saat browser mendukung timeline dan reduced motion tidak
   diminta; browser lain menampilkan gambar statis. Tidak perlu JavaScript tambahan.
