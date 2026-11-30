@@ -1,0 +1,170 @@
+[
+  {
+    "id": "wayangwave",
+    "output": "/images/projects/wayangwave-cover.webp",
+    "sourceSvg": "assets/project-covers/wayangwave.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "71b0e09331d2f66e0c474c31f5e09cc1599415e96fa76b0659daf671b761c445",
+    "photo": {
+      "author": "Laurent Jollet",
+      "page": "https://unsplash.com/photos/black-and-gray-headphones-on-macbook-pro-btSph6zI4do",
+      "original": "https://images.unsplash.com/photo-1615653021002-63d3bc821ac6",
+      "license": "https://unsplash.com/license",
+      "changes": "Crop, reduced saturation, project title, workflow labels and icons"
+    },
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "flightops-sentinel",
+    "output": "/images/projects/flightops-sentinel-cover.webp",
+    "sourceSvg": "assets/project-covers/flightops-sentinel.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "a5ac8cbaa16aa13301c4ee55ee53e3a29fa82e53540dfe9555f65bfbe1b1dc22",
+    "photo": {
+      "author": "Lukas Souza",
+      "page": "https://unsplash.com/photos/airplanes-on-the-runway-tARVxRwzMg0",
+      "original": "https://images.unsplash.com/photo-1658970484712-03e2b79bacec",
+      "license": "https://unsplash.com/license",
+      "changes": "Crop, reduced saturation, project title, workflow labels and icons"
+    },
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "englearn",
+    "output": "/images/projects/englearn-cover.webp",
+    "sourceSvg": "assets/project-covers/englearn.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "bbec4182bda561d83b5c9af078f6d1178cce3b8f22e9046a2c5ce2be5c083b4d",
+    "photo": {
+      "author": "Annie Spratt",
+      "page": "https://unsplash.com/photos/selective-focus-photography-of-opened-book-IQrPWwuTf5M",
+      "original": "https://images.unsplash.com/photo-1532348374062-fee19177e98f",
+      "license": "https://unsplash.com/license",
+      "changes": "Crop, reduced saturation, project title, workflow labels and icons"
+    },
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "michael-vs-lalapan",
+    "output": "/images/projects/michael-vs-lalapan-cover.webp",
+    "sourceSvg": "assets/project-covers/michael-vs-lalapan.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "7ccd7ef6ed24ac1c9127fbdd4da1eaccd88aa3a71ab8b8718c2ffd1b9d5a5237",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "url-shorten",
+    "output": "/images/projects/url-shorten-cover.webp",
+    "sourceSvg": "assets/project-covers/url-shorten.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "697078394275619fa0330fdab03849d59d0bb9f7c20f65cda895bd556b4ea25f",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "fraud-detection",
+    "output": "/images/projects/fraud-detection-cover.webp",
+    "sourceSvg": "assets/project-covers/fraud-detection.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "3baf22982cf946d2c1fd79ae254fbccec7e33603ca9f86b2643728d9861bf476",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "fraudsense",
+    "output": "/images/projects/fraudsense-cover.webp",
+    "sourceSvg": "assets/project-covers/fraudsense.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "8b76641d3690e9e7e7f8805629d11f9fe3f2136ccfdc4aac292a96d4a4bbef5c",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "accivision",
+    "output": "/images/projects/accivision-cover.webp",
+    "sourceSvg": "assets/project-covers/accivision.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "c15275f3ce643d79cd5822d45a630bc77315a7d08e2ba1d682a58a29037f6548",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "trash-reporting",
+    "output": "/images/projects/trash-reporting-cover.webp",
+    "sourceSvg": "assets/project-covers/trash-reporting.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "64a8ec3ef1d0b0ee26e1fb7a85ab674e3682c4344e963dd41455f5967aaf6d4c",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  },
+  {
+    "id": "grpo-legal-reasoning",
+    "output": "/images/projects/grpo-legal-reasoning-cover.webp",
+    "sourceSvg": "assets/project-covers/grpo-legal-reasoning.svg",
+    "width": 1200,
+    "height": 800,
+    "sha256": "b789669baf903d40b4493f522fafc0628dff1a216d4bdd8ca80b4ba86cd83d12",
+    "photo": null,
+    "icons": {
+      "source": "https://github.com/phosphor-icons/react",
+      "version": "2.1.10",
+      "license": "MIT",
+      "changes": "Size, color and arrangement in project-specific diagrams"
+    }
+  }
+]

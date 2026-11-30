@@ -19,6 +19,7 @@ export type Project = {
     height: number;
     alt: LocalizedText;
     caption?: LocalizedText;
+    credit?: { label: string; href: DocumentUrl };
     kind?: "logo";
   };
   architecture?: string[];
@@ -28,16 +29,20 @@ export const projects: Project[] = [
   {
     "id": "wayangwave",
     "image": {
-      "src": "/images/projects/wayangwave-illustration.webp",
+      "src": "/images/projects/wayangwave-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi pemutar kaset, kartu playlist, dan relasi pengguna untuk WayangWave",
-        "en": "Illustration of a cassette player, playlist cards, and user connections for WayangWave"
+        "id": "Komposisi editorial: foto headphone dengan alur playlist, antrean, dan riwayat WayangWave",
+        "en": "Editorial composition: headphones with WayangWave playlist, queue, and history flow"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
+        "en": "Stock photo edited to illustrate the project concept."
+      },
+      "credit": {
+        "label": "Laurent Jollet / Unsplash",
+        "href": "https://unsplash.com/photos/black-and-gray-headphones-on-macbook-pro-btSph6zI4do"
       }
     },
     "title": "WayangWave",
@@ -94,16 +99,20 @@ export const projects: Project[] = [
   {
     "id": "michael-vs-lalapan",
     "image": {
-      "src": "/images/projects/michael-vs-lalapan-illustration.webp",
+      "src": "/images/projects/michael-vs-lalapan-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi papan strategi dan modul entitas, state, serta engine untuk Michael vs Lalapan",
-        "en": "Illustration of a strategy board with entity, state, and engine modules for Michael vs Lalapan"
+        "id": "Diagram konseptual papan permainan, entitas, game state, dan GameEngine Michael vs Lalapan",
+        "en": "Conceptual diagram of the Michael vs Lalapan game board, entities, game state, and GameEngine"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     "title": "Michael vs Lalapan",
@@ -223,16 +232,20 @@ export const projects: Project[] = [
   {
     "id": "url-shorten",
     "image": {
-      "src": "/images/projects/url-shorten-illustration.webp",
+      "src": "/images/projects/url-shorten-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi rantai panjang menjadi tautan pendek yang terhubung ke penyimpanan data untuk Pendek",
-        "en": "Illustration of a long chain becoming a short link connected to data storage for Pendek"
+        "id": "Diagram URL panjang menjadi alias pendek melalui PostgreSQL dan redirect HTTP 302 pada Pendek",
+        "en": "Diagram of a long URL becoming a short alias through PostgreSQL and an HTTP 302 redirect in Pendek"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     "title": "Pendek",
@@ -288,16 +301,20 @@ export const projects: Project[] = [
   {
     "id": "accivision",
     "image": {
-      "src": "/images/projects/accivision-illustration.webp",
+      "src": "/images/projects/accivision-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi pelaporan kecelakaan dengan kendaraan, kamera, dan pin lokasi untuk Accivision",
-        "en": "Illustration of accident reporting with vehicles, a camera, and a location pin for Accivision"
+        "id": "Diagram Accivision dari unggahan foto dan lokasi menuju deteksi YOLO dan notifikasi laporan",
+        "en": "Accivision diagram from uploaded photo and location to YOLO detection and reporting notifications"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     "title": "Accivision",
@@ -519,16 +536,20 @@ export const projects: Project[] = [
   {
     "id": "flightops-sentinel",
     "image": {
-      "src": "/images/projects/flightops-sentinel-illustration.webp",
+      "src": "/images/projects/flightops-sentinel-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi pesawat, jadwal, cuaca, dan aliran data untuk FlightOps Sentinel",
-        "en": "Illustration of an aircraft, schedules, weather, and data flow for FlightOps Sentinel"
+        "id": "Foto bandara yang ditata dengan alur data penerbangan, pemrosesan, dan monitoring FlightOps Sentinel",
+        "en": "Airport photo composed with flight data, processing, and monitoring flow for FlightOps Sentinel"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
+        "en": "Stock photo edited to illustrate the project concept."
+      },
+      "credit": {
+        "label": "Lukas Souza / Unsplash",
+        "href": "https://unsplash.com/photos/airplanes-on-the-runway-tARVxRwzMg0"
       }
     },
     workflow: {
@@ -648,16 +669,20 @@ export const projects: Project[] = [
   {
     id: "fraud-detection",
     "image": {
-      "src": "/images/projects/fraud-detection-illustration.webp",
+      "src": "/images/projects/fraud-detection-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi mikrofon dengan jalur analisis gelombang suara dan transkrip untuk Fraud Call Detector",
-        "en": "Illustration of a microphone with waveform and transcript analysis paths for Fraud Call Detector"
+        "id": "Diagram dua jalur Fraud Call Detector: Qwen2-Audio dan Whisper ke Sailor2 untuk perbandingan hasil",
+        "en": "Fraud Call Detector diagram comparing Qwen2-Audio with the Whisper to Sailor2 pipeline"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     workflow: {
@@ -690,16 +715,20 @@ export const projects: Project[] = [
   {
     id: "fraudsense",
     "image": {
-      "src": "/images/projects/fraudsense-illustration.webp",
+      "src": "/images/projects/fraudsense-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi percakapan video dan indikator risiko penipuan untuk FraudSense",
-        "en": "Illustration of a video conversation and a fraud risk indicator for FraudSense"
+        "id": "Diagram panggilan video, analisis risiko, dan umpan balik FraudSense dengan WebRTC, Socket.IO, dan MongoDB",
+        "en": "FraudSense diagram of video calls, risk analysis, and live feedback with WebRTC, Socket.IO, and MongoDB"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     workflow: {
@@ -763,16 +792,20 @@ export const projects: Project[] = [
   {
     id: "englearn",
     "image": {
-      "src": "/images/projects/englearn-illustration.webp",
+      "src": "/images/projects/englearn-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi buku latihan dan tablet pembelajaran bahasa Inggris untuk EngLearn",
-        "en": "Illustration of an exercise book and an English learning tablet for EngLearn"
+        "id": "Foto buku yang ditata dengan alur unit belajar, video, dan kuis EngLearn",
+        "en": "Book photo composed with EngLearn study units, video lessons, and quiz flow"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Foto stok ditata ulang untuk menggambarkan konsep proyek.",
+        "en": "Stock photo edited to illustrate the project concept."
+      },
+      "credit": {
+        "label": "Annie Spratt / Unsplash",
+        "href": "https://unsplash.com/photos/selective-focus-photography-of-opened-book-IQrPWwuTf5M"
       }
     },
     workflow: {
@@ -958,16 +991,20 @@ export const projects: Project[] = [
   {
     "id": "trash-reporting",
     "image": {
-      "src": "/images/projects/trash-reporting-illustration.webp",
+      "src": "/images/projects/trash-reporting-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi kamera mendeteksi sampah di tepi jalan dengan pin lokasi untuk Trash Reporting System",
-        "en": "Illustration of a camera detecting roadside litter with a location pin for Trash Reporting System"
+        "id": "Diagram foto sampah, deteksi YOLOv8, lokasi, dan laporan kepada petugas kebersihan",
+        "en": "Diagram of litter photo input, YOLOv8 detection, location, and a sanitation report"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     workflow: {
@@ -1018,16 +1055,20 @@ export const projects: Project[] = [
   {
     "id": "grpo-legal-reasoning",
     "image": {
-      "src": "/images/projects/grpo-legal-reasoning-illustration.webp",
+      "src": "/images/projects/grpo-legal-reasoning-cover.webp",
       "width": 1200,
       "height": 800,
       "alt": {
-        "id": "Ilustrasi timbangan hukum, dokumen, dan alur penalaran bercabang untuk GRPO Indonesian Legal Reasoning",
-        "en": "Illustration of legal scales, documents, and branching reasoning paths for GRPO Indonesian Legal Reasoning"
+        "id": "Diagram pertanyaan hukum, kandidat jawaban Qwen2.5 dengan LoRA, dan reward GRPO",
+        "en": "Diagram of legal questions, Qwen2.5 candidate answers with LoRA, and GRPO rewards"
       },
       "caption": {
-        "id": "Ilustrasi konseptual dibuat dengan AI.",
-        "en": "AI-generated conceptual illustration."
+        "id": "Diagram konseptual dengan ikon berlisensi terbuka.",
+        "en": "Conceptual diagram with openly licensed icons."
+      },
+      "credit": {
+        "label": "Phosphor Icons (MIT)",
+        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
       }
     },
     workflow: {

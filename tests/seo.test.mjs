@@ -94,6 +94,8 @@ test("sitemap includes the localized home and project pages with matching altern
     assert.equal(entry.lastModified, undefined);
     assert.equal(entry.priority, undefined);
     assert.equal(entry.changeFrequency, undefined);
+    assert(entry.images.length > 0);
+    assert(entry.images.every((image) => image.startsWith(`${published.url}/images/projects/`)));
     assert(!entry.url.includes("#"));
   }
   for (const project of projects) {
@@ -105,6 +107,8 @@ test("sitemap includes the localized home and project pages with matching altern
     assert.equal(article.mainEntityOfPage, metadata.alternates.canonical);
     assert(article.articleBody.includes(projectCaseStudies[project.id].limitations.en));
     assert(entries.some(({ url }) => url === metadata.alternates.canonical));
+    const entry = entries.find(({ url }) => url === metadata.alternates.canonical);
+    assert.equal(entry.images.join(), `${published.url}${project.image.src}`);
   }
   assert.equal(seo.portfolioSitemap().length, 0);
   assert.equal(seo.portfolioSitemap({ ...published, indexable: false }).length, 0);

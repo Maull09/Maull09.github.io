@@ -1,5 +1,5 @@
 import { projects } from "@/content/projects";
-import Image from "next/image";
+import { ExpandableImage } from "@/components/ui/expandable-image";
 import { Section } from "@/components/ui/section";
 import type { Dictionary, Locale } from "@/i18n";
 
@@ -62,14 +62,15 @@ export function ProjectsSection({ messages, locale }: { messages: Dictionary; lo
             </div>
             {project.image && (
               <figure className={`project-cover ${project.image.kind === "logo" ? "project-cover-logo" : ""}`}>
-                <Image
+                <ExpandableImage
+                  labels={messages.images}
                   src={project.image.src}
                   alt={project.image.alt[locale]}
                   width={project.image.width}
                   height={project.image.height}
                   sizes={project.image.kind === "logo" ? "144px" : "(min-width: 1024px) 420px, (min-width: 680px) 640px, calc(100vw - 40px)"}
                 />
-                {project.image.caption && <figcaption>{project.image.caption[locale]}</figcaption>}
+                {project.image.caption && <figcaption>{project.image.caption[locale]}{project.image.credit && <> <a href={project.image.credit.href}>{project.image.credit.label}</a></>}</figcaption>}
               </figure>
             )}
           </article>

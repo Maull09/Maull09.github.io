@@ -213,12 +213,22 @@ Prototipe dan eksperimen dinyatakan sesuai tahapnya. Jangan menambahkan reposito
 demo, atau hasil evaluasi yang tidak tersedia.
 
 Setiap proyek mempunyai gambar pada daftar dan halaman detail. Prioritaskan aset
-asli; sesuai permintaan pemilik, lengkapi sisanya dengan ilustrasi konseptual AI
-yang relevan. Ilustrasi diberi caption ID/EN yang menjelaskan asalnya, dan grafik
-eksperimen menyebut algoritma serta sumber tim. Caption memakai teks #525252
+asli; lengkapi sisanya dengan foto stok gratis yang ditata ulang atau diagram
+berbasis ikon berlisensi terbuka. Permintaan terbaru menggantikan ilustrasi AI.
+Caption ID/EN menjelaskan asal visual; grafik eksperimen menyebut sumber tim.
+Caption memakai teks #525252
 berukuran 13 px pada permukaan gambar putih di kedua tema. Pertahankan rasio
 gambar tanpa crop dan sediakan alt deskriptif ID/EN. Ilustrasi bukan bukti UI
-atau hasil evaluasi. Simpan provenance di docs/PROJECT_AUDIT.md.
+atau hasil evaluasi. Simpan provenance di docs/PROJECT_AUDIT.md dan lisensi aset.
+
+Gambar proyek dan dokumentasi dapat dibuka pada dialog layar besar. Tautan gambar
+tetap membuka file asli tanpa JavaScript. Kontrol perbesar dan tutup berlabel ID/EN,
+memiliki fokus terlihat, dan dapat dipakai lewat keyboard. Dialog memakai backdrop
+gelap, gambar utuh, tombol tutup 44 px, Escape, serta pengembalian fokus ke pemicu.
+Gunakan native dialog untuk menahan fokus; konten belakang tidak dapat diinteraksikan.
+Sediakan Zoom 100% untuk membaca diagram pada ukuran asli dengan area scroll,
+serta kontrol sesuaikan layar. Tombol tutup menerima fokus pertama; Tab tetap
+berputar pada kontrol dialog dan area gambar saat zoom aktif.
 
 ### Pengalaman dan organisasi
 
@@ -417,6 +427,11 @@ Preview ini harus diganti dengan konten nyata sebelum publikasi.
 - Halaman ini tidak memakai animasi pembuka; interaksi disclosure menggunakan kontrol native.
 - Motion menggunakan opacity atau transform dan tidak menggeser layout.
 - Isi tetap terlihat tanpa JavaScript dan tanpa animasi.
+- Reveal berjalan sekali saat judul section, isi proyek, entri pengalaman, dan
+  bagian studi kasus memasuki viewport: opacity 0.2 ke 1, translasi 12 px ke 0,
+  durasi 420 ms. Konten yang sudah terlihat saat halaman dibuka tidak dianimasikan.
+  IntersectionObserver memicu animasi tanpa menyembunyikan konten sebelumnya;
+  reduced motion dan kegagalan JavaScript tetap menyajikan seluruh isi.
 - Hormati `prefers-reduced-motion`, termasuk pada smooth scrolling.
 - Gambar proyek pada daftar dan studi kasus memakai parallax berbasis scroll:
   seluruh figure beserta caption bergeser dari -18 px ke 18 px di desktop,

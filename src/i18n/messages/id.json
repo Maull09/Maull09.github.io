@@ -35,6 +35,13 @@
     "backToTop": "Kembali ke atas",
     "technologies": "Teknologi proyek"
   },
+  "images": {
+    "enlarge": "Perbesar gambar",
+    "close": "Tutup",
+    "zoom": "Zoom 100%",
+    "fit": "Sesuaikan layar",
+    "original": "Buka ukuran asli"
+  },
   "theme": {
     "switchToDark": "Ganti ke mode gelap",
     "switchToLight": "Ganti ke mode terang",

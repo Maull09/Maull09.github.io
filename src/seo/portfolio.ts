@@ -130,10 +130,16 @@ export function serializeJsonLd(data: unknown): string {
 export function portfolioSitemap(config: SiteConfig = siteConfig): MetadataRoute.Sitemap {
   if (!config.indexable || !config.url) return [];
   const url = config.url;
-  const paths = ["", ...projects.map((project) => `projects/${project.id}/`)];
-  return paths.flatMap((path) => {
+  const pages = [
+    { path: "", images: projects.flatMap((project) => project.image ? [`${url}${project.image.src}`] : []) },
+    ...projects.map((project) => ({
+      path: `projects/${project.id}/`,
+      images: project.image ? [`${url}${project.image.src}`] : [],
+    })),
+  ];
+  return pages.flatMap(({ path, images }) => {
     const languages = languageAlternates(url, path);
-    return locales.map((locale) => ({ url: languages[locale], alternates: { languages } }));
+    return locales.map((locale) => ({ url: languages[locale], alternates: { languages }, images }));
   });
 }
 
