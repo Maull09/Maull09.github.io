@@ -418,6 +418,14 @@ Preview ini harus diganti dengan konten nyata sebelum publikasi.
 - Motion menggunakan opacity atau transform dan tidak menggeser layout.
 - Isi tetap terlihat tanpa JavaScript dan tanpa animasi.
 - Hormati `prefers-reduced-motion`, termasuk pada smooth scrolling.
+- Gambar proyek pada daftar dan studi kasus memakai parallax berbasis scroll:
+  seluruh figure beserta caption bergeser dari -18 px ke 18 px di desktop,
+  dan -8 px ke 8 px di bawah 1024 px. Gunakan transform tanpa crop atau zoom.
+  Asumsi: gerakan halus memberi kedalaman saat pengunjung menelusuri karya;
+  teks dan tautan tetap stabil agar kegiatan membaca tidak terganggu.
+  CSS view timeline mengatur progres sesuai posisi gambar di viewport.
+  Efek hanya aktif saat browser mendukung timeline dan reduced motion tidak
+  diminta; browser lain menampilkan gambar statis. Tidak perlu JavaScript tambahan.
 - Teks normal memenuhi kontras minimal 4.5:1; teks besar minimal 3:1.
 - Target sentuh utama minimal 44 × 44 px.
 - Gunakan satu H1, H2 untuk section, dan H3 untuk judul entri bila diperlukan.
