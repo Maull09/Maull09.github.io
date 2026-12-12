@@ -405,6 +405,7 @@ html[data-theme="dark"] .theme-action-light { display: inline-flex; }
 .study-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 20px; }
 .study-gallery figure { min-width: 0; }
 .study-diagram { margin-top: 20px; max-width: 420px; }
+.study-diagram-comparison { max-width: 660px; }
 .study-diagram svg { display: block; width: 100%; height: auto; color: var(--text-primary); }
 .study-diagram rect { fill: var(--background); stroke: currentColor; }
 .study-diagram path { fill: none; stroke: currentColor; }

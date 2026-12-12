@@ -713,8 +713,8 @@ export const projects: Project[] = [
     },
     technologies: ["Python", "Streamlit", "Whisper", "QLoRA", "Azure TTS", "React", "Express", "Socket.IO", "WebRTC", "MongoDB", "vLLM", "Sailor2", "Qwen2-Audio"],
     links: [
-      { label: { id: "Repo riset ML", en: "ML research repository" }, href: "https://github.com/Maull09/Fraud-Detection" },
-      { label: { id: "Repo frontend & backend", en: "Frontend & backend repository" }, href: "https://github.com/Maull09/FraudSense" },
+      { label: { id: "Repo riset ML tim", en: "Team ML research repository" }, href: "https://github.com/notintocompsci/Fraud-Detection" },
+      { label: { id: "Repo frontend & backend tim", en: "Team frontend & backend repository" }, href: "https://github.com/notintocompsci/FraudSense" },
       { label: { id: "Baca makalah", en: "Read paper" }, href: "/documents/papers/indonesian-voice-fraud.pdf" },
       { label: { id: "Laporan teknis", en: "Technical report" }, href: "/documents/projects/fraudsense-technical-report.pdf" },
       { label: { id: "Salindia presentasi", en: "Presentation slides" }, href: "/documents/projects/fraudsense-presentation.pdf" },
@@ -996,6 +996,7 @@ export const projects: Project[] = [
     "technologies": [
       "Python",
       "YOLOv8",
+      "Roboflow",
       "Computer vision"
     ],
     "links": [

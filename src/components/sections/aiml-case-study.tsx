@@ -14,6 +14,35 @@ function EvidenceFigure({ evidence, locale, hero }: { evidence: Evidence; locale
 }
 
 function ArchitectureDiagram({ diagram, locale }: { diagram: NonNullable<StudySection["diagram"]>; locale: Locale }) {
+  if ("comparison" in diagram) {
+    const id = locale === "id";
+    return (
+      <figure className="study-diagram study-diagram-comparison">
+        <svg viewBox="0 0 480 330" role="img" aria-labelledby="fraud-diagram-title fraud-diagram-description">
+          <title id="fraud-diagram-title">{id ? "Dua jalur klasifikasi FraudSense" : "Two FraudSense classification pipelines"}</title>
+          <desc id="fraud-diagram-description">{id
+            ? "Audio yang sama masuk ke Whisper ASR lalu Sailor2-8B pada jalur pertama, dan langsung ke Qwen2-Audio pada jalur kedua. Kedua hasil dibandingkan dengan weighted F1 dan analisis kesalahan."
+            : "The same audio goes to Whisper ASR and then Sailor2-8B in the first pipeline, and directly to Qwen2-Audio in the second. Both outputs are compared using weighted F1 and error analysis."}</desc>
+          <path d="M240 52v22H120v24M240 74h120v24M120 148v28M120 226v26h120v26M360 226v26H240" />
+          <rect x="101" y="2" width="278" height="50" rx="6" />
+          <text x="240" y="32" textAnchor="middle">{id ? "Audio percakapan bahasa Indonesia" : "Indonesian conversation audio"}</text>
+          <rect x="9" y="98" width="222" height="50" rx="6" />
+          <text x="120" y="119" textAnchor="middle">Whisper ASR</text>
+          <text x="120" y="137" textAnchor="middle">{id ? "Audio menjadi transkrip" : "Audio to transcript"}</text>
+          <rect x="9" y="176" width="222" height="50" rx="6" />
+          <text x="120" y="197" textAnchor="middle">Sailor2-8B</text>
+          <text x="120" y="215" textAnchor="middle">{id ? "Klasifikasi teks" : "Text classification"}</text>
+          <rect x="249" y="98" width="222" height="128" rx="6" />
+          <text x="360" y="158" textAnchor="middle">Qwen2-Audio</text>
+          <text x="360" y="179" textAnchor="middle">{id ? "Klasifikasi audio langsung" : "Direct audio classification"}</text>
+          <rect x="91" y="278" width="298" height="50" rx="6" />
+          <text x="240" y="299" textAnchor="middle">{id ? "Evaluasi komparatif" : "Comparative evaluation"}</text>
+          <text x="240" y="317" textAnchor="middle">{id ? "Weighted F1 dan analisis kesalahan" : "Weighted F1 and error analysis"}</text>
+        </svg>
+        <figcaption>{diagram.caption[locale]}</figcaption>
+      </figure>
+    );
+  }
   return (
     <figure className="study-diagram">
       <svg viewBox={`0 0 360 ${diagram.nodes.length * 61 - 15}`} role="img" aria-label={diagram.nodes.map((node) => node[locale]).join(" → ")}>
@@ -47,6 +76,7 @@ export function AIMLCaseStudy({ project, study, locale, related }: {
         <div><dt>{id ? "Peran" : "Role"}</dt><dd>{study.role[locale]}</dd></div>
         <div><dt>{id ? "Jenis proyek" : "Project type"}</dt><dd>{study.team[locale]}</dd></div>
         <div><dt>{id ? "Fokus" : "Focus"}</dt><dd>{study.focus[locale]}</dd></div>
+        {study.achievement && <div><dt>{id ? "Pencapaian" : "Achievement"}</dt><dd>{study.achievement[locale]}</dd></div>}
       </dl>
       <ul className="technology-list" aria-label={id ? "Teknologi" : "Technologies"}>
         {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
@@ -68,7 +98,7 @@ export function AIMLCaseStudy({ project, study, locale, related }: {
           {section.paragraphs.map((paragraph) => <p key={paragraph.en}>{paragraph[locale]}</p>)}
           {section.walkthrough && study.video && (
             <figure className="study-evidence">
-              <video controls playsInline preload="none" poster={study.video.poster.file} aria-label={study.video.caption[locale]}
+              <video controls playsInline preload="none" poster={study.video.poster.file} aria-label={id ? "Video demo produk" : "Product demo video"}
                 width={study.video.poster.width} height={study.video.poster.height}>
                 <source src={study.video.file} type="video/mp4" />
                 <a href={study.video.file}>{id ? "Unduh video" : "Download video"}</a>

@@ -37,8 +37,8 @@ export const papers: Paper[] = [
     },
     "url": "/documents/papers/indonesian-voice-fraud.pdf",
     codeLinks: [
-      { label: "Fraud-Detection", href: "https://github.com/Maull09/Fraud-Detection" },
-      { label: "FraudSense", href: "https://github.com/Maull09/FraudSense" }
+      { label: "Fraud-Detection", href: "https://github.com/notintocompsci/Fraud-Detection" },
+      { label: "FraudSense", href: "https://github.com/notintocompsci/FraudSense" }
     ]
   },
   {

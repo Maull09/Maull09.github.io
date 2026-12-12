@@ -42,10 +42,6 @@ const fraudCover = image("fraud-scoring", 1440, 778, t("FraudSense chat interfac
 const trashCover = image("trash-report", 276, 598, t("Garbage Report prototype showing detection and a location map", "Prototipe Garbage Report yang menampilkan deteksi dan peta lokasi"), paper);
 const roadCover = image("road-report", 776, 389, t("Road accident reporting prototype illustration from the paper", "Ilustrasi prototipe pelaporan kecelakaan dari makalah"), paper);
 
-const researchContributions = t(
-  "My primary focus was modeling, training or fine-tuning, experiments, and evaluation. Our three-member team shared dataset preparation, comparison runs, prototype integration, and manuscript writing and revision. The reported best run is a team result.",
-  "Fokus saya adalah pemodelan, pelatihan atau fine-tuning, eksperimen, dan evaluasi. Tim kami yang beranggotakan tiga orang berbagi pekerjaan menyiapkan dataset, menjalankan perbandingan, mengintegrasikan prototipe, serta menulis dan merevisi makalah. Hasil terbaik yang dilaporkan merupakan hasil tim.",
-);
 const mapDefinition = t(
   "mAP@50 averages precision across recall levels and classes at a minimum intersection over union of 0.50 between predicted and annotated boxes.",
   "mAP@50 merata-ratakan presisi pada berbagai tingkat recall dan kelas, dengan ambang intersection over union 0,50 antara kotak prediksi dan anotasi.",
@@ -150,11 +146,12 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
   },
   fraudsense: {
     role: t("Machine Learning Researcher", "Peneliti Machine Learning"), team,
+    achievement: t("Top 10 Finalist, RISTEK Datathon UI 2025", "Finalis Top 10 RISTEK Datathon UI 2025"),
     focus: t("Indonesian speech, multimodal evaluation, scam alerts", "Percakapan bahasa Indonesia, evaluasi multimodal, peringatan penipuan"),
     cover: fraudCover,
     links: [
-      { href: "https://github.com/notintocompsci/Fraud-Detection", label: t("Team ML research repository", "Repo riset ML tim") },
-      { href: "https://github.com/notintocompsci/FraudSense", label: t("Team application repository", "Repo aplikasi tim") },
+      { href: "https://github.com/Maull09/Fraud-Detection", label: t("My fork of the ML research repository", "Fork pribadi repo riset ML") },
+      { href: "https://github.com/Maull09/FraudSense", label: t("My fork of the application repository", "Fork pribadi repo aplikasi") },
     ],
     sections: sections(researchTitles, [
       { paragraphs: [
@@ -168,7 +165,7 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
       ], visual: { evidence: [image("fraud-streamlit", 1440, 724, t("Streamlit research interface after uploading a recording", "Antarmuka riset Streamlit setelah mengunggah rekaman"), paper)] } },
       { paragraphs: [
         t("The research repository holds the model comparison. The separate application repository implements the React interface, Express service, Socket.IO notifications, and WebRTC calls. Its risk analysis consumes messages or uploaded audio and persists results in MongoDB. The report and presentation also document Gemini experiments and dashboard concepts alongside the repository prototype.", "Repo riset memuat perbandingan model. Repo aplikasi terpisah memuat antarmuka React, layanan Express, notifikasi Socket.IO, dan panggilan WebRTC. Analisis risiko menerima pesan atau audio unggahan dan menyimpan hasil di MongoDB. Laporan serta presentasi juga mencatat eksplorasi Gemini dan konsep dashboard bersama prototipe di repositori."),
-      ], visual: { diagram: { nodes: [t("Indonesian conversation audio", "Audio percakapan bahasa Indonesia"), t("Whisper → Sailor2 or Qwen2-Audio", "Whisper → Sailor2 atau Qwen2-Audio"), t("Compare predictions and errors", "Bandingkan prediksi dan kesalahan")], caption: conceptual }, evidence: [
+      ], visual: { diagram: { comparison: true, caption: t("Both pipelines receive the same audio. Only the Whisper–Sailor2 path uses a transcript.", "Kedua jalur menerima audio yang sama. Hanya jalur Whisper–Sailor2 yang memakai transkrip.") }, evidence: [
         image("fraud-alert", 1440, 778, t("Immediate warning shown in the FraudSense chat prototype", "Peringatan instan pada prototipe chat FraudSense"), slides),
         image("fraud-call", 1440, 778, t("Fraud warning over the call interface", "Peringatan penipuan di antarmuka panggilan"), slides),
       ] } },
@@ -179,7 +176,10 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
         image("fraud-baseline", 640, 547, t("Whisper and Sailor2 confusion matrix on the synthetic test set", "Matriks kebingungan Whisper dan Sailor2 pada data uji sintetis"), paper),
         image("fraud-audio", 644, 553, t("Qwen2-Audio confusion matrix on the synthetic test set", "Matriks kebingungan Qwen2-Audio pada data uji sintetis"), paper),
       ] } },
-      { paragraphs: [researchContributions] },
+      { paragraphs: [
+        t("I handled modeling for both pathways: fine-tuning Sailor2-8B to classify transcripts and fine-tuning Qwen2-Audio to classify audio directly. I worked on the QLoRA configuration for each input format and compared classification results on the same test split using weighted F1, confusion matrices, and error analysis.", "Saya menangani pemodelan kedua jalur: fine-tuning Sailor2-8B untuk klasifikasi transkrip dan fine-tuning Qwen2-Audio untuk klasifikasi audio langsung. Saya mengerjakan konfigurasi QLoRA sesuai format masukan masing-masing dan membandingkan hasil klasifikasi pada data uji yang sama menggunakan weighted F1, matriks kebingungan, dan analisis kesalahan."),
+        t("Our three-person team shared dataset preparation, prototype integration, and manuscript writing and revision. The comparison and reported results are joint research outcomes.", "Tim kami yang beranggotakan tiga orang berbagi pekerjaan menyiapkan dataset, mengintegrasikan prototipe, serta menulis dan merevisi makalah. Perbandingan dan hasil yang dilaporkan merupakan hasil riset tim."),
+      ] },
       { paragraphs: [
         t("Synthetic speech enables controlled comparisons but does not establish reliability across spontaneous speech, accents, noise, and telephone codecs. Next I would hold out consented real-world audio, measure false alerts and missed scams per condition, and time both complete paths including ASR. Prototype alerts should be assessed separately in a conversation workflow.", "Audio sintetis memungkinkan perbandingan terkontrol, tetapi reliabilitas pada percakapan spontan, aksen, kebisingan, dan codec telepon perlu diuji. Selanjutnya saya ingin memakai audio asli dengan persetujuan, mengukur alarm palsu dan penipuan yang terlewat per kondisi, serta mengukur waktu kedua alur lengkap termasuk ASR. Peringatan prototipe perlu dievaluasi tersendiri dalam alur percakapan."),
       ] },
@@ -187,6 +187,7 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
   },
   "trash-reporting": {
     role: ml, team, focus: t("YOLOv8, public-space waste, reporting workflows", "YOLOv8, sampah ruang publik, alur pelaporan"),
+    achievement: t("Top 20 National Finalist, GEMASTIK XVII 2024", "Finalis Nasional Top 20 GEMASTIK XVII 2024"),
     cover: trashCover,
     sections: sections(researchTitles, [
       { paragraphs: [
@@ -212,7 +213,10 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
         image("trash-rock", 288, 240, t("Rocks falsely detected as trash", "Batu keliru terdeteksi sebagai sampah"), paper),
         image("trash-miss", 286, 247, t("Small litter missed on a road", "Sampah kecil terlewat di jalan"), paper),
       ] } },
-      { paragraphs: [researchContributions] },
+      { paragraphs: [
+        t("My focus was training the custom YOLOv8 detector and evaluating its waste detections. I contributed to the team’s comparison of 10, 50, and 100 epochs and examined examples where the detector flagged trees or rocks and missed small pieces of litter.", "Fokus saya adalah melatih detektor YOLOv8 khusus dan mengevaluasi hasil deteksi sampah. Saya berkontribusi pada perbandingan 10, 50, dan 100 epoch serta meninjau contoh ketika detektor keliru menandai pohon atau batu dan melewatkan potongan sampah kecil."),
+        t("Dataset preprocessing and augmentation, reporting integration, and writing the paper were shared work. The best-performing model is a team result.", "Prapemrosesan dan augmentasi dataset, integrasi pelaporan, dan penulisan makalah merupakan pekerjaan bersama. Model dengan hasil terbaik merupakan hasil tim."),
+      ] },
       { paragraphs: [
         t("The experiment evaluates labeled still images. To understand field performance I would collect new sites, use hard negatives such as rocks and vegetation, report results by object size and distance, and test whether users and sanitation staff can act on the report.", "Eksperimen mengevaluasi gambar berlabel. Untuk memahami performa lapangan, saya ingin mengumpulkan data dari lokasi baru, menambah contoh negatif seperti batu dan vegetasi, melaporkan hasil menurut ukuran serta jarak objek, dan menguji apakah laporan dapat ditindaklanjuti warga dan petugas."),
       ] },
@@ -220,6 +224,7 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
   },
   "road-accident-detection": {
     role: ml, team, focus: t("CCTV, YOLOv8, incident reporting and error analysis", "CCTV, YOLOv8, pelaporan insiden dan analisis kesalahan"),
+    achievement: t("Top 20 National Finalist, GEMASTIK XVI 2023", "Finalis Nasional Top 20 GEMASTIK XVI 2023"),
     cover: roadCover,
     sections: sections(researchTitles, [
       { paragraphs: [
@@ -244,7 +249,10 @@ export const aimlCaseStudies: Partial<Record<string, AIMLStudy>> = {
         image("road-false-positive", 520, 294, t("Nearby parked vehicles flagged as a crash", "Kendaraan parkir yang berdekatan ditandai sebagai kecelakaan"), paper),
         image("road-miss", 535, 301, t("Wide intersection scene with a missed accident", "Tampilan persimpangan lebar dengan insiden yang terlewat"), paper),
       ] } },
-      { paragraphs: [researchContributions] },
+      { paragraphs: [
+        t("I handled YOLOv8 modeling and training for the accident detector. My evaluation work compared training runs and reviewed false positives, including frames where nearby or stationary vehicles were flagged as a crash, and examples of missed accidents in wide CCTV views.", "Saya menangani pemodelan dan pelatihan YOLOv8 untuk detektor kecelakaan. Dalam evaluasi, saya membandingkan hasil pelatihan dan meninjau deteksi keliru, termasuk frame ketika kendaraan berdekatan atau diam ditandai sebagai tabrakan, serta contoh kecelakaan yang terlewat pada tampilan CCTV lebar."),
+        t("Our team shared dataset preparation, the CCTV frame-processing and reporting workflow, and manuscript writing. The reported mAP@50 belongs to the team’s best-performing model.", "Tim kami berbagi pekerjaan menyiapkan dataset, memproses frame CCTV dan mengintegrasikan alur pelaporan, serta menulis makalah. mAP@50 yang dilaporkan berasal dari model terbaik tim."),
+      ] },
       { paragraphs: [
         t("Validation on images cannot establish how often a continuous camera feed will alert correctly. I would test on held-out cameras and continuous clips, measure per-incident recall, false alerts per camera-hour, and delay to alert, then evaluate whether evidence across consecutive frames can disambiguate a collision.", "Validasi gambar belum menunjukkan seberapa sering rekaman kamera kontinu akan memberi peringatan yang tepat. Saya ingin menguji pada kamera terpisah dan klip kontinu, mengukur recall per insiden, alarm palsu per jam kamera, serta waktu sampai peringatan, lalu mengevaluasi apakah beberapa frame berurutan membantu membedakan tabrakan."),
       ] },
