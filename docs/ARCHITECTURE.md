@@ -13,7 +13,7 @@ aplikasi, `package.json`, dependensi, atau repositori Git.
 
 Preview lokal kini sudah menggunakan Next.js, React, TypeScript, dan Tailwind CSS.
 Konten CV pemilik kini mengisi profil, pengalaman, organisasi, penghargaan, dan
-sertifikasi dalam ID/EN. Delapan belas proyek terkurasi dari GitHub dan CV memakai aset
+sertifikasi dalam ID/EN. Dua puluh proyek terkurasi dari GitHub dan CV memakai aset
 asli serta alur arsitektur. Speakers menampilkan tiga sesi beserta sertifikat lokal.
 Papers memuat delapan makalah riset yang telah dibaca, diurutkan dari tahun terbaru; Moments menampilkan
 delapan gambar dokumentasi asli. Writings belum mempunyai materi terverifikasi dan tidak dirender.
@@ -252,6 +252,15 @@ Halaman proyek menautkan makalah, laporan teknis, dan salindia. URL lama
 `fraud-detection` mengarah ke `fraudsense` di masing-masing bahasa. ChatDoctor tetap satu
 entri proyek. DoNation ditampilkan sebagai prototipe crowdfunding, sedangkan tiga
 repository EngLearn menjadi satu entri web, mobile, dan API.
+
+Lima studi kasus AIML memakai rute proyek dan data kartu yang sama. Konten
+bilingual di `src/content/aiml-case-studies.ts` mengisi daftar isi, narasi, dan
+bukti visual. Screenshot Fieldwork Supply dan Finance Tracker berasal dari
+dokumentasi repo masing-masing. Gambar evaluasi berasal dari makalah di
+`public/documents/papers/`, dan screenshot aplikasi FraudSense dari salindia
+tim. WebP lokal berada di `public/images/projects/aiml/` dan rekaman demo
+berada di `public/media/projects/`. Riset GEMASTIK XVI tentang kecelakaan
+memiliki halaman tersendiri, sementara RoadEye mendokumentasikan GDSC Hackfest.
 
 Hasil proyek AI mencantumkan metrik hanya jika tersedia. Sertakan dataset atau
 skenario evaluasi, baseline jika ada, dan batasan penting. Jelaskan kontribusi

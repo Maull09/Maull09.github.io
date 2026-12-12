@@ -1,4 +1,5 @@
 import type { LocalizedText } from "./localized-text";
+import { aimlCaseStudies } from "./aiml-case-studies";
 
 type ProjectCaseStudy = {
   topic: LocalizedText;
@@ -9,6 +10,26 @@ type ProjectCaseStudy = {
 };
 
 export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
+  "ai-ecommerce": {
+    topic: { en: "Fieldwork Supply", id: "Fieldwork Supply" },
+    problem: {
+      en: "A local-first storefront that connects catalog-grounded shopping assistance with reviewed, transactional checkout.",
+      id: "Etalase local-first yang menghubungkan asisten belanja berbasis katalog dengan checkout transaksional yang ditinjau pembeli.",
+    },
+    decisions: aimlCaseStudies["ai-ecommerce"]!.sections[4].paragraphs[0],
+    limitations: aimlCaseStudies["ai-ecommerce"]!.sections[6].paragraphs[0],
+    steps: [],
+  },
+  "road-accident-detection": {
+    topic: { en: "GEMASTIK XVI · CCTV incident detection", id: "GEMASTIK XVI · Deteksi insiden CCTV" },
+    problem: {
+      en: "A GEMASTIK XVI research study applying YOLOv8 to candidate road accidents in CCTV footage.",
+      id: "Studi GEMASTIK XVI yang menerapkan YOLOv8 untuk mendeteksi dugaan kecelakaan dalam rekaman CCTV.",
+    },
+    decisions: aimlCaseStudies["road-accident-detection"]!.sections[1].paragraphs[0],
+    limitations: aimlCaseStudies["road-accident-detection"]!.sections[6].paragraphs[0],
+    steps: [],
+  },
   "wayangwave": {
     "topic": {
       "id": "Simulasi layanan musik dengan struktur data C",

@@ -18,8 +18,13 @@ function evaluate(file, context = {}) {
 }
 
 const { profile } = evaluate("src/content/profile.ts");
-const { projects } = evaluate("src/content/projects.ts");
-const { projectCaseStudies } = evaluate("src/content/project-case-studies.ts");
+const aimlCaseStudies = evaluate("src/content/aiml-case-studies.ts");
+const contentContext = { require: (name) => {
+  assert.equal(name, "./aiml-case-studies");
+  return aimlCaseStudies;
+} };
+const { projects } = evaluate("src/content/projects.ts", contentContext);
+const { projectCaseStudies } = evaluate("src/content/project-case-studies.ts", contentContext);
 const configModule = evaluate("src/seo/site-config.ts", { process: { env: {} } });
 const dependencies = {
   "@/content/profile": { profile },

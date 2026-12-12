@@ -1,5 +1,6 @@
 import type { LocalizedText } from "./localized-text";
 import type { DocumentUrl } from "./document-url";
+import { aimlCaseStudies } from "./aiml-case-studies";
 
 export type Project = {
   id: string;
@@ -613,8 +614,8 @@ export const projects: Project[] = [
       id: "Pengguna dapat mengunggah struk untuk menyiapkan draf transaksi, lalu meninjau draf sebelum mengonfirmasi. LangGraph mengatur langkah asisten, sementara penyimpanan di PostgreSQL dilakukan saat konfirmasi dengan pengecekan kepemilikan data dan penulisan atomik.",
       en: "Users can upload a receipt to prepare a transaction draft and review it before confirming. LangGraph coordinates the assistant steps. At confirmation, the app checks data ownership and writes the transaction atomically in PostgreSQL.",
     },
-    lastCommit: {"date":"2026-10-11T13:24:25Z","url":"https://github.com/Maull09/finance-tracker/commit/fe37c355464257de764e2740d04dfe09cf3b9b1a"},
-    year: null,
+    lastCommit: {"date":"2026-12-07T19:14:37Z","url":"https://github.com/Maull09/finance-tracker/commit/d7a0b05a9de9508aea7aa9a7df599b868615f4c3"},
+    year: "2026",
     "title": "Finance Tracker",
     "category": {
       "id": "AI product engineering · Proyek pribadi",
@@ -625,8 +626,8 @@ export const projects: Project[] = [
       "en": "A personal-finance app for accounts, transactions, budgets, and financial goals, with an AI assistant and receipt extraction into transaction drafts."
     },
     "contribution": {
-      "id": "Mengembangkan aplikasi Next.js dengan PostgreSQL dan Drizzle, serta orkestrasi LangChain dan LangGraph melalui Ollama. Asisten membaca data pengguna, menyiapkan draf, dan menyimpan transaksi setelah pengguna mengonfirmasi.",
-      "en": "Built a Next.js app with PostgreSQL and Drizzle, plus LangChain and LangGraph orchestration through Ollama. The assistant reads user data, prepares drafts, and saves transactions after user confirmation."
+      "id": "Mengembangkan aplikasi Next.js dengan PostgreSQL dan Drizzle, serta orkestrasi LangChain dan LangGraph melalui Ollama. Asisten menyiapkan draf dan aplikasi menyimpan transaksi setelah pengguna mengonfirmasi.",
+      "en": "Built a Next.js app with PostgreSQL and Drizzle, plus LangChain and LangGraph orchestration through Ollama. The assistant prepares drafts and the application saves transactions after user confirmation."
     },
     "context": {
       "id": "Menyimpan riwayat percakapan, memvalidasi kepemilikan data, dan mengonfirmasi transaksi secara atomik. Screenshot menampilkan akun serta transaksi demo.",
@@ -638,7 +639,12 @@ export const projects: Project[] = [
       "LangGraph",
       "Ollama",
       "PostgreSQL",
-      "Supabase"
+      "Supabase",
+      "React",
+      "Drizzle",
+      "LangChain",
+      "Redis",
+      "BullMQ"
     ],
     "links": [
       {
@@ -1081,5 +1087,65 @@ export const projects: Project[] = [
         "href": "/documents/papers/grpo-legal-reasoning.pdf"
       }
     ]
-  }
+  },
+  {
+    id: "ai-ecommerce",
+    title: "AI E-Commerce Platform",
+    year: "2026",
+    lastCommit: { date: "2026-12-07T19:14:23Z", url: "https://github.com/Maull09/ai-ecommerce-platform/commit/2b0d62d364faf8bde996052993b8d0b0dcc87959" },
+    category: { en: "AI product engineering · Personal project", id: "AI product engineering · Proyek pribadi" },
+    description: {
+      en: "Fieldwork Supply is a local-first outdoor equipment storefront with a catalog-grounded AI Field Guide and shopper-approved checkout.",
+      id: "Fieldwork Supply adalah etalase perlengkapan outdoor local-first dengan AI Field Guide berbasis katalog dan checkout yang disetujui pembeli.",
+    },
+    workflow: {
+      en: "The Field Guide uses scoped MCP tools for catalog and shopping tasks. Checkout verifies the quote, reserves stock in PostgreSQL, and completes payment through a local simulator.",
+      id: "Field Guide memakai tool MCP terbatas untuk tugas katalog dan belanja. Checkout memeriksa penawaran, mereservasi stok di PostgreSQL, dan menyelesaikan pembayaran melalui simulator lokal.",
+    },
+    contribution: {
+      en: "I built the storefront, API, MCP integration, checkout and payment workflows, and automated tests.",
+      id: "Saya membangun etalase, API, integrasi MCP, alur checkout dan pembayaran, serta tes otomatis.",
+    },
+    context: {
+      en: "A 60-second local k6 catalog-read run with 100,000 synthetic variants recorded 463 requests/s and 6.93 ms p95.",
+      id: "Uji baca katalog k6 lokal selama 60 detik dengan 100.000 varian sintetis mencatat 463 request/detik dan p95 6,93 ms.",
+    },
+    technologies: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Ollama", "MCP", "k6"],
+    links: [{ href: "https://github.com/Maull09/ai-ecommerce-platform", label: { en: "View code", id: "Lihat kode" } }],
+  },
+  {
+    id: "road-accident-detection",
+    title: "Road Accident Detection",
+    year: "2023",
+    lastCommit: null,
+    category: { en: "Computer vision · Team research", id: "Computer vision · Riset tim" },
+    description: {
+      en: "A YOLOv8 study of CCTV road accident detection and a prototype workflow for reporting incident evidence.",
+      id: "Studi YOLOv8 untuk deteksi kecelakaan dari CCTV dan prototipe alur pelaporan bukti insiden.",
+    },
+    workflow: {
+      en: "The pipeline extracts video frames, detects candidate accidents, and surfaces evidence for operator review.",
+      id: "Pipeline mengekstraksi frame video, mendeteksi dugaan kecelakaan, dan menampilkan bukti untuk ditinjau operator.",
+    },
+    contribution: {
+      en: "I focused on modeling, training, experiments, and evaluation as part of a three-member research team.",
+      id: "Saya berfokus pada pemodelan, pelatihan, eksperimen, dan evaluasi dalam tim riset tiga anggota.",
+    },
+    context: {
+      en: "Top 20 national finalist at GEMASTIK XVI 2023. Our best model achieved 92.44% mAP@50 on the paper’s validation evaluation.",
+      id: "Finalis nasional Top 20 GEMASTIK XVI 2023. Model terbaik tim mencapai 92,44% mAP@50 pada evaluasi validasi di makalah.",
+    },
+    technologies: ["Python", "YOLOv8", "Computer vision"],
+    links: [
+      { href: "/documents/papers/traffic-accident-yolov8.pdf", label: { en: "Read paper", id: "Baca makalah" } },
+      { href: "/documents/certificates/gemastik-xvi-2023.pdf", label: { en: "Finalist certificate", id: "Bukti finalis" } },
+    ],
+  },
 ];
+
+for (const project of projects) {
+  const cover = aimlCaseStudies[project.id]?.cover;
+  if (!cover) continue;
+  const { file: src, width, height, alt, caption } = cover;
+  project.image = { src, width, height, alt, caption };
+}
