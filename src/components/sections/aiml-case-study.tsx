@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { ExpandableImage } from "@/components/ui/expandable-image";
 import type { AIMLStudy, Evidence, StudySection } from "@/content/aiml-case-study";
 import type { Project } from "@/content/projects";
-import type { Locale } from "@/i18n";
+import type { Dictionary, Locale } from "@/i18n";
 
 function EvidenceFigure({ evidence, locale, hero }: { evidence: Evidence; locale: Locale; hero?: boolean }) {
   return (
@@ -62,30 +63,38 @@ function ArchitectureDiagram({ diagram, locale }: { diagram: NonNullable<StudySe
   );
 }
 
-export function AIMLCaseStudy({ project, study, locale, related }: {
+export function ProjectCaseStudy({ project, study, locale, related, messages }: {
   project: Project;
-  study: AIMLStudy;
+  study: Pick<AIMLStudy, "sections"> & Partial<Omit<AIMLStudy, "sections">>;
   locale: Locale;
   related: Project[];
+  messages: Dictionary;
 }) {
   const id = locale === "id";
+  const image = project.image;
   const links = [...project.links, ...(study.links ?? [])];
   return (
     <div className="study-layout">
-      <dl className="study-facts">
+      {study.role && study.team && study.focus && <dl className="study-facts">
         <div><dt>{id ? "Peran" : "Role"}</dt><dd>{study.role[locale]}</dd></div>
         <div><dt>{id ? "Jenis proyek" : "Project type"}</dt><dd>{study.team[locale]}</dd></div>
         <div><dt>{id ? "Fokus" : "Focus"}</dt><dd>{study.focus[locale]}</dd></div>
         {study.achievement && <div><dt>{id ? "Pencapaian" : "Achievement"}</dt><dd>{study.achievement[locale]}</dd></div>}
-      </dl>
-      <ul className="technology-list" aria-label={id ? "Teknologi" : "Technologies"}>
+      </dl>}
+      <ul className="technology-list" aria-label={messages.controls.technologies}>
         {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
       </ul>
       <div className="project-links">
         {project.links.map(({ href, label }) => <a key={href} href={href}>{label[locale]}</a>)}
         {study.video && <a href="#walkthrough">{id ? "Tonton demo" : "Watch demo"}</a>}
       </div>
-      <EvidenceFigure evidence={study.cover} locale={locale} hero />
+      {study.cover ? <EvidenceFigure evidence={study.cover} locale={locale} hero /> : image && (
+        <figure className={`study-evidence${image.kind === "logo" ? " study-evidence-logo" : ""}`}>
+          <ExpandableImage labels={messages.images} src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
+            sizes={image.kind === "logo" ? "144px" : "(min-width: 1104px) 1040px, 100vw"} />
+          {image.caption && <figcaption>{image.caption[locale]}{image.credit && <> <a href={image.credit.href}>{image.credit.label}</a></>}</figcaption>}
+        </figure>
+      )}
       <nav className="study-contents" aria-label={id ? "Daftar isi" : "Contents"}>
         <h2>{id ? "Daftar isi" : "Contents"}</h2>
         <ol>
@@ -96,6 +105,11 @@ export function AIMLCaseStudy({ project, study, locale, related }: {
         <section key={section.id} className="study-section" aria-labelledby={section.id}>
           <h2 id={section.id}>{String(index + 1).padStart(2, "0")}. {section.title[locale]}</h2>
           {section.paragraphs.map((paragraph) => <p key={paragraph.en}>{paragraph[locale]}</p>)}
+          {section.steps && (
+            <ol className="architecture-flow" aria-label={section.title[locale]}>
+              {section.steps.map((step) => <li key={step.en}>{step[locale]}</li>)}
+            </ol>
+          )}
           {section.walkthrough && study.video && (
             <figure className="study-evidence">
               <video controls playsInline preload="none" poster={study.video.poster.file} aria-label={id ? "Video demo produk" : "Product demo video"}

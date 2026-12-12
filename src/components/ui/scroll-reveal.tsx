@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const targets = ".section-heading, .project-content, .experience-entry, .credential-entry, .moment, .project-page-content section";
+const targets = ".section-heading, .project-content, .experience-entry, .credential-entry, .moment, .study-section";
 
 export function ScrollReveal() {
   const pathname = usePathname();

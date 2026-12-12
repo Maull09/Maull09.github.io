@@ -253,7 +253,9 @@ Halaman proyek menautkan makalah, laporan teknis, dan salindia. URL lama
 entri proyek. DoNation ditampilkan sebagai prototipe crowdfunding, sedangkan tiga
 repository EngLearn menjadi satu entri web, mobile, dan API.
 
-Lima studi kasus AIML memakai rute proyek dan data kartu yang sama. Konten
+Semua studi kasus memakai rute proyek, data kartu, dan tata letak detail yang sama.
+Studi kasus standar memakai materi di `src/content/project-case-studies.ts`,
+termasuk alur sistem, keputusan teknis, dan batas evaluasi. Konten AIML
 bilingual di `src/content/aiml-case-studies.ts` mengisi daftar isi, narasi, dan
 bukti visual. Screenshot Fieldwork Supply dan Finance Tracker berasal dari
 dokumentasi repo masing-masing. Gambar evaluasi berasal dari makalah di
