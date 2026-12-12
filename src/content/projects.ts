@@ -1,5 +1,6 @@
 import type { LocalizedText } from "./localized-text";
 import type { DocumentUrl } from "./document-url";
+import { aimlCaseStudies } from "./aiml-case-studies";
 
 export type Project = {
   id: string;
@@ -613,8 +614,8 @@ export const projects: Project[] = [
       id: "Pengguna dapat mengunggah struk untuk menyiapkan draf transaksi, lalu meninjau draf sebelum mengonfirmasi. LangGraph mengatur langkah asisten, sementara penyimpanan di PostgreSQL dilakukan saat konfirmasi dengan pengecekan kepemilikan data dan penulisan atomik.",
       en: "Users can upload a receipt to prepare a transaction draft and review it before confirming. LangGraph coordinates the assistant steps. At confirmation, the app checks data ownership and writes the transaction atomically in PostgreSQL.",
     },
-    lastCommit: {"date":"2026-10-11T13:24:25Z","url":"https://github.com/Maull09/finance-tracker/commit/fe37c355464257de764e2740d04dfe09cf3b9b1a"},
-    year: null,
+    lastCommit: {"date":"2026-12-07T19:14:37Z","url":"https://github.com/Maull09/finance-tracker/commit/d7a0b05a9de9508aea7aa9a7df599b868615f4c3"},
+    year: "2026",
     "title": "Finance Tracker",
     "category": {
       "id": "AI product engineering · Proyek pribadi",
@@ -625,8 +626,8 @@ export const projects: Project[] = [
       "en": "A personal-finance app for accounts, transactions, budgets, and financial goals, with an AI assistant and receipt extraction into transaction drafts."
     },
     "contribution": {
-      "id": "Mengembangkan aplikasi Next.js dengan PostgreSQL dan Drizzle, serta orkestrasi LangChain dan LangGraph melalui Ollama. Asisten membaca data pengguna, menyiapkan draf, dan menyimpan transaksi setelah pengguna mengonfirmasi.",
-      "en": "Built a Next.js app with PostgreSQL and Drizzle, plus LangChain and LangGraph orchestration through Ollama. The assistant reads user data, prepares drafts, and saves transactions after user confirmation."
+      "id": "Mengembangkan aplikasi Next.js dengan PostgreSQL dan Drizzle, serta orkestrasi LangChain dan LangGraph melalui Ollama. Asisten menyiapkan draf dan aplikasi menyimpan transaksi setelah pengguna mengonfirmasi.",
+      "en": "Built a Next.js app with PostgreSQL and Drizzle, plus LangChain and LangGraph orchestration through Ollama. The assistant prepares drafts and the application saves transactions after user confirmation."
     },
     "context": {
       "id": "Menyimpan riwayat percakapan, memvalidasi kepemilikan data, dan mengonfirmasi transaksi secara atomik. Screenshot menampilkan akun serta transaksi demo.",
@@ -638,7 +639,12 @@ export const projects: Project[] = [
       "LangGraph",
       "Ollama",
       "PostgreSQL",
-      "Supabase"
+      "Supabase",
+      "React",
+      "Drizzle",
+      "LangChain",
+      "Redis",
+      "BullMQ"
     ],
     "links": [
       {
@@ -667,52 +673,6 @@ export const projects: Project[] = [
     }
   },
   {
-    id: "fraud-detection",
-    "image": {
-      "src": "/images/projects/fraud-detection-cover.webp",
-      "width": 1200,
-      "height": 800,
-      "alt": {
-        "id": "Diagram dua jalur Fraud Call Detector: Qwen2-Audio dan Whisper ke Sailor2 untuk perbandingan hasil",
-        "en": "Fraud Call Detector diagram comparing Qwen2-Audio with the Whisper to Sailor2 pipeline"
-      },
-      "caption": {
-        "id": "Diagram konseptual.",
-        "en": "Conceptual diagram."
-      },
-      "credit": {
-        "label": "Phosphor Icons (MIT)",
-        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
-      }
-    },
-    workflow: {
-      id: "Untuk audio unggahan yang sama, Qwen2-Audio langsung menghasilkan klasifikasi, sementara jalur kedua memakai Whisper untuk membuat transkrip dan Sailor2 untuk menilainya. Streamlit menampilkan kedua prediksi dan transkrip dalam satu tampilan agar hasilnya mudah dibandingkan.",
-      en: "For the same uploaded recording, Qwen2-Audio classifies audio directly while the second path uses Whisper to transcribe it and Sailor2 to classify the text. Streamlit shows both predictions alongside the transcript for comparison.",
-    },
-    lastCommit: {"date":"2025-07-10T16:39:57Z","url":"https://github.com/ashhforrd/Fraud-Detection/commit/f333256e03a93f64a22c502f86076a1eaacfa193"},
-    year: "2025",
-    title: "Fraud Call Detector",
-    category: { id: "Speech & LLM · Riset tim", en: "Speech & LLM · Team research" },
-    description: {
-      id: "Sistem deteksi penipuan suara berbahasa Indonesia dengan dua pendekatan: Qwen2-Audio yang menganalisis audio langsung, dan Whisper–Sailor2 yang mengklasifikasikan transkrip. Aplikasi Streamlit menampilkan transkripsi dan prediksi kedua model untuk audio yang diunggah.",
-      en: "An Indonesian voice-fraud detector comparing two approaches: Qwen2-Audio analyzes audio directly, while Whisper–Sailor2 classifies its transcript. A Streamlit app displays the transcription and both models' predictions for uploaded audio."
-    },
-    contribution: {
-      id: "Mengembangkan sistem bersama tim eyay enjinir dan menulis studi komparatif LALM versus ASR+LLM. Pipeline mencakup dialog sintetis, audio Azure TTS, preprocessing, serta fine-tuning QLoRA.",
-      en: "Developed the system with the eyay enjinir team and co-authored the LALM versus ASR+LLM study. The pipeline covers synthetic dialogues, Azure TTS audio, preprocessing, and QLoRA fine-tuning."
-    },
-    context: {
-      id: "Pada 104 sampel uji sintetis, Whisper–Sailor2 mencapai F1 99,03% dan Qwen2-Audio 95,19%. Penelitian menggunakan 1.034 percakapan sintetis; hasil pengujian audio riil dianalisis terpisah dalam makalah.",
-      en: "On 104 synthetic test samples, Whisper–Sailor2 reached F1 99.03% and Qwen2-Audio 95.19%. The study uses 1,034 synthetic conversations; real-audio results are analyzed separately in the manuscript."
-    },
-    technologies: ["Python", "Streamlit", "Qwen2-Audio", "Whisper", "Sailor2", "QLoRA", "Azure TTS"],
-    links: [
-      { label: { id: "Lihat kode", en: "View code" }, href: "https://github.com/ashhforrd/Fraud-Detection" },
-      { label: { id: "Baca makalah", en: "Read paper" }, href: "/documents/papers/indonesian-voice-fraud.pdf" },
-      { label: { id: "Prototipe FraudSense", en: "FraudSense prototype" }, href: "https://github.com/ashhforrd/FraudSense" }
-    ]
-  },
-  {
     id: "fraudsense",
     "image": {
       "src": "/images/projects/fraudsense-cover.webp",
@@ -735,26 +695,29 @@ export const projects: Project[] = [
       id: "WebRTC menghubungkan panggilan video antarpengguna. Layanan analisis menerima teks setelah jeda singkat atau menerima unggahan audio, lalu meminta prediksi dari layanan model. Skor risiko disimpan di MongoDB dan hasilnya dikirim ke antarmuka melalui Socket.IO.",
       en: "WebRTC connects video calls between users. The analysis service receives text after a short debounce or accepts an audio upload, then requests a model prediction. Risk scores are stored in MongoDB and results are sent to the interface through Socket.IO.",
     },
-    lastCommit: {"date":"2025-08-08T04:07:17Z","url":"https://github.com/ashhforrd/FraudSense/commit/4f18286579667c83888a38b577c6684c5a60a57e"},
+    lastCommit: {"date":"2025-08-08T04:07:17Z","url":"https://github.com/Maull09/FraudSense/commit/4f18286579667c83888a38b577c6684c5a60a57e"},
     year: "2025",
     title: "FraudSense",
-    category: { id: "AI product engineering · Prototipe tim", en: "AI product engineering · Team prototype" },
+    category: { id: "Riset ML & aplikasi AI · Proyek tim", en: "ML research & AI application · Team project" },
     description: {
-      id: "Prototipe chat dan panggilan video dengan analisis risiko penipuan pada pesan serta audio. React menyediakan antarmuka percakapan; Express dan Socket.IO menangani komunikasi, sementara WebRTC menghubungkan panggilan antar pengguna.",
-      en: "A chat and video-call prototype with fraud-risk analysis for messages and audio. React provides the conversation interface, Express and Socket.IO handle communication, and WebRTC connects user calls."
+      id: "Proyek deteksi risiko penipuan dalam percakapan berbahasa Indonesia, mulai dari riset klasifikasi audio dan transkrip hingga prototipe aplikasi chat dan panggilan video.",
+      en: "An Indonesian conversation fraud-risk project spanning audio and transcript classification research and a chat and video-call prototype."
     },
     contribution: {
-      id: "Mengembangkan FraudSense bersama tim eyay enjinir untuk membawa eksperimen deteksi penipuan ke alur percakapan. Layanan analisis menghubungkan model Sailor2 dan Qwen2-Audio melalui endpoint vLLM, lalu menyimpan hasil analisis di MongoDB.",
-      en: "Developed FraudSense with the eyay enjinir team to bring fraud-detection experiments into a conversation workflow. Its analysis service connects Sailor2 and Qwen2-Audio through vLLM endpoints and stores analysis results in MongoDB."
+      id: "Mengembangkan FraudSense bersama tim eyay enjinir dan ikut menulis studi perbandingan Qwen2-Audio dengan Whisper–Sailor2. Riset mencakup dialog sintetis, Azure TTS, dan fine-tuning QLoRA.",
+      en: "Developed FraudSense with the eyay enjinir team and co-authored the study comparing Qwen2-Audio with Whisper–Sailor2. The research uses synthetic dialogues, Azure TTS, and QLoRA fine-tuning."
     },
     context: {
-      id: "Tim eyay enjinir menjadi Top 10 Finalist RISTEK Datathon UI 2025. Prototipe memuat analisis teks dengan debounce, unggahan audio, skor risiko, dan notifikasi hasil melalui Socket.IO.",
-      en: "The eyay enjinir team reached the Top 10 at RISTEK Datathon UI 2025. The prototype includes debounced text analysis, audio uploads, risk scores, and result notifications through Socket.IO."
+      id: "Tim eyay enjinir masuk Top 10 RISTEK Datathon UI 2025. Pada 104 sampel uji sintetis, Whisper–Sailor2 meraih F1 99,03% dan Qwen2-Audio 95,19%. Pengujian audio riil dibahas terpisah dalam makalah.",
+      en: "The eyay enjinir team reached the Top 10 at RISTEK Datathon UI 2025. On 104 synthetic test samples, Whisper–Sailor2 scored 99.03% F1 and Qwen2-Audio scored 95.19%. The paper discusses real-audio testing separately."
     },
-    technologies: ["React", "Express", "Socket.IO", "WebRTC", "MongoDB", "vLLM", "Sailor2", "Qwen2-Audio"],
+    technologies: ["Python", "Streamlit", "Whisper", "QLoRA", "Azure TTS", "React", "Express", "Socket.IO", "WebRTC", "MongoDB", "vLLM", "Sailor2", "Qwen2-Audio"],
     links: [
-      { label: { id: "Lihat kode", en: "View code" }, href: "https://github.com/ashhforrd/FraudSense" },
+      { label: { id: "Repo riset ML", en: "ML research repository" }, href: "https://github.com/Maull09/Fraud-Detection" },
+      { label: { id: "Repo frontend & backend", en: "Frontend & backend repository" }, href: "https://github.com/Maull09/FraudSense" },
       { label: { id: "Baca makalah", en: "Read paper" }, href: "/documents/papers/indonesian-voice-fraud.pdf" },
+      { label: { id: "Laporan teknis", en: "Technical report" }, href: "/documents/projects/fraudsense-technical-report.pdf" },
+      { label: { id: "Salindia presentasi", en: "Presentation slides" }, href: "/documents/projects/fraudsense-presentation.pdf" },
       { label: { id: "Bukti finalis", en: "Finalist certificate" }, href: "/documents/certificates/ristek-datathon-team-2025.png" }
     ]
   },
@@ -1124,5 +1087,65 @@ export const projects: Project[] = [
         "href": "/documents/papers/grpo-legal-reasoning.pdf"
       }
     ]
-  }
+  },
+  {
+    id: "ai-ecommerce",
+    title: "AI E-Commerce Platform",
+    year: "2026",
+    lastCommit: { date: "2026-12-07T19:14:23Z", url: "https://github.com/Maull09/ai-ecommerce-platform/commit/2b0d62d364faf8bde996052993b8d0b0dcc87959" },
+    category: { en: "AI product engineering · Personal project", id: "AI product engineering · Proyek pribadi" },
+    description: {
+      en: "Fieldwork Supply is a local-first outdoor equipment storefront with a catalog-grounded AI Field Guide and shopper-approved checkout.",
+      id: "Fieldwork Supply adalah etalase perlengkapan outdoor local-first dengan AI Field Guide berbasis katalog dan checkout yang disetujui pembeli.",
+    },
+    workflow: {
+      en: "The Field Guide uses scoped MCP tools for catalog and shopping tasks. Checkout verifies the quote, reserves stock in PostgreSQL, and completes payment through a local simulator.",
+      id: "Field Guide memakai tool MCP terbatas untuk tugas katalog dan belanja. Checkout memeriksa penawaran, mereservasi stok di PostgreSQL, dan menyelesaikan pembayaran melalui simulator lokal.",
+    },
+    contribution: {
+      en: "I built the storefront, API, MCP integration, checkout and payment workflows, and automated tests.",
+      id: "Saya membangun etalase, API, integrasi MCP, alur checkout dan pembayaran, serta tes otomatis.",
+    },
+    context: {
+      en: "A 60-second local k6 catalog-read run with 100,000 synthetic variants recorded 463 requests/s and 6.93 ms p95.",
+      id: "Uji baca katalog k6 lokal selama 60 detik dengan 100.000 varian sintetis mencatat 463 request/detik dan p95 6,93 ms.",
+    },
+    technologies: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Ollama", "MCP", "k6"],
+    links: [{ href: "https://github.com/Maull09/ai-ecommerce-platform", label: { en: "View code", id: "Lihat kode" } }],
+  },
+  {
+    id: "road-accident-detection",
+    title: "Road Accident Detection",
+    year: "2023",
+    lastCommit: null,
+    category: { en: "Computer vision · Team research", id: "Computer vision · Riset tim" },
+    description: {
+      en: "A YOLOv8 study of CCTV road accident detection and a prototype workflow for reporting incident evidence.",
+      id: "Studi YOLOv8 untuk deteksi kecelakaan dari CCTV dan prototipe alur pelaporan bukti insiden.",
+    },
+    workflow: {
+      en: "The pipeline extracts video frames, detects candidate accidents, and surfaces evidence for operator review.",
+      id: "Pipeline mengekstraksi frame video, mendeteksi dugaan kecelakaan, dan menampilkan bukti untuk ditinjau operator.",
+    },
+    contribution: {
+      en: "I focused on modeling, training, experiments, and evaluation as part of a three-member research team.",
+      id: "Saya berfokus pada pemodelan, pelatihan, eksperimen, dan evaluasi dalam tim riset tiga anggota.",
+    },
+    context: {
+      en: "Top 20 national finalist at GEMASTIK XVI 2023. Our best model achieved 92.44% mAP@50 on the paper’s validation evaluation.",
+      id: "Finalis nasional Top 20 GEMASTIK XVI 2023. Model terbaik tim mencapai 92,44% mAP@50 pada evaluasi validasi di makalah.",
+    },
+    technologies: ["Python", "YOLOv8", "Computer vision"],
+    links: [
+      { href: "/documents/papers/traffic-accident-yolov8.pdf", label: { en: "Read paper", id: "Baca makalah" } },
+      { href: "/documents/certificates/gemastik-xvi-2023.pdf", label: { en: "Finalist certificate", id: "Bukti finalis" } },
+    ],
+  },
 ];
+
+for (const project of projects) {
+  const cover = aimlCaseStudies[project.id]?.cover;
+  if (!cover) continue;
+  const { file: src, width, height, alt, caption } = cover;
+  project.image = { src, width, height, alt, caption };
+}

@@ -1,7 +1,9 @@
 import { ExpandableImage } from "@/components/ui/expandable-image";
+import { AIMLCaseStudy } from "@/components/sections/aiml-case-study";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
+import { aimlCaseStudies } from "@/content/aiml-case-studies";
 import { projectCaseStudies } from "@/content/project-case-studies";
 import { profile } from "@/content/profile";
 import { getDictionary, hasLocale, locales } from "@/i18n";
@@ -33,6 +35,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const labels = messages.projects;
   const image = project.image;
   const study = projectCaseStudies[project.id];
+  const detailedStudy = aimlCaseStudies[project.id];
   const related = projects.filter((item) => item.id !== project.id)
     .map((item) => ({ item, score: item.technologies.filter((technology) => project.technologies.includes(technology)).length }))
     .filter(({ score }) => score > 0)
@@ -73,6 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="project-page-description">{project.description[locale]}</p>
             <p>{labels.writtenBy} <a href={`/${locale}/#about`}>{profile.name}</a></p>
           </header>
+          {detailedStudy ? <AIMLCaseStudy project={project} study={detailedStudy} locale={locale} related={related.map(({ item }) => item)} /> : <>
           {image && (
             <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
               <ExpandableImage labels={messages.images} src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
@@ -132,6 +136,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
             </aside>
           </div>
+          </>}
         </article>
       </main>
     </>

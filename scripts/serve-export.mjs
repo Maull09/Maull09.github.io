@@ -14,6 +14,7 @@ const contentTypes = {
   ".xml": "application/xml; charset=utf-8",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
   ".woff": "font/woff",

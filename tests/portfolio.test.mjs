@@ -7,11 +7,13 @@ import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
-const origin = "http://127.0.0.1:3101";
+const testPort = process.env.PORTFOLIO_TEST_PORT || "3101";
+const origin = `http://127.0.0.1:${testPort}`;
 const siteUrl = process.env.SITE_URL?.replace(/\/$/, "") || null;
 const indexable = siteUrl !== null && process.env.SITE_INDEXABLE === "true";
 let server;
 const pages = {};
+const aimlSlugs = new Set(["ai-ecommerce", "finance-tracker", "fraudsense", "trash-reporting", "road-accident-detection"]);
 const messages = {
   id: JSON.parse(readFileSync("src/i18n/messages/id.json", "utf8")),
   en: JSON.parse(readFileSync("src/i18n/messages/en.json", "utf8")),
@@ -32,7 +34,7 @@ before(async () => {
   server = spawn(process.execPath, [
     "scripts/serve-export.mjs",
   ], {
-    env: { ...process.env, PORT: "3101" },
+    env: { ...process.env, PORT: testPort },
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
   });
@@ -62,9 +64,15 @@ before(async () => {
 after(() => server?.kill());
 
 for (const locale of ["id", "en"]) {
+  test(`${locale}: the old fraud project URL redirects to FraudSense`, async () => {
+    const response = await fetch(`${origin}/${locale}/projects/fraud-detection/`);
+    assert.equal(response.status, 200);
+    assert((await response.text()).includes(`http-equiv="refresh" content="0; url=/${locale}/projects/fraudsense/"`));
+  });
+
   test(`${locale}: every card opens a standalone localized project page`, async () => {
     const paths = [...pages[locale].matchAll(new RegExp(`href="(/${locale}/projects/([a-z-]+)/)"`, "g"))];
-    assert.equal(paths.length, 19);
+    assert.equal(paths.length, 20);
     const alternate = locale === "id" ? "en" : "id";
     await Promise.all(paths.map(async ([, path, slug]) => {
       const response = await fetch(origin + path);
@@ -73,11 +81,31 @@ for (const locale of ["id", "en"]) {
       assert.match(html, /<h1>[^<]+<\/h1>/);
       assert(html.includes(`href="/${locale}/#project-${slug}"`));
       assert(html.includes(`href="/${alternate}/projects/${slug}/"`));
-      assert(html.includes(`<h2>${messages[locale].projects.workflow}</h2>`));
-      assert(html.includes(`<h2>${messages[locale].projects.decisions}</h2>`));
-      assert(html.includes(`<h2>${messages[locale].projects.limitations}</h2>`));
-      assert.match(html, /class="case-study-flow"/);
-      const cover = html.match(/<figure class="project-cover[^\"]*">([\s\S]*?)<\/figure>/)?.[1];
+      const detailed = aimlSlugs.has(slug);
+      if (detailed) {
+        assert.equal([...html.matchAll(/<section class="study-section" aria-labelledby="(?!project-links)/g)].length, 7);
+        assert.match(html, /<nav class="study-contents"/);
+        assert.match(html, /<svg viewBox="[^"]+" role="img" aria-label="[^"]+"/);
+        assert.match(html, /<h2 id="project-links">/);
+        for (const [, anchor] of html.matchAll(/href="#(context|walkthrough|evidence|architecture|evaluation|contributions|limitations)"/g)) {
+          assert(html.includes(`id="${anchor}"`));
+        }
+        for (const [, evidence] of html.matchAll(/<img[^>]+src="([^"]*\/aiml\/[^"]+)"/g)) {
+          assert.equal((await fetch(origin + evidence, { method: "HEAD" })).status, 200, evidence);
+        }
+        if (slug === "finance-tracker" || slug === "ai-ecommerce") {
+          assert.match(html, /<video[^>]*controls=""[^>]*poster="/);
+          const video = await fetch(`${origin}/media/projects/${slug}.mp4`, { method: "HEAD" });
+          assert.equal(video.status, 200);
+          assert.equal(video.headers.get("content-type"), "video/mp4");
+        }
+      } else {
+        assert(html.includes(`<h2>${messages[locale].projects.workflow}</h2>`));
+        assert(html.includes(`<h2>${messages[locale].projects.decisions}</h2>`));
+        assert(html.includes(`<h2>${messages[locale].projects.limitations}</h2>`));
+        assert.match(html, /class="case-study-flow"/);
+      }
+      const cover = html.match(/<figure class="(?:project-cover[^"]*|study-evidence)">([\s\S]*?)<\/figure>/)?.[1];
       assert(cover, `Missing detail image: ${slug}`);
       const imageSource = cover.match(/<img\b[^>]*src="([^"]+)"/)?.[1];
       assert(imageSource, `Missing image source: ${slug}`);
@@ -91,8 +119,10 @@ for (const locale of ["id", "en"]) {
       assert.equal(imageResponse.status, 200, imageSource);
       assert.match(imageResponse.headers.get("content-type"), /image\/(webp|png)/);
       assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), readFileSync(`public${imageSource}`));
-      assert(cover.includes(`class="image-zoom-trigger" href="${imageSource}"`));
-      assert(cover.includes(messages[locale].images.enlarge));
+      if (!detailed) {
+        assert(cover.includes(`class="image-zoom-trigger" href="${imageSource}"`));
+        assert(cover.includes(messages[locale].images.enlarge));
+      }
       if (imageSource.endsWith("-cover.webp")) {
         assert.match(cover, /<figcaption>[\s\S]*?<a href="https:\/\/(unsplash.com|github.com\/phosphor-icons)/);
         assert.doesNotMatch(cover, /AI-generated|dibuat dengan AI/);
@@ -114,7 +144,7 @@ for (const locale of ["id", "en"]) {
 
   test(`${locale}: every project has its own expandable technical workflow`, () => {
     const articles = [...pages[locale].matchAll(/<article\b[^>]*id="project-[^"]+"[\s\S]*?<\/article>/g)];
-    assert.equal(articles.length, 19);
+    assert.equal(articles.length, 20);
     const workflows = articles.map(([article]) => {
       const details = article.match(/<details class="project-workflow" open=""><summary[^>]*>([^<]+)<\/summary><p>([^<]+)<\/p>/);
       assert.ok(details, article);
@@ -158,7 +188,7 @@ for (const locale of ["id", "en"]) {
       "EyeNimal", "BattleTalk", "Agrotech", "FlightOps Sentinel", "Finance Tracker",
       "ChatDoctor", "RoadEye", "Marketplace Recommender System", "Trash Reporting System",
       "GRPO Indonesian Legal Reasoning",
-      "Fraud Call Detector", "FraudSense", "DoNation", "EngLearn",
+      "FraudSense", "DoNation", "EngLearn",
     ]) {
       assert(html.includes(`<h3>${title}</h3>`));
     }
@@ -215,7 +245,7 @@ for (const locale of ["id", "en"]) {
     assert.match(html, /<summary\b[^>]*>Menu<\/summary>/);
     assert(html.includes(`aria-label="${messages[locale].controls.mobileNavigation}"`));
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
-    assert.equal(images.length, 28);
+    assert.equal(images.length, 29);
     for (const image of images) {
       assert.match(image, /alt="[^"]+"/);
       assert.match(image, /width="\d+"/);
@@ -314,7 +344,7 @@ for (const locale of ["id", "en"]) {
   test(`${locale}: every project explains contribution and context with available evidence`, () => {
     const projectSection = pages[locale].match(/<section id="projects"[\s\S]*?<\/section>/)[0];
     const articles = [...projectSection.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
-    assert.equal(articles.length, 19);
+    assert.equal(articles.length, 20);
     for (const article of articles) {
       assert(article.includes(`<dt>${escapeHtml(messages[locale].projects.contribution)}</dt>`));
       assert(article.includes(`<dt>${escapeHtml(messages[locale].projects.context)}</dt>`));
@@ -374,14 +404,14 @@ for (const locale of ["id", "en"]) {
       const section = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?<\\/section>`))[0];
       assert.doesNotMatch(section, /<details\b(?![^>]*\sopen="")|\shidden(?:[=\s>])|content-disclosure/);
       const articles = [...section.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
-      assert.equal(articles.length, id === "projects" ? 19 : 8);
+      assert.equal(articles.length, id === "projects" ? 20 : 8);
       for (const article of articles) {
         assert.match(article, /<dd>[^<]+<\/dd>/);
         assert.match(article, /href="(?:https:\/\/|\/documents\/)/);
       }
     }
     const projectIds = [...html.matchAll(/<article\b[^>]*id="project-([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(projectIds.slice(0, 3), ["url-shorten", "finance-tracker", "flightops-sentinel"]);
+    assert.deepEqual(projectIds.slice(0, 3), ["finance-tracker", "ai-ecommerce", "url-shorten"]);
   });
 
   test(`${locale}: the complete name, skills, and CV contribution lists are rendered`, () => {
@@ -428,20 +458,24 @@ for (const locale of ["id", "en"]) {
     assert.match(organization, /Parade Wisuda Oktober ITB 2022/);
 
     const projectSection = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
-    assert.equal([...projectSection.matchAll(/<article\b/g)].length, 19);
+    assert.equal([...projectSection.matchAll(/<article\b/g)].length, 20);
     assert.equal([...projectSection.matchAll(/id="project-chatdoctor"/g)].length, 1);
     const research = html.match(/<section id="papers"[\s\S]*?<\/section>/)[0];
-    for (const [id, repository] of [["fraud-detection", "Fraud-Detection"], ["fraudsense", "FraudSense"]]) {
-      const project = html.match(new RegExp(`<article[^>]*id="project-${id}"[\\s\\S]*?<\\/article>`))[0];
-      assert(project.includes(`href="https://github.com/ashhforrd/${repository}"`));
-      assert(project.includes('href="/documents/papers/indonesian-voice-fraud.pdf"'));
-      assert(research.includes(`href="https://github.com/ashhforrd/${repository}"`));
-    }
-    const fraudProject = html.match(/<article[^>]*id="project-fraud-detection"[\s\S]*?<\/article>/)[0];
-    assert.match(fraudProject, /104/);
-    assert(fraudProject.includes(locale === "id" ? "sampel uji sintetis" : "synthetic test samples"));
     const fraudSense = html.match(/<article[^>]*id="project-fraudsense"[\s\S]*?<\/article>/)[0];
-    assert(fraudSense.includes('href="/documents/certificates/ristek-datathon-team-2025.png"'));
+    assert.doesNotMatch(projectSection, /id="project-fraud-detection"/);
+    for (const repository of ["Fraud-Detection", "FraudSense"]) {
+      const url = `href="https://github.com/Maull09/${repository}"`;
+      assert(fraudSense.includes(url));
+      assert(research.includes(url));
+    }
+    for (const document of [
+      "papers/indonesian-voice-fraud.pdf",
+      "projects/fraudsense-technical-report.pdf",
+      "projects/fraudsense-presentation.pdf",
+      "certificates/ristek-datathon-team-2025.png",
+    ]) assert(fraudSense.includes(`href="/documents/${document}"`));
+    assert.match(fraudSense, /104/);
+    assert(fraudSense.includes(locale === "id" ? "sampel uji sintetis" : "synthetic test samples"));
     const awardSection = html.match(/<section id="awards"[\s\S]*?<\/section>/)[0];
     assert.match(awardSection, /eyay enjinir/);
     assert.match(awardSection, /FraudSense/);
@@ -599,22 +633,22 @@ for (const locale of ["id", "en"]) {
     const articles = [...section.matchAll(/<article\b[\s\S]*?<\/article>/g)].map((match) => match[0]);
     const ids = articles.map((article) => article.match(/id="project-([^"]+)"/)[1]);
     assert.deepEqual(ids, [
-      "url-shorten", "finance-tracker", "flightops-sentinel", "fraudsense", "grpo-legal-reasoning",
-      "fraud-detection", "eyenimal", "agrotech", "battletalk", "englearn", "do-nation",
+      "finance-tracker", "ai-ecommerce", "url-shorten", "flightops-sentinel", "fraudsense", "grpo-legal-reasoning",
+      "eyenimal", "agrotech", "battletalk", "englearn", "do-nation",
       "accivision", "chatdoctor", "magic-cube-solver", "michael-vs-lalapan", "roadeye",
-      "marketplace-recommender", "trash-reporting", "wayangwave",
+      "marketplace-recommender", "trash-reporting", "wayangwave", "road-accident-detection",
     ]);
-    assert.equal(new Set(ids).size, 19);
+    assert.equal(new Set(ids).size, 20);
     const repositoryArticles = articles.filter((article) => /<time dateTime="/.test(article));
     const timestamps = repositoryArticles.map((article) => article.match(/<time dateTime="([^"]+)"/)[1]);
     assert.equal(timestamps.length, 17);
     assert.deepEqual(timestamps, [...timestamps].sort().reverse());
-    assert.equal(timestamps[0], "2026-10-13T09:39:07Z");
+    assert.equal(timestamps[0], "2026-12-07T19:14:37Z");
     const englearn = articles.find((article) => article.includes('id="project-englearn"'));
     assert(englearn.includes('dateTime="2025-01-17T15:06:32Z"'), "EngLearn uses the newest commit across its three repositories");
     for (const article of repositoryArticles) assert(article.includes(messages[locale].projects.updated));
     for (const article of articles.filter((article) => !repositoryArticles.includes(article))) {
-      assert.match(article, /class="project-year" dateTime="2024">2024<\/time>/);
+      assert.match(article, /class="project-year" dateTime="202[34]">202[34]<\/time>/);
       assert(!article.includes(messages[locale].projects.updated), "Document years are not labeled as repository updates");
     }
   });
@@ -835,7 +869,7 @@ test("all original images are served locally without a runtime image optimizer",
   assert.equal(optimized.status, 404);
   for (const locale of ["id", "en"]) {
     const sources = [...pages[locale].matchAll(/<img\b[^>]*src="([^"]+)"/g)].map((match) => match[1]);
-    assert.equal(sources.length, 28);
+    assert.equal(sources.length, 29);
     for (const source of sources) {
       assert.match(source, /^\/images\/.*\.(webp|png)$/);
       const response = await fetch(origin + source);
@@ -906,7 +940,7 @@ test("the page serves both fonts and themes, preserves photo colors, and disable
   assert.match(css, /\.moment-photo\s*\{[^}]*object-fit\s*:\s*contain/);
 });
 
-test("every curated paper and certificate serves the verified local asset", async () => {
+test("every curated document serves the verified local asset", async () => {
   for (const document of documents) {
     const response = await fetch(`${origin}${document.url}`);
     assert.equal(response.status, 200, document.url);
@@ -952,7 +986,7 @@ test("robots and sitemap advertise only an explicitly indexable production site"
     });
     const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
     assert.match(sitemap, /xmlns:image="http:\/\/www.google.com\/schemas\/sitemap-image\/1.1"/);
-    assert.equal([...sitemap.matchAll(/<image:loc>/g)].length, 76);
+    assert.equal([...sitemap.matchAll(/<image:loc>/g)].length, 80);
     const actualUrls = entries.map((entry) => entry.match(/<loc>([^<]+)<\/loc>/)[1]);
     assert.deepEqual(actualUrls.toSorted(), expectedUrls.toSorted());
     for (const entry of entries) {

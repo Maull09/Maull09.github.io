@@ -1,5 +1,10 @@
 # Design System — Personal Portfolio
 
+Studi kasus AIML memakai tipografi dan token tema yang sama dengan halaman
+proyek lainnya. Setelah ringkasan peran dan bukti visual utama, daftar isi
+membantu pembaca menuju bagian produk, riset, evaluasi, atau kontribusi.
+Gambar dan diagram tampil dengan caption sebagai bagian dari narasi.
+
 Status: preview lokal dengan konten CV, proyek GitHub terkurasi, dan aset asli.
 Tanggal: 11 Oktober 2026.
 

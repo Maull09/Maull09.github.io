@@ -1,5 +1,13 @@
 [
   {
+    "url": "/documents/projects/fraudsense-technical-report.pdf",
+    "sha256": "511e02aae7b808ce0710317abdd9848022fe51794d934406bae1231fa24a8c74"
+  },
+  {
+    "url": "/documents/projects/fraudsense-presentation.pdf",
+    "sha256": "4b0c9232e0f98b818c753d2cc8967d283864f30ef42227f9b12a82145919f636"
+  },
+  {
     "url": "/documents/papers/indonesian-voice-fraud.pdf",
     "sha256": "76f11fe3572db0f19ea1e7dcc5b0f3faa225458019d17d817a772a3c3cc17862"
   },
