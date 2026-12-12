@@ -13,6 +13,7 @@ export type StudySection = {
   id: string;
   title: LocalizedText;
   paragraphs: LocalizedText[];
+  steps?: LocalizedText[];
   evidence?: Evidence[];
   diagram?: { nodes: LocalizedText[]; caption: LocalizedText } | { comparison: true; caption: LocalizedText };
   walkthrough?: boolean;

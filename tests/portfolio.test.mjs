@@ -82,9 +82,13 @@ for (const locale of ["id", "en"]) {
       assert(html.includes(`href="/${locale}/#project-${slug}"`));
       assert(html.includes(`href="/${alternate}/projects/${slug}/"`));
       const detailed = aimlSlugs.has(slug);
+      assert.equal([...html.matchAll(/<section class="study-section" aria-labelledby="(?!project-links)/g)].length, 7);
+      const contents = html.match(/<nav class="study-contents"[^>]*>([\s\S]*?)<\/nav>/)[1];
+      const anchors = [...contents.matchAll(/href="#([^"]+)"/g)].map(([, anchor]) => anchor);
+      assert.equal(new Set(anchors).size, 7);
+      for (const anchor of anchors) assert(html.includes(`id="${anchor}"`));
+      assert.match(html, /<h2 id="project-links">/);
       if (detailed) {
-        assert.equal([...html.matchAll(/<section class="study-section" aria-labelledby="(?!project-links)/g)].length, 7);
-        assert.match(html, /<nav class="study-contents"/);
         assert.match(html, /<svg viewBox="[^"]+" role="img" aria-label(?:ledby)?="[^"]+"/);
         if (slug === "fraudsense") {
           assert.match(html, /fraud-diagram-description/);
@@ -111,12 +115,13 @@ for (const locale of ["id", "en"]) {
           assert.equal(video.headers.get("content-type"), "video/mp4");
         }
       } else {
-        assert(html.includes(`<h2>${messages[locale].projects.workflow}</h2>`));
-        assert(html.includes(`<h2>${messages[locale].projects.decisions}</h2>`));
-        assert(html.includes(`<h2>${messages[locale].projects.limitations}</h2>`));
-        assert.match(html, /class="case-study-flow"/);
+        assert.match(html, /<section class="study-section" aria-labelledby="system-flow">[\s\S]*?<ol class="architecture-flow"[^>]*><li>/);
+        for (const id of ["walkthrough", "decisions", "limitations"]) {
+          const section = html.match(new RegExp(`<section class="study-section" aria-labelledby="${id}">([\\s\\S]*?)<\\/section>`))[1];
+          assert.equal([...section.matchAll(/<p>/g)].length, 2, `${slug}: incomplete ${id}`);
+        }
       }
-      const cover = html.match(/<figure class="(?:project-cover[^"]*|study-evidence)">([\s\S]*?)<\/figure>/)?.[1];
+      const cover = html.match(/<figure class="study-evidence(?: study-evidence-logo)?">([\s\S]*?)<\/figure>/)?.[1];
       assert(cover, `Missing detail image: ${slug}`);
       const imageSource = cover.match(/<img\b[^>]*src="([^"]+)"/)?.[1];
       assert(imageSource, `Missing image source: ${slug}`);

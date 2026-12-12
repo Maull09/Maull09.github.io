@@ -1,10 +1,10 @@
-import { ExpandableImage } from "@/components/ui/expandable-image";
-import { AIMLCaseStudy } from "@/components/sections/aiml-case-study";
+import { ProjectCaseStudy } from "@/components/sections/aiml-case-study";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
 import { aimlCaseStudies } from "@/content/aiml-case-studies";
 import { projectCaseStudies } from "@/content/project-case-studies";
+import { projectEditorialNotes } from "@/content/project-editorial-notes";
 import { profile } from "@/content/profile";
 import { getDictionary, hasLocale, locales } from "@/i18n";
 import { projectMetadata, projectStructuredData, serializeJsonLd } from "@/seo/portfolio";
@@ -33,22 +33,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { locale, project } = await getProjectPage(params);
   const messages = getDictionary(locale);
   const labels = messages.projects;
-  const image = project.image;
   const study = projectCaseStudies[project.id];
   const detailedStudy = aimlCaseStudies[project.id];
+  const notes = projectEditorialNotes[project.id];
   const related = projects.filter((item) => item.id !== project.id)
     .map((item) => ({ item, score: item.technologies.filter((technology) => project.technologies.includes(technology)).length }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
-  const sections = [
-    { title: labels.problem, text: study.problem[locale] },
-    { title: labels.decisions, text: study.decisions[locale] },
-    { title: labels.contribution, text: project.contribution[locale] },
-    { title: labels.workflow, text: project.workflow[locale], architecture: project.architecture },
-    { title: labels.context, text: project.context[locale] },
-    { title: labels.limitations, text: study.limitations[locale] },
-  ];
+  const caseStudy = detailedStudy ?? {
+    sections: [
+      { id: "context", title: { en: "Project context", id: "Konteks proyek" }, paragraphs: [study.problem] },
+      { id: "walkthrough", title: { en: "Technical workflow", id: "Alur teknis" },
+        paragraphs: notes ? [project.workflow, notes.workflow] : [project.workflow] },
+      { id: "system-flow", title: { en: "System flow", id: "Alur sistem" }, paragraphs: [],
+        steps: project.architecture?.map((step) => ({ en: step, id: step })) ?? study.steps },
+      { id: "decisions", title: { en: "Technical decisions", id: "Keputusan teknis" },
+        paragraphs: notes ? [study.decisions, notes.decisions] : [study.decisions] },
+      { id: "evaluation", title: { en: "Results & context", id: "Hasil dan konteks" }, paragraphs: [project.context] },
+      { id: "contributions", title: { en: "Role & contribution", id: "Peran dan kontribusi" }, paragraphs: [project.contribution] },
+      { id: "limitations", title: { en: "Limitations & future evaluation", id: "Batasan dan evaluasi lanjutan" },
+        paragraphs: notes ? [study.limitations, notes.nextEvaluation] : [study.limitations] },
+    ],
+  };
 
   return (
     <>
@@ -76,67 +83,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="project-page-description">{project.description[locale]}</p>
             <p>{labels.writtenBy} <a href={`/${locale}/#about`}>{profile.name}</a></p>
           </header>
-          {detailedStudy ? <AIMLCaseStudy project={project} study={detailedStudy} locale={locale} related={related.map(({ item }) => item)} /> : <>
-          {image && (
-            <figure className={`project-cover${image.kind === "logo" ? " project-cover-logo" : ""}`}>
-              <ExpandableImage labels={messages.images} src={image.src} alt={image.alt[locale]} width={image.width} height={image.height}
-                sizes={image.kind === "logo" ? "144px" : "(min-width: 1104px) 1040px, 100vw"} />
-              {image.caption && <figcaption>{image.caption[locale]}{image.credit && <> <a href={image.credit.href}>{image.credit.label}</a></>}</figcaption>}
-            </figure>
-          )}
-          <div className="project-page-content">
-            <div>
-              <section aria-labelledby="system-flow">
-                <h2 id="system-flow">{labels.diagram}</h2>
-                <p>{labels.diagramHelp}</p>
-                <ol className="case-study-flow">
-                  {study.steps.map((step, index) => (
-                    <li key={step.en}>
-                      <details>
-                        <summary>{step[locale]}</summary>
-                        <p>{[study.problem[locale], project.workflow[locale], study.limitations[locale]][index]}</p>
-                      </details>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-              {sections.map(({ title, text, architecture }) => (
-                <section key={title}>
-                  <h2>{title}</h2>
-                  <p>{text}</p>
-                  {architecture && (
-                    <ol className="architecture-flow" aria-label={labels.architecture}>
-                      {architecture.map((step) => <li key={step}>{step}</li>)}
-                    </ol>
-                  )}
-                </section>
-              ))}
-            </div>
-            <aside>
-              <section>
-                <h2>{messages.controls.technologies}</h2>
-                <ul className="technology-list">
-                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                </ul>
-              </section>
-              <section>
-                <h2>{labels.resources}</h2>
-                <p>{labels.sourceHelp}</p>
-                <div className="project-links">
-                  {project.links.map(({ href, label }) => <a key={href} href={href}>{label[locale]}</a>)}
-                </div>
-              </section>
-              {related.length > 0 && (
-                <section>
-                  <h2>{labels.related}</h2>
-                  <div className="project-links">
-                    {related.map(({ item }) => <a key={item.id} href={`/${locale}/projects/${item.id}/`}>{item.title}</a>)}
-                  </div>
-                </section>
-              )}
-            </aside>
-          </div>
-          </>}
+          <ProjectCaseStudy project={project} study={caseStudy} locale={locale} messages={messages}
+            related={related.map(({ item }) => item)} />
         </article>
       </main>
     </>

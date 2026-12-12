@@ -1,7 +1,7 @@
 # Design System — Personal Portfolio
 
-Studi kasus AIML memakai tipografi dan token tema yang sama dengan halaman
-proyek lainnya. Setelah ringkasan peran dan bukti visual utama, daftar isi
+Semua studi kasus memakai tipografi, token tema, dan tata letak editorial yang sama.
+Setelah ringkasan proyek dan bukti visual utama, daftar isi
 membantu pembaca menuju bagian produk, riset, evaluasi, atau kontribusi.
 Gambar dan diagram tampil dengan caption sebagai bagian dari narasi.
 
