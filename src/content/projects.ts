@@ -667,52 +667,6 @@ export const projects: Project[] = [
     }
   },
   {
-    id: "fraud-detection",
-    "image": {
-      "src": "/images/projects/fraud-detection-cover.webp",
-      "width": 1200,
-      "height": 800,
-      "alt": {
-        "id": "Diagram dua jalur Fraud Call Detector: Qwen2-Audio dan Whisper ke Sailor2 untuk perbandingan hasil",
-        "en": "Fraud Call Detector diagram comparing Qwen2-Audio with the Whisper to Sailor2 pipeline"
-      },
-      "caption": {
-        "id": "Diagram konseptual.",
-        "en": "Conceptual diagram."
-      },
-      "credit": {
-        "label": "Phosphor Icons (MIT)",
-        "href": "https://github.com/phosphor-icons/react/blob/master/LICENSE"
-      }
-    },
-    workflow: {
-      id: "Untuk audio unggahan yang sama, Qwen2-Audio langsung menghasilkan klasifikasi, sementara jalur kedua memakai Whisper untuk membuat transkrip dan Sailor2 untuk menilainya. Streamlit menampilkan kedua prediksi dan transkrip dalam satu tampilan agar hasilnya mudah dibandingkan.",
-      en: "For the same uploaded recording, Qwen2-Audio classifies audio directly while the second path uses Whisper to transcribe it and Sailor2 to classify the text. Streamlit shows both predictions alongside the transcript for comparison.",
-    },
-    lastCommit: {"date":"2025-07-10T16:39:57Z","url":"https://github.com/ashhforrd/Fraud-Detection/commit/f333256e03a93f64a22c502f86076a1eaacfa193"},
-    year: "2025",
-    title: "Fraud Call Detector",
-    category: { id: "Speech & LLM · Riset tim", en: "Speech & LLM · Team research" },
-    description: {
-      id: "Sistem deteksi penipuan suara berbahasa Indonesia dengan dua pendekatan: Qwen2-Audio yang menganalisis audio langsung, dan Whisper–Sailor2 yang mengklasifikasikan transkrip. Aplikasi Streamlit menampilkan transkripsi dan prediksi kedua model untuk audio yang diunggah.",
-      en: "An Indonesian voice-fraud detector comparing two approaches: Qwen2-Audio analyzes audio directly, while Whisper–Sailor2 classifies its transcript. A Streamlit app displays the transcription and both models' predictions for uploaded audio."
-    },
-    contribution: {
-      id: "Mengembangkan sistem bersama tim eyay enjinir dan menulis studi komparatif LALM versus ASR+LLM. Pipeline mencakup dialog sintetis, audio Azure TTS, preprocessing, serta fine-tuning QLoRA.",
-      en: "Developed the system with the eyay enjinir team and co-authored the LALM versus ASR+LLM study. The pipeline covers synthetic dialogues, Azure TTS audio, preprocessing, and QLoRA fine-tuning."
-    },
-    context: {
-      id: "Pada 104 sampel uji sintetis, Whisper–Sailor2 mencapai F1 99,03% dan Qwen2-Audio 95,19%. Penelitian menggunakan 1.034 percakapan sintetis; hasil pengujian audio riil dianalisis terpisah dalam makalah.",
-      en: "On 104 synthetic test samples, Whisper–Sailor2 reached F1 99.03% and Qwen2-Audio 95.19%. The study uses 1,034 synthetic conversations; real-audio results are analyzed separately in the manuscript."
-    },
-    technologies: ["Python", "Streamlit", "Qwen2-Audio", "Whisper", "Sailor2", "QLoRA", "Azure TTS"],
-    links: [
-      { label: { id: "Lihat kode", en: "View code" }, href: "https://github.com/ashhforrd/Fraud-Detection" },
-      { label: { id: "Baca makalah", en: "Read paper" }, href: "/documents/papers/indonesian-voice-fraud.pdf" },
-      { label: { id: "Prototipe FraudSense", en: "FraudSense prototype" }, href: "https://github.com/ashhforrd/FraudSense" }
-    ]
-  },
-  {
     id: "fraudsense",
     "image": {
       "src": "/images/projects/fraudsense-cover.webp",
@@ -735,26 +689,29 @@ export const projects: Project[] = [
       id: "WebRTC menghubungkan panggilan video antarpengguna. Layanan analisis menerima teks setelah jeda singkat atau menerima unggahan audio, lalu meminta prediksi dari layanan model. Skor risiko disimpan di MongoDB dan hasilnya dikirim ke antarmuka melalui Socket.IO.",
       en: "WebRTC connects video calls between users. The analysis service receives text after a short debounce or accepts an audio upload, then requests a model prediction. Risk scores are stored in MongoDB and results are sent to the interface through Socket.IO.",
     },
-    lastCommit: {"date":"2025-08-08T04:07:17Z","url":"https://github.com/ashhforrd/FraudSense/commit/4f18286579667c83888a38b577c6684c5a60a57e"},
+    lastCommit: {"date":"2025-08-08T04:07:17Z","url":"https://github.com/Maull09/FraudSense/commit/4f18286579667c83888a38b577c6684c5a60a57e"},
     year: "2025",
     title: "FraudSense",
-    category: { id: "AI product engineering · Prototipe tim", en: "AI product engineering · Team prototype" },
+    category: { id: "Riset ML & aplikasi AI · Proyek tim", en: "ML research & AI application · Team project" },
     description: {
-      id: "Prototipe chat dan panggilan video dengan analisis risiko penipuan pada pesan serta audio. React menyediakan antarmuka percakapan; Express dan Socket.IO menangani komunikasi, sementara WebRTC menghubungkan panggilan antar pengguna.",
-      en: "A chat and video-call prototype with fraud-risk analysis for messages and audio. React provides the conversation interface, Express and Socket.IO handle communication, and WebRTC connects user calls."
+      id: "Proyek deteksi risiko penipuan dalam percakapan berbahasa Indonesia, mulai dari riset klasifikasi audio dan transkrip hingga prototipe aplikasi chat dan panggilan video.",
+      en: "An Indonesian conversation fraud-risk project spanning audio and transcript classification research and a chat and video-call prototype."
     },
     contribution: {
-      id: "Mengembangkan FraudSense bersama tim eyay enjinir untuk membawa eksperimen deteksi penipuan ke alur percakapan. Layanan analisis menghubungkan model Sailor2 dan Qwen2-Audio melalui endpoint vLLM, lalu menyimpan hasil analisis di MongoDB.",
-      en: "Developed FraudSense with the eyay enjinir team to bring fraud-detection experiments into a conversation workflow. Its analysis service connects Sailor2 and Qwen2-Audio through vLLM endpoints and stores analysis results in MongoDB."
+      id: "Mengembangkan FraudSense bersama tim eyay enjinir dan ikut menulis studi perbandingan Qwen2-Audio dengan Whisper–Sailor2. Riset mencakup dialog sintetis, Azure TTS, dan fine-tuning QLoRA.",
+      en: "Developed FraudSense with the eyay enjinir team and co-authored the study comparing Qwen2-Audio with Whisper–Sailor2. The research uses synthetic dialogues, Azure TTS, and QLoRA fine-tuning."
     },
     context: {
-      id: "Tim eyay enjinir menjadi Top 10 Finalist RISTEK Datathon UI 2025. Prototipe memuat analisis teks dengan debounce, unggahan audio, skor risiko, dan notifikasi hasil melalui Socket.IO.",
-      en: "The eyay enjinir team reached the Top 10 at RISTEK Datathon UI 2025. The prototype includes debounced text analysis, audio uploads, risk scores, and result notifications through Socket.IO."
+      id: "Tim eyay enjinir masuk Top 10 RISTEK Datathon UI 2025. Pada 104 sampel uji sintetis, Whisper–Sailor2 meraih F1 99,03% dan Qwen2-Audio 95,19%. Pengujian audio riil dibahas terpisah dalam makalah.",
+      en: "The eyay enjinir team reached the Top 10 at RISTEK Datathon UI 2025. On 104 synthetic test samples, Whisper–Sailor2 scored 99.03% F1 and Qwen2-Audio scored 95.19%. The paper discusses real-audio testing separately."
     },
-    technologies: ["React", "Express", "Socket.IO", "WebRTC", "MongoDB", "vLLM", "Sailor2", "Qwen2-Audio"],
+    technologies: ["Python", "Streamlit", "Whisper", "QLoRA", "Azure TTS", "React", "Express", "Socket.IO", "WebRTC", "MongoDB", "vLLM", "Sailor2", "Qwen2-Audio"],
     links: [
-      { label: { id: "Lihat kode", en: "View code" }, href: "https://github.com/ashhforrd/FraudSense" },
+      { label: { id: "Repo riset ML", en: "ML research repository" }, href: "https://github.com/Maull09/Fraud-Detection" },
+      { label: { id: "Repo frontend & backend", en: "Frontend & backend repository" }, href: "https://github.com/Maull09/FraudSense" },
       { label: { id: "Baca makalah", en: "Read paper" }, href: "/documents/papers/indonesian-voice-fraud.pdf" },
+      { label: { id: "Laporan teknis", en: "Technical report" }, href: "/documents/projects/fraudsense-technical-report.pdf" },
+      { label: { id: "Salindia presentasi", en: "Presentation slides" }, href: "/documents/projects/fraudsense-presentation.pdf" },
       { label: { id: "Bukti finalis", en: "Finalist certificate" }, href: "/documents/certificates/ristek-datathon-team-2025.png" }
     ]
   },

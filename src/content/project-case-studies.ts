@@ -329,54 +329,22 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       }
     ]
   },
-  "fraud-detection": {
-    "topic": {
-      "id": "Perbandingan deteksi penipuan audio dan transkrip",
-      "en": "Comparing audio and transcript fraud detection"
-    },
-    "problem": {
-      "id": "Studi ini menguji dua cara membaca indikasi penipuan dalam percakapan bahasa Indonesia. Audio yang sama dapat dianalisis langsung atau ditranskripsikan terlebih dahulu, sehingga titik kegagalan kedua pendekatan berbeda.",
-      "en": "This study examines two ways to identify fraud signals in Indonesian conversations. The same audio can be analyzed directly or transcribed first, creating different failure points."
-    },
-    "decisions": {
-      "id": "Qwen2-Audio menerima audio langsung. Jalur Whisper–Sailor2 mengekspos transkrip yang bisa diperiksa. Streamlit menempatkan hasil keduanya berdampingan untuk membantu penelusuran perbedaan prediksi.",
-      "en": "Qwen2-Audio consumes audio directly. The Whisper–Sailor2 path exposes an inspectable transcript. Streamlit displays both outputs together to help investigate prediction differences."
-    },
-    "limitations": {
-      "id": "Dataset memuat 827 data latih, 103 validasi, dan 104 uji sintetis. F1 99,03% dan 95,19% berlaku pada sampel uji sintetis. Satu kasus audio riil menunjukkan kegagalan ASR dan menjadi alasan untuk menguji kondisi suara lebih beragam.",
-      "en": "The dataset contains 827 training, 103 validation, and 104 synthetic test samples. F1 scores of 99.03% and 95.19% apply to the synthetic test set. One real-audio case revealed ASR failure, motivating evaluation under more varied audio conditions."
-    },
-    "steps": [
-      {
-        "id": "Audio percakapan",
-        "en": "Conversation audio"
-      },
-      {
-        "id": "Qwen2-Audio atau Whisper → Sailor2",
-        "en": "Qwen2-Audio or Whisper → Sailor2"
-      },
-      {
-        "id": "Perbandingan prediksi",
-        "en": "Prediction comparison"
-      }
-    ]
-  },
   "fraudsense": {
     "topic": {
-      "id": "Analisis risiko pada prototipe chat dan panggilan",
-      "en": "Risk analysis in a chat and calling prototype"
+      "id": "Dari riset deteksi penipuan suara ke aplikasi percakapan",
+      "en": "From voice-fraud research to a conversation app"
     },
     "problem": {
-      "id": "FraudSense membawa analisis penipuan ke konteks komunikasi. Tantangannya adalah menghubungkan aktivitas percakapan, permintaan analisis, dan notifikasi hasil sehingga pengguna dapat membaca risiko dalam alur aplikasi.",
-      "en": "FraudSense brings fraud analysis into a communication workflow. The challenge is connecting conversations, analysis requests, and result notifications so users can inspect risk within the app."
+      "id": "Studi ini menguji dua cara membaca indikasi penipuan dalam percakapan bahasa Indonesia. Audio yang sama dapat dianalisis langsung atau ditranskripsikan terlebih dahulu, sehingga titik kegagalan kedua pendekatan berbeda. FraudSense membawa analisis penipuan ke konteks komunikasi. Tantangannya adalah menghubungkan aktivitas percakapan, permintaan analisis, dan notifikasi hasil sehingga pengguna dapat membaca risiko dalam alur aplikasi.",
+      "en": "This study examines two ways to identify fraud signals in Indonesian conversations. The same audio can be analyzed directly or transcribed first, creating different failure points. FraudSense brings fraud analysis into a communication workflow. The challenge is connecting conversations, analysis requests, and result notifications so users can inspect risk within the app."
     },
     "decisions": {
-      "id": "Socket.IO menangani komunikasi dan notifikasi, WebRTC menghubungkan panggilan, dan layanan vLLM melayani model. Analisis teks memakai debounce untuk menunda permintaan selama teks masih berubah.",
-      "en": "Socket.IO handles communication and notifications, WebRTC connects calls, and vLLM serves the models. Text analysis uses debouncing to delay requests while text is still changing."
+      "id": "Qwen2-Audio menerima audio langsung. Jalur Whisper–Sailor2 mengekspos transkrip yang bisa diperiksa. Streamlit menempatkan hasil keduanya berdampingan untuk membantu penelusuran perbedaan prediksi. Socket.IO menangani komunikasi dan notifikasi, WebRTC menghubungkan panggilan, dan layanan vLLM melayani model. Analisis teks memakai debounce untuk menunda permintaan selama teks masih berubah. Laporan teknis dan salindia juga mendokumentasikan eksplorasi Gemini serta rancangan dashboard pemantauan.",
+      "en": "Qwen2-Audio consumes audio directly. The Whisper–Sailor2 path exposes an inspectable transcript. Streamlit displays both outputs together to help investigate prediction differences. Socket.IO handles communication and notifications, WebRTC connects calls, and vLLM serves the models. Text analysis uses debouncing to delay requests while text is still changing. The technical report and slides also document Gemini experiments and a monitoring dashboard design."
     },
     "limitations": {
-      "id": "Skor model perlu dibaca bersama konteks percakapan. Hasil penelitian deteksi penipuan memiliki dataset dan protokol evaluasi tersendiri, sehingga evaluasi pengalaman aplikasi perlu dilakukan secara khusus.",
-      "en": "Model scores need conversation context. The fraud-detection research has its own dataset and evaluation protocol, so application behavior needs a dedicated evaluation."
+      "id": "Dataset memuat 827 data latih, 103 validasi, dan 104 uji sintetis. F1 99,03% dan 95,19% berlaku pada sampel uji sintetis. Satu kasus audio riil menunjukkan kegagalan ASR dan menjadi alasan untuk menguji kondisi suara lebih beragam. Skor model perlu dibaca bersama konteks percakapan. Hasil penelitian deteksi penipuan memiliki dataset dan protokol evaluasi tersendiri, sehingga evaluasi pengalaman aplikasi perlu dilakukan secara khusus.",
+      "en": "The dataset contains 827 training, 103 validation, and 104 synthetic test samples. F1 scores of 99.03% and 95.19% apply to the synthetic test set. One real-audio case revealed ASR failure, motivating evaluation under more varied audio conditions. Model scores need conversation context. The fraud-detection research has its own dataset and evaluation protocol, so application behavior needs a dedicated evaluation."
     },
     "steps": [
       {

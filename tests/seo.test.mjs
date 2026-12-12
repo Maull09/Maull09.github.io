@@ -88,6 +88,7 @@ test("sitemap includes the localized home and project pages with matching altern
   assert.equal(entries.length, 2 * (1 + projects.length));
   assert.equal(entries[0].url, `${published.url}/id/`);
   assert.equal(entries[1].url, `${published.url}/en/`);
+  assert(entries.every(({ url }) => !url.endsWith("/projects/fraud-detection/")));
   for (const entry of entries) {
     assert.equal(entry.alternates.languages["x-default"], entry.alternates.languages.id);
     assert([entry.alternates.languages.id, entry.alternates.languages.en].includes(entry.url));

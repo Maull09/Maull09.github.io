@@ -13,7 +13,7 @@ aplikasi, `package.json`, dependensi, atau repositori Git.
 
 Preview lokal kini sudah menggunakan Next.js, React, TypeScript, dan Tailwind CSS.
 Konten CV pemilik kini mengisi profil, pengalaman, organisasi, penghargaan, dan
-sertifikasi dalam ID/EN. Sembilan belas proyek terkurasi dari GitHub dan CV memakai aset
+sertifikasi dalam ID/EN. Delapan belas proyek terkurasi dari GitHub dan CV memakai aset
 asli serta alur arsitektur. Speakers menampilkan tiga sesi beserta sertifikat lokal.
 Papers memuat delapan makalah riset yang telah dibaca, diurutkan dari tahun terbaru; Moments menampilkan
 delapan gambar dokumentasi asli. Writings belum mempunyai materi terverifikasi dan tidak dirender.
@@ -247,8 +247,9 @@ tetap mengatur gerakan.
 
 Organisasi dan kepanitiaan menggunakan section `#organizational` serta komponen
 timeline yang sama. Periode jabatan yang belum terverifikasi memakai tahun saja.
-Fraud Call Detector dan FraudSense terhubung ke satu paper deteksi penipuan suara;
-repository keduanya tampil sebagai `codeLinks` pada paper. ChatDoctor tetap satu
+FraudSense menggabungkan repo riset ML dan repo aplikasi dalam satu studi kasus.
+Halaman proyek menautkan makalah, laporan teknis, dan salindia. URL lama
+`fraud-detection` mengarah ke `fraudsense` di masing-masing bahasa. ChatDoctor tetap satu
 entri proyek. DoNation ditampilkan sebagai prototipe crowdfunding, sedangkan tiga
 repository EngLearn menjadi satu entri web, mobile, dan API.
 
