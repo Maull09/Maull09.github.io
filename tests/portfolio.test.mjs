@@ -85,7 +85,18 @@ for (const locale of ["id", "en"]) {
       if (detailed) {
         assert.equal([...html.matchAll(/<section class="study-section" aria-labelledby="(?!project-links)/g)].length, 7);
         assert.match(html, /<nav class="study-contents"/);
-        assert.match(html, /<svg viewBox="[^"]+" role="img" aria-label="[^"]+"/);
+        assert.match(html, /<svg viewBox="[^"]+" role="img" aria-label(?:ledby)?="[^"]+"/);
+        if (slug === "fraudsense") {
+          assert.match(html, /fraud-diagram-description/);
+          assert.match(html, />Whisper ASR</);
+          assert.match(html, />Qwen2-Audio</);
+          assert.match(html, /<dl class="study-facts">[^]*?Top 10[^]*?<\/dl>/);
+          assert(html.indexOf("notintocompsci/FraudSense") < html.indexOf("Maull09/FraudSense"));
+        }
+        if (slug === "trash-reporting" || slug === "road-accident-detection") {
+          assert.match(html, /<dl class="study-facts">[^]*?Top 20[^]*?<\/dl>/);
+        }
+        if (slug === "trash-reporting") assert.match(html, /<li>Roboflow<\/li>/);
         assert.match(html, /<h2 id="project-links">/);
         for (const [, anchor] of html.matchAll(/href="#(context|walkthrough|evidence|architecture|evaluation|contributions|limitations)"/g)) {
           assert(html.includes(`id="${anchor}"`));
@@ -464,7 +475,7 @@ for (const locale of ["id", "en"]) {
     const fraudSense = html.match(/<article[^>]*id="project-fraudsense"[\s\S]*?<\/article>/)[0];
     assert.doesNotMatch(projectSection, /id="project-fraud-detection"/);
     for (const repository of ["Fraud-Detection", "FraudSense"]) {
-      const url = `href="https://github.com/Maull09/${repository}"`;
+      const url = `href="https://github.com/notintocompsci/${repository}"`;
       assert(fraudSense.includes(url));
       assert(research.includes(url));
     }

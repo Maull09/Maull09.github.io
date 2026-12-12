@@ -14,7 +14,7 @@ export type StudySection = {
   title: LocalizedText;
   paragraphs: LocalizedText[];
   evidence?: Evidence[];
-  diagram?: { nodes: LocalizedText[]; caption: LocalizedText };
+  diagram?: { nodes: LocalizedText[]; caption: LocalizedText } | { comparison: true; caption: LocalizedText };
   walkthrough?: boolean;
 };
 
@@ -22,6 +22,7 @@ export type AIMLStudy = {
   role: LocalizedText;
   team: LocalizedText;
   focus: LocalizedText;
+  achievement?: LocalizedText;
   cover: Evidence;
   video?: { file: string; poster: Evidence; caption: LocalizedText };
   sections: StudySection[];
