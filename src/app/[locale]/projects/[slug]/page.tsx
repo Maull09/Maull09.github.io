@@ -4,6 +4,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { projects } from "@/content/projects";
 import { aimlCaseStudies } from "@/content/aiml-case-studies";
 import { projectCaseStudies } from "@/content/project-case-studies";
+import { projectEditorialNotes } from "@/content/project-editorial-notes";
 import { profile } from "@/content/profile";
 import { getDictionary, hasLocale, locales } from "@/i18n";
 import { projectMetadata, projectStructuredData, serializeJsonLd } from "@/seo/portfolio";
@@ -34,6 +35,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const labels = messages.projects;
   const study = projectCaseStudies[project.id];
   const detailedStudy = aimlCaseStudies[project.id];
+  const notes = projectEditorialNotes[project.id];
   const related = projects.filter((item) => item.id !== project.id)
     .map((item) => ({ item, score: item.technologies.filter((technology) => project.technologies.includes(technology)).length }))
     .filter(({ score }) => score > 0)
@@ -42,13 +44,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const caseStudy = detailedStudy ?? {
     sections: [
       { id: "context", title: { en: "Project context", id: "Konteks proyek" }, paragraphs: [study.problem] },
-      { id: "walkthrough", title: { en: "Technical workflow", id: "Alur teknis" }, paragraphs: [project.workflow] },
+      { id: "walkthrough", title: { en: "Technical workflow", id: "Alur teknis" },
+        paragraphs: notes ? [project.workflow, notes.workflow] : [project.workflow] },
       { id: "system-flow", title: { en: "System flow", id: "Alur sistem" }, paragraphs: [],
         steps: project.architecture?.map((step) => ({ en: step, id: step })) ?? study.steps },
-      { id: "decisions", title: { en: "Technical decisions", id: "Keputusan teknis" }, paragraphs: [study.decisions] },
+      { id: "decisions", title: { en: "Technical decisions", id: "Keputusan teknis" },
+        paragraphs: notes ? [study.decisions, notes.decisions] : [study.decisions] },
       { id: "evaluation", title: { en: "Results & context", id: "Hasil dan konteks" }, paragraphs: [project.context] },
       { id: "contributions", title: { en: "Role & contribution", id: "Peran dan kontribusi" }, paragraphs: [project.contribution] },
-      { id: "limitations", title: { en: "Limitations & lessons", id: "Batasan dan pelajaran" }, paragraphs: [study.limitations] },
+      { id: "limitations", title: { en: "Limitations & future evaluation", id: "Batasan dan evaluasi lanjutan" },
+        paragraphs: notes ? [study.limitations, notes.nextEvaluation] : [study.limitations] },
     ],
   };
 

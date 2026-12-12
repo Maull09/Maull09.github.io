@@ -116,6 +116,10 @@ for (const locale of ["id", "en"]) {
         }
       } else {
         assert.match(html, /<section class="study-section" aria-labelledby="system-flow">[\s\S]*?<ol class="architecture-flow"[^>]*><li>/);
+        for (const id of ["walkthrough", "decisions", "limitations"]) {
+          const section = html.match(new RegExp(`<section class="study-section" aria-labelledby="${id}">([\\s\\S]*?)<\\/section>`))[1];
+          assert.equal([...section.matchAll(/<p>/g)].length, 2, `${slug}: incomplete ${id}`);
+        }
       }
       const cover = html.match(/<figure class="study-evidence(?: study-evidence-logo)?">([\s\S]*?)<\/figure>/)?.[1];
       assert(cover, `Missing detail image: ${slug}`);
