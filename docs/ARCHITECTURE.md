@@ -13,7 +13,7 @@ aplikasi, `package.json`, dependensi, atau repositori Git.
 
 Preview lokal kini sudah menggunakan Next.js, React, TypeScript, dan Tailwind CSS.
 Konten CV pemilik kini mengisi profil, pengalaman, organisasi, penghargaan, dan
-sertifikasi dalam ID/EN. Dua puluh proyek terkurasi dari GitHub dan CV memakai aset
+sertifikasi dalam ID/EN. Dua puluh satu proyek terkurasi dari GitHub dan CV memakai aset
 asli serta alur arsitektur. Speakers menampilkan tiga sesi beserta sertifikat lokal.
 Papers memuat delapan makalah riset yang telah dibaca, diurutkan dari tahun terbaru; Moments menampilkan
 delapan gambar dokumentasi asli. Writings belum mempunyai materi terverifikasi dan tidak dirender.
