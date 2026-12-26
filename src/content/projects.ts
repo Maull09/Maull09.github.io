@@ -1115,6 +1115,42 @@ export const projects: Project[] = [
     links: [{ href: "https://github.com/Maull09/ai-ecommerce-platform", label: { en: "View code", id: "Lihat kode" } }],
   },
   {
+    id: "travel-os",
+    title: "TravelOS",
+    year: "2026",
+    lastCommit: { date: "2026-12-19T07:48:05Z", url: "https://github.com/Maull09/travel-os/commit/dcaf6f747fa0b650e9a75dd119c09ed8052d9964" },
+    category: { en: "Travel commerce · Personal project", id: "Platform reservasi perjalanan · Proyek pribadi" },
+    description: {
+      en: "A travel booking sandbox for flights, stays, and activities, with an MCP-powered trip planner and simulated payments.",
+      id: "Sandbox pemesanan penerbangan, penginapan, dan aktivitas dengan perencana perjalanan berbasis MCP dan pembayaran simulasi.",
+    },
+    workflow: {
+      en: "Travelers search offers, add selections to a trip, and review a checkout quote. Approval starts the booking workflow, and the status page shows the outcome of the simulated payment.",
+      id: "Pengguna mencari penawaran, menambahkan pilihan ke perjalanan, lalu meninjau rincian checkout. Persetujuan memulai proses pemesanan, dan halaman status menampilkan hasil simulasi pembayaran.",
+    },
+    contribution: {
+      en: "I developed the travel marketplace and reservation workflows, including the web interface, Go API, and PostgreSQL-backed booking logic.",
+      id: "Saya mengembangkan marketplace perjalanan dan alur reservasinya, termasuk antarmuka web, API Go, serta logika pemesanan dengan PostgreSQL.",
+    },
+    context: {
+      en: "The local stack uses synthetic offers, simulated suppliers, and simulated payments. The repository documents integration checks for booking retries, inventory holds, and payment recovery.",
+      id: "Stack lokal menggunakan penawaran sintetis, pemasok simulasi, dan pembayaran simulasi. Repositori mendokumentasikan uji integrasi untuk percobaan ulang pemesanan, reservasi stok, dan pemulihan pembayaran.",
+    },
+    technologies: ["Next.js", "TypeScript", "Go", "PostgreSQL", "Temporal", "Python", "LangGraph", "MCP", "Ollama", "Docker Compose"],
+    links: [
+      { href: "https://github.com/Maull09/travel-os", label: { en: "View code", id: "Lihat kode" } },
+      { href: "https://github.com/Maull09/travel-os/blob/main/docs/architecture.md", label: { en: "Architecture", id: "Arsitektur" } },
+    ],
+    image: {
+      src: "/images/projects/travel-os-bali.webp",
+      width: 1200,
+      height: 1168,
+      alt: { en: "Ulun Danu Bratan temple by the lake in Bali", id: "Pura Ulun Danu Bratan di tepi danau di Bali" },
+      caption: { en: "Destination photo from the TravelOS catalog. Public domain.", id: "Foto destinasi dari katalog TravelOS. Domain publik." },
+      credit: { label: "Jack Merridew / Wikimedia Commons", href: "https://commons.wikimedia.org/wiki/File:Pura_Ulun_Danu_Bratan-Bali.jpeg" },
+    },
+  },
+  {
     id: "road-accident-detection",
     title: "Road Accident Detection",
     year: "2023",

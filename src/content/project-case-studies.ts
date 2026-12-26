@@ -10,6 +10,27 @@ type ProjectCaseStudy = {
 };
 
 export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
+  "travel-os": {
+    topic: { en: "Flight and hotel reservations", id: "Reservasi penerbangan dan hotel" },
+    problem: {
+      en: "A trip can combine travel offers whose prices and availability change between browsing and booking. TravelOS gives travelers an editable itinerary and a quote to review, while the reservation service tracks inventory and payment state.",
+      id: "Satu perjalanan dapat memuat beberapa penawaran yang harga dan ketersediaannya berubah antara pencarian dan pemesanan. TravelOS memberi pengguna draf perjalanan yang bisa diedit dan rincian harga untuk ditinjau, sementara layanan reservasi melacak stok dan status pembayaran.",
+    },
+    decisions: {
+      en: "The Go service owns the booking state. PostgreSQL persists quotes, inventory holds, and simulated payment results. The default runner uses a PostgreSQL worker, with Temporal available as an alternative for exercising workflow recovery.",
+      id: "Layanan Go mengelola status pemesanan. PostgreSQL menyimpan rincian harga, reservasi stok, dan hasil pembayaran simulasi. Runner bawaan memakai worker PostgreSQL, dengan Temporal sebagai opsi untuk menguji pemulihan workflow.",
+    },
+    limitations: {
+      en: "This is a local reservation sandbox. The booking integration checks use simulated suppliers and payment data. The planner works without a model server, with optional Ollama-backed preference extraction. The project documentation leaves live model quality and latency unmeasured.",
+      id: "Ini adalah sandbox reservasi lokal. Uji integrasinya memakai pemasok dan data pembayaran simulasi. Perencana dapat berjalan tanpa server model, dengan opsi Ollama untuk membaca preferensi pengguna. Kualitas dan latensi model dalam penggunaan langsung belum diukur dalam dokumentasi.",
+    },
+    steps: [
+      { en: "Search flight and hotel offers", id: "Cari penerbangan dan hotel" },
+      { en: "Build a trip draft and review the quote", id: "Susun draf dan tinjau rincian harga" },
+      { en: "Approve booking and reserve inventory", id: "Setujui pemesanan dan reservasi stok" },
+      { en: "Track simulated payment and booking status", id: "Pantau pembayaran simulasi dan status pemesanan" },
+    ],
+  },
   "ai-ecommerce": {
     topic: { en: "Fieldwork Supply", id: "Fieldwork Supply" },
     problem: {

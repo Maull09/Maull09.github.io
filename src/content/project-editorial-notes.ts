@@ -9,6 +9,20 @@ type EditorialNotes = {
 const text = (en: string, id: string): LocalizedText => ({ en, id });
 
 export const projectEditorialNotes: Partial<Record<string, EditorialNotes>> = {
+  "travel-os": {
+    workflow: text(
+      "The round-trip planner searches flight and hotel offers through MCP. A traveler reviews a proposal, applies it to an editable draft, and can add activities before checkout. Partner workspaces handle catalog, rates, and inventory.",
+      "Perencana perjalanan pulang-pergi mencari penawaran penerbangan dan hotel lewat MCP. Pengguna meninjau usulan, memasukkannya ke draf yang bisa diedit, lalu dapat menambahkan aktivitas sebelum checkout. Workspace mitra mengelola katalog, tarif, dan stok.",
+    ),
+    decisions: text(
+      "Quote approval gives the traveler a specific price to review before booking begins. The booking workflow can recover payment results from the simulator ledger. This makes interrupted payment handling and repeated booking submissions testable without calling an external provider.",
+      "Persetujuan memberi pengguna rincian harga yang jelas sebelum pemesanan dimulai. Workflow pemesanan dapat mengambil kembali hasil pembayaran dari ledger simulator. Dengan begitu, gangguan pembayaran dan pengiriman ulang permintaan bisa diuji tanpa memanggil penyedia eksternal.",
+    ),
+    nextEvaluation: text(
+      "The next comparison could run the same interrupted-payment and last-unit scenarios against both workflow runners, then check final booking state, inventory consistency, and time to recovery.",
+      "Evaluasi berikutnya dapat menjalankan skenario gangguan pembayaran dan perebutan stok terakhir pada kedua runner, lalu memeriksa status akhir pemesanan, konsistensi stok, dan waktu pemulihan.",
+    ),
+  },
   wayangwave: {
     workflow: text(
       "One way to follow the simulation is to load a saved playlist, queue several songs, change their order, and then step through playback. The queue tracks upcoming songs and the history stack tracks songs already visited. Saving and loading exercise the playlist state across separate sessions.",
